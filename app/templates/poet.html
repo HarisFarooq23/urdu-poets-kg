@@ -77,15 +77,37 @@ const btn = document.getElementById('live');
 if (btn) btn.onclick = async () => {
   const out = document.getElementById('liveout');
   out.textContent = 'Querying Wikidata through SERVICE …';
-  const r = await fetch('/api/poet/{{ slug }}/live'); const j = await r.json();
-  if (j.error) { out.textContent = 'Wikidata unavailable: ' + j.error; return; }
+  let j = await (await fetch('/api/poet/{{ slug }}/live')).json(), via = 'federated query over the KG + query.wikidata.org';
+  if (j.error) {
+    // Wikidata rate-limits some cloud hosts (HTTP 429). Ask it directly from the browser instead (CORS is allowed).
+    out.textContent = 'Server-side SERVICE call was refused (' + j.error.slice(0, 40) + '); asking Wikidata from your browser …';
+    try { j = await wikidataFromBrowser('{{ i.qid }}'); via = 'queried query.wikidata.org directly from the browser (server request was rate-limited)'; }
+    catch (e) { out.textContent = 'Wikidata unavailable: ' + e; return; }
+  }
   const R = j.result, f = k => (R[k] || []).map(v => v.slice(0, 10)).join(' / ');
   out.innerHTML = `<dl>
     <dt>Born</dt><dd>${f('birth')} ${R.birthPlace ? '· ' + R.birthPlace.join(' / ') : ''}</dd>
     <dt>Died</dt><dd>${f('death')} ${R.deathPlace ? '· ' + R.deathPlace.join(' / ') : ''}</dd>
     <dt>Occupation</dt><dd>${(R.occupation || []).join(', ')}</dd>
     <dt>Description</dt><dd>${(R.description || []).join('; ')}</dd></dl>
-    <small class="muted">${j.seconds}s · federated query over the KG + query.wikidata.org</small>`;
+    <small class="muted">${j.seconds}s · ${via}</small>`;
 };
+async function wikidataFromBrowser(qid) {
+  const q = `SELECT ?birth ?death ?birthPlace ?deathPlace ?occupation ?description WHERE {
+    BIND(wd:${qid} AS ?wd)
+    OPTIONAL { ?wd wdt:P569 ?birth } OPTIONAL { ?wd wdt:P570 ?death }
+    OPTIONAL { ?wd wdt:P19 ?bp . ?bp rdfs:label ?birthPlace FILTER(lang(?birthPlace) = "en") }
+    OPTIONAL { ?wd wdt:P20 ?dp . ?dp rdfs:label ?deathPlace FILTER(lang(?deathPlace) = "en") }
+    OPTIONAL { ?wd wdt:P106 ?o . ?o rdfs:label ?occupation FILTER(lang(?occupation) = "en") }
+    OPTIONAL { ?wd schema:description ?description FILTER(lang(?description) = "en") } }`;
+  const t = performance.now();
+  const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q),
+                        {headers: {Accept: 'application/sparql-results+json'}});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const agg = {};
+  (await r.json()).results.bindings.forEach(b => Object.entries(b).forEach(([k, v]) => {
+    (agg[k] = agg[k] || []); if (!agg[k].includes(v.value)) agg[k].push(v.value); }));
+  return {result: agg, seconds: ((performance.now() - t) / 1000).toFixed(2)};
+}
 </script>
 {% endblock %}
