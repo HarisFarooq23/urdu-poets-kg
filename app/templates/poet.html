@@ -2,7 +2,9 @@
 {% block title %}{{ i.name }}{% endblock %}
 {% block body %}
 <section class="profile{{ '' if i.thumb else ' noimg' }}">
-  {% if i.thumb %}<img class="portrait" src="{{ i.thumb }}" alt="{{ i.name }}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg'); this.remove()">{% endif %}
+  {% if i.thumb %}<figure class="print"><img class="portrait" src="{{ i.thumb }}" alt="{{ i.name }}" referrerpolicy="no-referrer"
+    onerror="const f = this.closest('figure'); f.parentNode.classList.add('noimg'); f.remove()">
+    <figcaption><b>{{ i.tk or i.name }}</b><span class="num">{{ i.b or '?' }}–{{ i.d or '' }}</span></figcaption></figure>{% endif %}
   <div class="head">
     <p class="eyebrow">Poet{% if i.school %} · {{ i.school }}{% endif %}{% if i.era %} · {{ i.era.split(' (')[0] }}{% endif %}</p>
     <h1>{% if i.tk and i.tk in i.name %}{% set nm = i.name.split(i.tk, 1) %}{{ nm[0] }}<i>{{ i.tk }}</i>{{ nm[1] }}{% else %}{{ i.name }}{% endif %}{% if i.ur %}<span class="ur">{{ i.ur }}</span>{% endif %}</h1>
@@ -37,7 +39,7 @@
       {% if not same %}<li class="muted">No Wikidata match yet (coverage gap, CQ14)</li>{% endif %}
     </ul>
     {% if i.qid %}
-    <button id="live" class="btn">Fetch live from Wikidata</button> <span class="muted" style="font-size:12px">federated SPARQL</span>
+    <button id="live" class="btn blue">Fetch live from Wikidata</button> <span class="muted" style="font-size:12px">federated SPARQL</span>
     <div id="liveout" class="live"></div>
     {% endif %}
   </section>

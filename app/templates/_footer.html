@@ -1,0 +1,130 @@
+{# String Tie Footer (vanilla port). Behaviour: static/stringtie.js, styles: static/stringtie.css #}
+{% macro button_face(uid) %}
+<svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="{{ uid }}p" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.4" diffuseConstant="1.05" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="56"/></feDiffuseLighting>
+      <feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="0.62" k2="0" k3="0.44" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <linearGradient id="{{ uid }}m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9def5"/><stop offset=".3" stop-color="#6b75a8"/><stop offset=".55" stop-color="#1a1f45"/>
+      <stop offset=".8" stop-color="#8d97c8"/><stop offset="1" stop-color="#262b58"/>
+    </linearGradient>
+    <linearGradient id="{{ uid }}n" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c4cbea"/><stop offset=".45" stop-color="#3a4274"/><stop offset="1" stop-color="#11142e"/>
+    </linearGradient>
+    <mask id="{{ uid }}h"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><circle r="12.5" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#{{ uid }}h)">
+    <circle r="95" fill="#1f78d1" filter="url(#{{ uid }}p)"/>
+    <circle r="33" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="3.5"/>
+    <circle r="35.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+    <circle r="26" fill="url(#{{ uid }}m)"/>
+    <circle r="26" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/>
+    <circle r="18.5" fill="url(#{{ uid }}n)"/>
+    <circle r="13" fill="none" stroke="#0b0d22" stroke-width="2.2"/>
+  </g>
+</svg>
+{% endmacro %}
+{% macro button_gloss(uid) %}
+<svg class="stt-gloss" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="{{ uid }}g" cx=".32" cy=".26" r=".85">
+      <stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/>
+    </radialGradient>
+    <mask id="{{ uid }}k"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><circle r="12.5" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#{{ uid }}k)">
+    <circle r="95" fill="url(#{{ uid }}g)"/>
+    <circle r="94" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
+    <path d="M-17 -12A21 21 0 0 1 -3 -21" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M14 15A21 21 0 0 1 3 21" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>
+{% endmacro %}
+{% set arrow %}<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endset %}
+{% set ns = namespace(i=0) %}
+<footer class="stt">
+  <div class="stt-frame">
+    <div class="stt-flapwrap">
+      <div class="stt-flap">
+        <div class="stt-meta"><span>(Urdu Poets KG)</span><span>(AI311 · Fall 2026)</span><span>(Silsila Explorer)</span></div>
+        <div class="stt-head">
+          <h2 class="stt-title">
+            <span class="stt-sr">Thank You</span>
+            <span aria-hidden="true">{% for c in "Thank" %}<span class="stt-ch" style="--i:{{ ns.i }}">{{ c }}</span>{% set ns.i = ns.i + 1 %}{% endfor %} <em>{% for c in "You" %}<span class="stt-ch" style="--i:{{ ns.i }}">{{ c }}</span>{% set ns.i = ns.i + 1 %}{% endfor %}</em></span>
+          </h2>
+          <p class="stt-tapes">
+            <span class="stt-tape stt-tape-a"><span>Every ustad was once</span></span><span class="stt-sr"> </span>
+            <span class="stt-tape stt-tape-b"><span>a shagird.</span></span>
+          </p>
+        </div>
+        <div class="stt-dock">
+          <button type="button" class="stt-btn stt-btn-top" aria-label="Untie the envelope" aria-controls="stt-note" aria-expanded="false">
+            <span class="stt-spin">{{ button_face("stt1t") }}</span>{{ button_gloss("stt1t") }}
+          </button>
+        </div>
+        <div class="stt-crease" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="stt-body">
+      <div id="stt-note" class="stt-letter" role="region" aria-label="Note" inert>
+        <svg class="stt-stamp" viewBox="0 0 150 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="20.5"/>
+          <text x="32" y="34.5" textLength="30" lengthAdjust="spacingAndGlyphs">UPKG</text>
+          <path d="M66 18q10-5 20 0t20 0 20 0 20 0M66 28q10-5 20 0t20 0 20 0 20 0M66 38q10-5 20 0t20 0 20 0 20 0M66 48q10-5 20 0t20 0 20 0 20 0"/>
+        </svg>
+        <p class="stt-note-k">A note, tucked inside</p>
+        <p class="stt-note-t">Every page here is a SPARQL query over a reasoned OWL graph of 102 poets. Ask it something of your own.</p>
+        <div class="stt-note-row">
+          <a class="stt-cta" href="/sparql">Ask the graph {{ arrow }}</a>
+          <button type="button" class="stt-ghost">Tie it back up</button>
+        </div>
+      </div>
+      <div class="stt-panel" aria-hidden="true"></div>
+      <div class="stt-dock-b">
+        <button type="button" class="stt-btn stt-btn-bot" aria-label="Untie the envelope" aria-controls="stt-note" aria-expanded="false">
+          <span class="stt-spin">{{ button_face("stt1b") }}</span>{{ button_gloss("stt1b") }}
+        </button>
+      </div>
+
+      <div class="stt-content">
+        <div class="stt-contacts">
+          <div>
+            <span class="stt-k">SPARQL endpoint</span>
+            <button type="button" class="stt-v" data-copy="{{ request.url_root }}sparql" title="Copy the endpoint URL">
+              {{ request.url_root }}sparql<span class="stt-copied" aria-hidden="true">Copied</span>
+            </button>
+            <span class="stt-sr" role="status"></span>
+          </div>
+          <div>
+            <span class="stt-k">Built by</span>
+            <span class="stt-v">Haris Farooq · Saad Hassan Ellahie · Abdul Rafay</span>
+          </div>
+          <nav class="stt-links" aria-label="Elsewhere">
+            <a class="stt-link" href="https://huggingface.co/datasets/Pranjalya/ghazals-nazms-shers-rekhta" target="_blank" rel="noopener noreferrer">Rekhta dataset on Hugging Face {{ arrow }}</a>
+            <a class="stt-link" href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Linked to Wikidata and DBpedia {{ arrow }}</a>
+            <a class="stt-link" href="/ontology">The OWL ontology (Turtle) {{ arrow }}</a>
+          </nav>
+        </div>
+        <div class="stt-regards">
+          <p class="stt-regards-t">Ba-ehtiraam,</p>
+          <span class="stt-sign-text" role="img" aria-label="Signed, Haris, Saad and Rafay">Haris, Saad &amp; Rafay</span>
+          <span class="stt-sign-ur" aria-hidden="true">شکریہ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="stt-cord is-loose" aria-hidden="true" focusable="false">
+    <defs><filter id="stt1s" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+    <path class="stt-cord-shadow" stroke="rgba(0,0,0,.32)" transform="translate(1.2 2.6)" filter="url(#stt1s)"/>
+    <path class="stt-cord-body" stroke="#2c55d6"/>
+    <path class="stt-cord-twist" stroke="rgba(255,255,255,.2)"/>
+    <line class="stt-cord-tip" stroke="#9aa3c7" stroke-linecap="round"/>
+    <path class="stt-hit"/>
+  </svg>
+</footer>
