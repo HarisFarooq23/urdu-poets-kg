@@ -13,7 +13,10 @@ RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 SPARQL_DIR = ROOT / "sparql"
 for _d in (PROCESSED, ONTO_DIR, KG_DIR, RESULTS, FIGURES, SPARQL_DIR):
-    _d.mkdir(parents=True, exist_ok=True)
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:  # read-only deployments (e.g. Vercel) only read these folders
+        pass
 
 HF_DATASET = "Pranjalya/ghazals-nazms-shers-rekhta"
 HF_FILES = [
