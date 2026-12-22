@@ -1,0 +1,7 @@
+# CQ1  Which poets belong to the Delhi school, and which to the Lucknow school?   [local]
+SELECT ?school ?poet ?name ?born ?died WHERE {
+  ?poet a upkg:Poet ; upkg:belongsToSchool ?s ; foaf:name ?name .
+  ?s rdfs:label ?school FILTER(lang(?school) = "en")
+  OPTIONAL { ?poet upkg:birthYear ?born }
+  OPTIONAL { ?poet upkg:deathYear ?died }
+} ORDER BY ?school ?born

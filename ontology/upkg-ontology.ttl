@@ -1,0 +1,747 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix upkg: <https://w3id.org/upkg/ontology#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:abstract a owl:DatatypeProperty .
+
+dc:creator a owl:AnnotationProperty .
+
+dc:date a owl:AnnotationProperty .
+
+dc:rights a owl:AnnotationProperty .
+
+dc:title a owl:AnnotationProperty .
+
+dct:license a owl:AnnotationProperty .
+
+dct:title a owl:DatatypeProperty ;
+    rdfs:domain upkg:LiteraryWork ;
+    rdfs:range xsd:string .
+
+foaf:name a owl:DatatypeProperty ;
+    rdfs:domain upkg:Poet .
+
+<https://w3id.org/upkg/ontology> a owl:Ontology ;
+    rdfs:label "Urdu Poets KG Ontology"@en,
+        "اردو شعرا کا علمی گراف"@ur ;
+    dc:creator "Abdul Rafay",
+        "Haris Farooq",
+        "Saad Hassan Ellahie" ;
+    dc:date "2026-12" ;
+    dc:title "Urdu Poets Knowledge Graph Ontology"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "upkg" ;
+    rdfs:comment "Urdu Poets Knowledge Graph (UPKG) ontology. AI311 KRR semester project, Fall 2026. Models Urdu poets, their works and forms, schools, movements, eras, places and ustad-shagird lineages."@en ;
+    owl:versionInfo "1.0" .
+
+upkg:CrossBorderPoet a owl:Class ;
+    rdfs:label "Cross-border poet"@en,
+        "سرحد پار شاعر"@ur ;
+    rdfs:comment "Born in one of India/Pakistan, died in the other (union of two intersections)."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( [ a owl:Class ;
+                        owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                                    owl:onProperty upkg:bornIn ;
+                                    owl:someValuesFrom [ a owl:Restriction ;
+                                            owl:hasValue upkg:India ;
+                                            owl:onProperty upkg:locatedIn ] ] [ a owl:Restriction ;
+                                    owl:onProperty upkg:diedIn ;
+                                    owl:someValuesFrom [ a owl:Restriction ;
+                                            owl:hasValue upkg:Pakistan ;
+                                            owl:onProperty upkg:locatedIn ] ] ) ] [ a owl:Class ;
+                        owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                                    owl:onProperty upkg:bornIn ;
+                                    owl:someValuesFrom [ a owl:Restriction ;
+                                            owl:hasValue upkg:Pakistan ;
+                                            owl:onProperty upkg:locatedIn ] ] [ a owl:Restriction ;
+                                    owl:onProperty upkg:diedIn ;
+                                    owl:someValuesFrom [ a owl:Restriction ;
+                                            owl:hasValue upkg:India ;
+                                            owl:onProperty upkg:locatedIn ] ] ) ] ) ] .
+
+upkg:CrossSchoolShagird a owl:Class ;
+    rdfs:label "Cross-school shagird"@en ;
+    rdfs:comment "Populated by SWRL rule R3."@en ;
+    rdfs:subClassOf upkg:Poet .
+
+upkg:DeceasedPoet a owl:Class ;
+    rdfs:label "Deceased poet"@en,
+        "مرحوم شاعر"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:deathYear ;
+                        owl:someValuesFrom xsd:integer ] ) ] .
+
+upkg:DelhiSchoolPoet a owl:Class ;
+    rdfs:label "Delhi-school poet"@en,
+        "دبستانِ دہلی کا شاعر"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:hasValue upkg:DelhiSchool ;
+                        owl:onProperty upkg:belongsToSchool ] ) ] .
+
+upkg:DiedAbroadPoet a owl:Class ;
+    rdfs:label "Poet who died outside the subcontinent"@en,
+        "دیارِ غیر میں وفات"@ur ;
+    rdfs:comment "Complement of an enumeration: died in a country other than India and Pakistan."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:diedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty upkg:locatedIn ;
+                                owl:someValuesFrom [ a owl:Class ;
+                                        owl:intersectionOf ( upkg:Country [ a owl:Class ;
+                                                    owl:complementOf [ a owl:Class ;
+                                                            owl:oneOf ( upkg:India upkg:Pakistan ) ] ] ) ] ] ] ) ] .
+
+upkg:GrandUstad a owl:Class ;
+    rdfs:label "Grand ustad"@en,
+        "استاد الاساتذہ"@ur ;
+    rdfs:comment "An ustad whose shagird became an ustad (CQ13)."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:hasShagird ;
+                        owl:someValuesFrom upkg:Ustad ] ) ] .
+
+upkg:GreatUstad a owl:Class ;
+    rdfs:label "Great ustad"@en ;
+    rdfs:comment "Has at least three distinct shagirds."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+                        owl:onClass upkg:Poet ;
+                        owl:onProperty upkg:hasShagird ] ) ] .
+
+upkg:IndiaBornPoet a owl:Class ;
+    rdfs:label "Poet born in present-day India"@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:bornIn ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( upkg:City [ a owl:Restriction ;
+                                            owl:hasValue upkg:India ;
+                                            owl:onProperty upkg:locatedIn ] ) ] ] ) ] .
+
+upkg:LineageLink a owl:Class ;
+    rdfs:label "Lineage link"@en,
+        "کڑی"@ur ;
+    rdfs:comment "Both a shagird and an ustad: a middle link of a silsila."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Ustad upkg:Shagird ) ] .
+
+upkg:LucknowSchoolPoet a owl:Class ;
+    rdfs:label "Lucknow-school poet"@en,
+        "دبستانِ لکھنؤ کا شاعر"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:hasValue upkg:LucknowSchool ;
+                        owl:onProperty upkg:belongsToSchool ] ) ] .
+
+upkg:MovementPoet a owl:Class ;
+    rdfs:label "Movement poet"@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:memberOfMovement ;
+                        owl:someValuesFrom upkg:LiteraryMovement ] ) ] .
+
+upkg:MultiFormPoet a owl:Class ;
+    rdfs:label "Multi-form poet"@en ;
+    rdfs:comment "Wrote both ghazals and nazms (CQ5)."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:GhazalGo upkg:NazmNigar ) ] .
+
+upkg:NonGhazalPoet a owl:Class ;
+    rdfs:label "Non-ghazal poet"@en ;
+    rdfs:comment "Complement of GhazalGo. Under the open-world assumption only inferable with a closure axiom."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Class ;
+                        owl:complementOf upkg:GhazalGo ] ) ] .
+
+upkg:PakistanBornPoet a owl:Class ;
+    rdfs:label "Poet born in present-day Pakistan"@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:bornIn ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( upkg:City [ a owl:Restriction ;
+                                            owl:hasValue upkg:Pakistan ;
+                                            owl:onProperty upkg:locatedIn ] ) ] ] ) ] .
+
+upkg:ProgressivePoet a owl:Class ;
+    rdfs:label "Progressive poet"@en,
+        "ترقی پسند شاعر"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:hasValue upkg:ProgressiveWritersMovement ;
+                        owl:onProperty upkg:memberOfMovement ] ) ] .
+
+upkg:PureGhazalGo a owl:Class ;
+    rdfs:label "Pure ghazal-go"@en ;
+    rdfs:comment "Wrote ghazals and only ghazals (allValuesFrom)."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:wrote ;
+                        owl:someValuesFrom upkg:Ghazal ] [ a owl:Restriction ;
+                        owl:allValuesFrom upkg:Ghazal ;
+                        owl:onProperty upkg:wrote ] ) ] .
+
+upkg:basedIn a owl:ObjectProperty ;
+    rdfs:label "based in (Rekhta location)"@en,
+        "مقیم"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Place .
+
+upkg:bornInCountry a owl:ObjectProperty ;
+    rdfs:label "born in country"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Country ;
+    owl:propertyChainAxiom ( upkg:bornIn upkg:locatedIn ) .
+
+upkg:contemporaryOf a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "contemporary of"@en,
+        "ہم عصر"@ur ;
+    rdfs:comment "Lifespans overlap (inferred by SWRL rule R2)."@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet .
+
+upkg:diedInCountry a owl:ObjectProperty ;
+    rdfs:label "died in country"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Country ;
+    owl:propertyChainAxiom ( upkg:diedIn upkg:locatedIn ) .
+
+upkg:firstLineRoman a owl:DatatypeProperty ;
+    rdfs:label "first line (Roman transliteration)"@en ;
+    rdfs:domain upkg:LiteraryWork ;
+    rdfs:range xsd:string .
+
+upkg:firstLineUrdu a owl:DatatypeProperty ;
+    rdfs:label "first line (Urdu script)"@en,
+        "مصرعِ اول"@ur ;
+    rdfs:domain upkg:LiteraryWork .
+
+upkg:flourishedIn a owl:ObjectProperty ;
+    rdfs:label "flourished in"@en,
+        "دور"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Era .
+
+upkg:hasDadaUstad a owl:ObjectProperty ;
+    rdfs:label "has dada-ustad (teacher's teacher)"@en,
+        "دادا استاد"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet ;
+    owl:propertyChainAxiom ( upkg:hasUstad upkg:hasUstad ) .
+
+upkg:hasRekhtaProfile a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has Rekhta profile"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:RekhtaProfilePage ;
+    rdfs:subPropertyOf foaf:page .
+
+upkg:inTraditionOf a owl:ObjectProperty ;
+    rdfs:label "in tradition of"@en ;
+    rdfs:comment "Poet trained by an ustad of that school (SWRL rule R1)."@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:LiterarySchool .
+
+upkg:nameUrdu a owl:DatatypeProperty ;
+    rdfs:label "name in Urdu script"@en,
+        "اردو نام"@ur ;
+    rdfs:comment "Values are rdf:langString literals tagged @ur."@en ;
+    rdfs:domain upkg:Poet .
+
+upkg:practisesForm a owl:ObjectProperty ;
+    rdfs:label "practises form"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Genre ;
+    owl:propertyChainAxiom ( upkg:wrote upkg:hasGenre ) .
+
+upkg:rekhtaLocation a owl:DatatypeProperty ;
+    rdfs:label "location as given by Rekhta"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:string .
+
+upkg:rekhtaSlug a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Rekhta slug"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:string .
+
+upkg:takhallus a owl:DatatypeProperty ;
+    rdfs:label "takhallus (pen name)"@en,
+        "تخلص"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:string .
+
+upkg:wikidataID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Wikidata ID"@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:string .
+
+dct:creator a owl:ObjectProperty .
+
+skos:Concept a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+wdt:P1066 a owl:ObjectProperty .
+
+wdt:P135 a owl:ObjectProperty .
+
+wdt:P19 a owl:ObjectProperty .
+
+wdt:P20 a owl:ObjectProperty .
+
+wdt:P802 a owl:ObjectProperty .
+
+foaf:Document a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+foaf:Person a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+foaf:page a owl:ObjectProperty .
+
+schema:CreativeWork a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+schema:Person a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+schema:Place a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+upkg:AligarhMovement a owl:NamedIndividual,
+        upkg:LiteraryMovement ;
+    rdfs:label "Aligarh Movement"@en,
+        "علی گڑھ تحریک"@ur ;
+    rdfs:comment "Sir Syed's reformist movement; Hali and Shibli."@en .
+
+upkg:Bangladesh a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "Bangladesh"@en,
+        "بنگلہ دیش"@ur .
+
+upkg:ClassicalPoet a owl:Class ;
+    rdfs:label "Classical poet"@en,
+        "کلاسیکی شاعر"@ur ;
+    rdfs:comment "Born before 1857 (datatype facet restriction)."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:disjointWith upkg:ModernPoet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:birthYear ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxExclusive 1857 ] ) ] ] ) ] .
+
+upkg:HalqaEArbabEZauq a owl:NamedIndividual,
+        upkg:LiteraryMovement ;
+    rdfs:label "Halqa-e-Arbab-e-Zauq"@en,
+        "حلقۂ اربابِ ذوق"@ur ;
+    rdfs:comment "Lahore circle (1939) of modernist nazm."@en .
+
+upkg:Jadeediyat a owl:NamedIndividual,
+        upkg:LiteraryMovement ;
+    rdfs:label "Jadeediyat (Urdu modernism)"@en,
+        "جدیدیت"@ur ;
+    rdfs:comment "1960s-70s modernist turn away from the progressives."@en .
+
+upkg:ModernPoet a owl:Class ;
+    rdfs:label "Modern poet"@en,
+        "جدید شاعر"@ur ;
+    rdfs:comment "A poet with a known birth year who is not classical. Inferable because birthYear is functional."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Class ;
+                        owl:complementOf upkg:ClassicalPoet ] [ a owl:Restriction ;
+                        owl:onProperty upkg:birthYear ;
+                        owl:someValuesFrom xsd:integer ] ) ] .
+
+upkg:Myanmar a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "Myanmar"@en,
+        "میانمار"@ur .
+
+upkg:NazmNigar a owl:Class ;
+    rdfs:label "Nazm-nigar (nazm poet)"@en,
+        "نظم نگار"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:wrote ;
+                        owl:someValuesFrom upkg:Nazm ] ) ] .
+
+upkg:Shagird a owl:Class ;
+    rdfs:label "Shagird (disciple)"@en,
+        "شاگرد"@ur ;
+    rdfs:comment "A poet with at least one ustad."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass upkg:Poet ;
+                        owl:onProperty upkg:hasUstad ] ) ] .
+
+upkg:Sher a owl:Class ;
+    rdfs:label "Sher (standalone couplet)"@en,
+        "شعر"@ur ;
+    rdfs:subClassOf upkg:LiteraryWork ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:LiteraryWork [ a owl:Restriction ;
+                        owl:hasValue upkg:SherForm ;
+                        owl:onProperty upkg:hasGenre ] ) ] .
+
+upkg:UnitedKingdom a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "United Kingdom"@en,
+        "برطانیہ"@ur .
+
+upkg:UnitedStates a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "United States"@en,
+        "امریکہ"@ur .
+
+upkg:deathYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "death year"@en,
+        "سنِ وفات"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:integer .
+
+upkg:writtenBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "written by"@en,
+        "از"@ur ;
+    rdfs:domain upkg:LiteraryWork ;
+    rdfs:range upkg:Poet ;
+    rdfs:subPropertyOf dct:creator ;
+    owl:inverseOf upkg:wrote .
+
+upkg:ColonialEra a owl:NamedIndividual,
+        upkg:Era ;
+    rdfs:label "Colonial era (1857-1947)"@en,
+        "نوآبادیاتی دور"@ur .
+
+upkg:DeccaniEra a owl:NamedIndividual,
+        upkg:Era ;
+    rdfs:label "Deccani era (c. 1600-1720)"@en,
+        "دکنی دور"@ur .
+
+upkg:GhazalGo a owl:Class ;
+    rdfs:label "Ghazal-go (ghazal poet)"@en,
+        "غزل گو"@ur ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:onProperty upkg:wrote ;
+                        owl:someValuesFrom upkg:Ghazal ] ) ] .
+
+upkg:MughalEra a owl:NamedIndividual,
+        upkg:Era ;
+    rdfs:label "Late Mughal era (1720-1857)"@en,
+        "مغلیہ دور"@ur .
+
+upkg:Nazm a owl:Class ;
+    rdfs:label "Nazm"@en,
+        "نظم"@ur ;
+    rdfs:subClassOf upkg:LiteraryWork ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:LiteraryWork [ a owl:Restriction ;
+                        owl:hasValue upkg:NazmForm ;
+                        owl:onProperty upkg:hasGenre ] ) ] .
+
+upkg:PostIndependenceEra a owl:NamedIndividual,
+        upkg:Era ;
+    rdfs:label "Post-independence era (1947-)"@en,
+        "آزادی کے بعد"@ur .
+
+upkg:ProgressiveWritersMovement a owl:NamedIndividual,
+        upkg:LiteraryMovement ;
+    rdfs:label "Progressive Writers' Movement"@en,
+        "ترقی پسند تحریک"@ur ;
+    rdfs:comment "Founded 1936; literature for social change."@en .
+
+upkg:RekhtaProfilePage a owl:Class ;
+    rdfs:label "Rekhta profile page"@en ;
+    rdfs:comment "A poet's page on rekhta.org."@en ;
+    rdfs:subClassOf owl:Thing,
+        foaf:Document .
+
+upkg:Ustad a owl:Class ;
+    rdfs:label "Ustad (master)"@en,
+        "استاد"@ur ;
+    rdfs:comment "A poet with at least one shagird."@en ;
+    rdfs:subClassOf upkg:Poet ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:Poet [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass upkg:Poet ;
+                        owl:onProperty upkg:hasShagird ] ) ] .
+
+upkg:belongsToSchool a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs to school"@en,
+        "دبستان"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:LiterarySchool .
+
+upkg:birthYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "birth year"@en,
+        "سنِ پیدائش"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range xsd:integer .
+
+upkg:hasLineageAncestor a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has lineage ancestor"@en,
+        "سلسلۂ اساتذہ"@ur ;
+    rdfs:comment "Transitive closure of hasUstad: every ustad above a poet in the silsila."@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet ;
+    owl:inverseOf upkg:hasLineageDescendant .
+
+upkg:hasLineageDescendant a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has lineage descendant"@en,
+        "سلسلۂ تلامذہ"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet ;
+    owl:inverseOf upkg:hasLineageAncestor .
+
+upkg:memberOfMovement a owl:ObjectProperty ;
+    rdfs:label "member of movement"@en,
+        "تحریک"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:LiteraryMovement ;
+    owl:equivalentProperty wdt:P135 .
+
+upkg:DelhiSchool a owl:NamedIndividual,
+        upkg:LiterarySchool ;
+    rdfs:label "Delhi school"@en,
+        "دبستانِ دہلی"@ur ;
+    rdfs:comment "Inward, spare, Sufi-inflected diction."@en .
+
+upkg:GhazalForm a owl:NamedIndividual,
+        upkg:Genre ;
+    rdfs:label "ghazal"@en,
+        "غزل"@ur ;
+    rdfs:comment "Chain of couplets sharing qafiya and radif."@en .
+
+upkg:LiteraryCollective a owl:Class ;
+    rdfs:label "Literary collective"@en,
+        "ادبی حلقہ"@ur ;
+    rdfs:comment "A school (dabistan) or a movement (tehreek)."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( upkg:LiterarySchool upkg:LiteraryMovement ) ] .
+
+upkg:LucknowSchool a owl:NamedIndividual,
+        upkg:LiterarySchool ;
+    rdfs:label "Lucknow school"@en,
+        "دبستانِ لکھنؤ"@ur ;
+    rdfs:comment "Ornate diction, wordplay and outward description."@en .
+
+upkg:NazmForm a owl:NamedIndividual,
+        upkg:Genre ;
+    rdfs:label "nazm"@en,
+        "نظم"@ur ;
+    rdfs:comment "A poem developed around a single theme."@en .
+
+upkg:SherForm a owl:NamedIndividual,
+        upkg:Genre ;
+    rdfs:label "sher"@en,
+        "شعر"@ur ;
+    rdfs:comment "A standalone couplet."@en .
+
+upkg:Ghazal a owl:Class ;
+    rdfs:label "Ghazal"@en,
+        "غزل"@ur ;
+    rdfs:subClassOf upkg:LiteraryWork ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( upkg:LiteraryWork [ a owl:Restriction ;
+                        owl:hasValue upkg:GhazalForm ;
+                        owl:onProperty upkg:hasGenre ] ) ] .
+
+upkg:Place a owl:Class ;
+    rdfs:label "Place"@en,
+        "مقام"@ur ;
+    rdfs:subClassOf owl:Thing,
+        schema:Place .
+
+upkg:diedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "died in"@en,
+        "جائے وفات"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:City ;
+    owl:equivalentProperty wdt:P20 .
+
+upkg:hasGenre a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has form"@en,
+        "صنف"@ur ;
+    rdfs:domain upkg:LiteraryWork ;
+    rdfs:range upkg:Genre .
+
+upkg:hasShagird a owl:ObjectProperty ;
+    rdfs:label "has shagird"@en,
+        "شاگرد"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet ;
+    rdfs:subPropertyOf upkg:hasLineageDescendant ;
+    owl:equivalentProperty wdt:P802 ;
+    owl:inverseOf upkg:hasUstad .
+
+upkg:hasUstad a owl:AsymmetricProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has ustad"@en,
+        "استاد"@ur ;
+    rdfs:comment "The master who corrected (gave islah to) the poet's verse."@en ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:Poet ;
+    rdfs:subPropertyOf upkg:hasLineageAncestor ;
+    owl:equivalentProperty wdt:P1066 ;
+    owl:inverseOf upkg:hasShagird .
+
+upkg:City a owl:Class ;
+    rdfs:label "City"@en,
+        "شہر"@ur ;
+    rdfs:subClassOf upkg:Place ;
+    owl:disjointWith upkg:Country .
+
+upkg:India a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "India"@en,
+        "بھارت"@ur .
+
+upkg:LiterarySchool a owl:Class ;
+    rdfs:label "Literary school (dabistan)"@en,
+        "دبستان"@ur ;
+    rdfs:subClassOf upkg:LiteraryCollective ;
+    owl:disjointWith upkg:LiteraryMovement ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( upkg:DelhiSchool upkg:LucknowSchool ) ] .
+
+upkg:Pakistan a owl:NamedIndividual,
+        upkg:Country ;
+    rdfs:label "Pakistan"@en,
+        "پاکستان"@ur .
+
+upkg:bornIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "born in"@en,
+        "جائے پیدائش"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:City ;
+    owl:equivalentProperty wdt:P19 .
+
+upkg:Era a owl:Class ;
+    rdfs:label "Era"@en,
+        "دور"@ur ;
+    rdfs:comment "Historical period in which a poet flourished."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( upkg:DeccaniEra upkg:MughalEra upkg:ColonialEra upkg:PostIndependenceEra ) ] .
+
+upkg:Genre a owl:Class ;
+    rdfs:label "Poetic form"@en,
+        "صنفِ سخن"@ur ;
+    rdfs:comment "Closed set of Urdu poetic forms handled by the KG."@en ;
+    rdfs:subClassOf owl:Thing,
+        skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) ] .
+
+upkg:wrote a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "wrote"@en,
+        "لکھا"@ur ;
+    rdfs:domain upkg:Poet ;
+    rdfs:range upkg:LiteraryWork ;
+    owl:inverseOf upkg:writtenBy .
+
+upkg:LiteraryMovement a owl:Class ;
+    rdfs:label "Literary movement (tehreek)"@en,
+        "ادبی تحریک"@ur ;
+    rdfs:subClassOf upkg:LiteraryCollective .
+
+upkg:locatedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "located in (present-day country)"@en,
+        "واقع"@ur ;
+    rdfs:domain upkg:City ;
+    rdfs:range upkg:Country .
+
+upkg:Country a owl:Class ;
+    rdfs:label "Country"@en,
+        "ملک"@ur ;
+    rdfs:comment "A present-day country; used to group birth/death places."@en ;
+    rdfs:subClassOf upkg:Place .
+
+upkg:LiteraryWork a owl:Class ;
+    rdfs:label "Literary work"@en,
+        "تخلیق"@ur ;
+    rdfs:comment "A poem catalogued by Rekhta: a ghazal, nazm or standalone sher."@en ;
+    rdfs:subClassOf owl:Thing,
+        schema:CreativeWork .
+
+upkg:Poet a owl:Class ;
+    rdfs:label "Poet"@en,
+        "شاعر"@ur ;
+    rdfs:comment "A person who composed Urdu poetry (sha'ir)."@en ;
+    rdfs:subClassOf owl:Thing,
+        foaf:Person,
+        schema:Person .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:DelhiSchool upkg:LucknowSchool ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:India upkg:Pakistan upkg:Myanmar upkg:UnitedKingdom upkg:UnitedStates upkg:Bangladesh ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( upkg:Ghazal upkg:Nazm upkg:Sher ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( upkg:Poet upkg:LiteraryWork upkg:Genre upkg:LiteraryCollective upkg:Era upkg:Place upkg:RekhtaProfilePage ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:DeccaniEra upkg:MughalEra upkg:ColonialEra upkg:PostIndependenceEra ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:ProgressiveWritersMovement upkg:HalqaEArbabEZauq upkg:AligarhMovement upkg:Jadeediyat ) .
+

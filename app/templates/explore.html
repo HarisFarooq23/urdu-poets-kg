@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reasoner classes{% endblock %}
+{% block body %}
+<p class="eyebrow">Inference · HermiT · OWL 2 RL · SWRL</p>
+<h1>What the <i>reasoner</i> inferred</h1>
+<p class="lede">None of these memberships is asserted in the data: every poet is only typed <code>upkg:Poet</code>, every work
+only <code>upkg:LiteraryWork</code>. The classes below are <em>defined</em> (<code>owl:equivalentClass</code>) and were populated
+by HermiT, the OWL 2 RL closure and the SWRL rules.</p>
+<div class="stats">
+  <div><b>{{ '{:,}'.format((works.Ghazal or 0)|int) }}</b><span>ghazals</span></div>
+  <div><b>{{ '{:,}'.format((works.Nazm or 0)|int) }}</b><span>nazms</span></div>
+  <div><b>{{ '{:,}'.format((works.Sher or 0)|int) }}</b><span>shers</span></div>
+  <div><b>{{ classes|length }}</b><span>defined poet classes</span></div>
+</div>
+<div class="cols">
+{% for c, d in classes.items() %}
+  <section class="card" id="{{ c|local }}">
+    <h3>{{ d.label }}<small>{{ c|local }} · {{ d.members|length }}</small></h3>
+    {% if d.comment %}<p class="muted">{{ d.comment }}</p>{% endif %}
+    <p>{% for s, n in d.members %}<a href="/poet/{{ s }}">{{ n }}</a>{% if not loop.last %} · {% endif %}{% else %}<span class="muted">No poet members (works-level class, or open-world: absence is not proof).</span>{% endfor %}</p>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

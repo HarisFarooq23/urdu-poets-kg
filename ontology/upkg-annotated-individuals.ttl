@@ -1,0 +1,178 @@
+@prefix city: <https://w3id.org/upkg/city/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix poet: <https://w3id.org/upkg/poet/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix upkg: <https://w3id.org/upkg/ontology#> .
+@prefix work: <https://w3id.org/upkg/work/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/upkg/test-individuals> a owl:Ontology ;
+    rdfs:comment "Eighteen hand-annotated individuals (10 poets, 4 cities, 4 works) for testing the UPKG defined classes in Protege."@en ;
+    owl:imports <https://w3id.org/upkg/ontology> .
+
+city:agra a owl:NamedIndividual,
+        upkg:City ;
+    rdfs:label "Agra"@en ;
+    rdfs:comment "Expected: nothing new."@en ;
+    upkg:locatedIn upkg:India .
+
+city:islamabad a upkg:City ;
+    upkg:locatedIn upkg:Pakistan .
+
+city:malihabad a upkg:City ;
+    upkg:locatedIn upkg:India .
+
+city:yangon a owl:NamedIndividual,
+        upkg:City ;
+    rdfs:label "Yangon (Rangoon)"@en ;
+    rdfs:comment "Expected: nothing new."@en ;
+    upkg:locatedIn upkg:Myanmar .
+
+poet:allama-iqbal a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Allama Iqbal"@en ;
+    rdfs:comment "Expected: Shagird, ModernPoet, PakistanBornPoet; hasDadaUstad Zauq (property chain); hasLineageAncestor Dagh, Zauq, Shah Naseer (transitive); bornInCountry Pakistan (chain)."@en ;
+    upkg:birthYear 1877 ;
+    upkg:bornIn city:sialkot ;
+    upkg:deathYear 1938 ;
+    upkg:diedIn city:lahore ;
+    upkg:hasUstad poet:dagh-dehlvi .
+
+poet:bahadur-shah-zafar a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Bahadur Shah Zafar"@en ;
+    rdfs:comment "Expected: Shagird, ClassicalPoet, DiedAbroadPoet (died in Myanmar = complement of {India, Pakistan}); GreatUstad is NOT expected for anyone here."@en ;
+    upkg:birthYear 1775 ;
+    upkg:bornIn city:delhi ;
+    upkg:deathYear 1862 ;
+    upkg:diedIn city:yangon ;
+    upkg:hasUstad poet:mirza-ghalib,
+        poet:shah-naseer,
+        poet:sheikh-ibrahim-zauq .
+
+poet:josh-malihabadi a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Josh Malihabadi"@en ;
+    rdfs:comment "Expected: CrossBorderPoet (born India, died Pakistan), ProgressivePoet, ModernPoet."@en ;
+    upkg:birthYear 1898 ;
+    upkg:bornIn city:malihabad ;
+    upkg:deathYear 1982 ;
+    upkg:diedIn city:islamabad ;
+    upkg:memberOfMovement upkg:ProgressiveWritersMovement .
+
+poet:khwaja-haidar-ali-aatish a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Atish"@en ;
+    rdfs:comment "Expected: LucknowSchoolPoet, ClassicalPoet. Also try asserting DelhiSchoolPoet: HermiT reports an inconsistency (belongsToSchool is functional)."@en ;
+    upkg:belongsToSchool upkg:LucknowSchool ;
+    upkg:birthYear 1778 ;
+    upkg:deathYear 1847 .
+
+work:dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals a owl:NamedIndividual,
+        upkg:LiteraryWork ;
+    rdfs:label "dil-e-nadan tujhe hua kya hai (hand-annotated)"@en ;
+    rdfs:comment "Expected: Ghazal (hasValue GhazalForm); makes Ghalib a GhazalGo (inverse of writtenBy)."@en ;
+    upkg:hasGenre upkg:GhazalForm ;
+    upkg:writtenBy poet:mirza-ghalib .
+
+work:gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals a owl:NamedIndividual,
+        upkg:LiteraryWork ;
+    rdfs:label "gulon mein rang bhare"@en ;
+    rdfs:comment "Expected: Ghazal."@en ;
+    upkg:hasGenre upkg:GhazalForm ;
+    upkg:writtenBy poet:faiz-ahmad-faiz .
+
+work:mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms a owl:NamedIndividual,
+        upkg:LiteraryWork ;
+    rdfs:label "mujh se pahli si mohabbat"@en ;
+    rdfs:comment "Expected: Nazm."@en ;
+    upkg:hasGenre upkg:NazmForm ;
+    upkg:writtenBy poet:faiz-ahmad-faiz .
+
+city:lahore a owl:NamedIndividual,
+        upkg:City ;
+    rdfs:label "Lahore"@en ;
+    rdfs:comment "Expected: nothing new."@en ;
+    upkg:locatedIn upkg:Pakistan .
+
+city:sialkot a upkg:City ;
+    upkg:locatedIn upkg:Pakistan .
+
+poet:dagh-dehlvi a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Dagh Dehlvi"@en ;
+    rdfs:comment "Expected: Ustad, Shagird, LineageLink, ClassicalPoet (b. 1831)."@en ;
+    upkg:belongsToSchool upkg:DelhiSchool ;
+    upkg:birthYear 1831 ;
+    upkg:deathYear 1905 ;
+    upkg:hasUstad poet:sheikh-ibrahim-zauq .
+
+poet:noon-meem-rashid a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( work:afsaana-e-shahr-noon-meem-rashid-nazms ) ] ;
+            owl:onProperty upkg:wrote ],
+        owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "N. M. Rashid"@en ;
+    rdfs:comment "Expected: NazmNigar and - thanks to the closure axiom 'wrote only {afsaana-e-shahr}' - NonGhazalPoet. Remove the closure axiom and NonGhazalPoet is no longer inferred (open-world assumption)."@en ;
+    upkg:birthYear 1910 ;
+    upkg:deathYear 1975 ;
+    upkg:memberOfMovement upkg:HalqaEArbabEZauq .
+
+work:afsaana-e-shahr-noon-meem-rashid-nazms a owl:NamedIndividual,
+        upkg:LiteraryWork ;
+    rdfs:label "Afsana-e-Shahr"@en ;
+    rdfs:comment "Expected: Nazm."@en ;
+    upkg:hasGenre upkg:NazmForm ;
+    upkg:writtenBy poet:noon-meem-rashid .
+
+poet:faiz-ahmad-faiz a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Faiz Ahmad Faiz"@en ;
+    rdfs:comment "Expected: ModernPoet (complement of ClassicalPoet, because birthYear is functional), ProgressivePoet, MovementPoet, NazmNigar, GhazalGo, MultiFormPoet."@en ;
+    upkg:birthYear 1911 ;
+    upkg:bornIn city:sialkot ;
+    upkg:deathYear 1984 ;
+    upkg:diedIn city:lahore ;
+    upkg:memberOfMovement upkg:ProgressiveWritersMovement .
+
+poet:mirza-ghalib a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Mirza Ghalib"@en ;
+    rdfs:comment "Expected: GhazalGo, ClassicalPoet, DelhiSchoolPoet, Ustad."@en ;
+    upkg:belongsToSchool upkg:DelhiSchool ;
+    upkg:birthYear 1797 ;
+    upkg:bornIn city:agra ;
+    upkg:deathYear 1869 ;
+    upkg:diedIn city:delhi .
+
+poet:shah-naseer a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Shah Naseer"@en ;
+    rdfs:comment "Expected: Ustad, GrandUstad, ClassicalPoet, DelhiSchoolPoet."@en ;
+    upkg:belongsToSchool upkg:DelhiSchool ;
+    upkg:birthYear 1756 ;
+    upkg:bornIn city:delhi ;
+    upkg:deathYear 1838 .
+
+poet:sheikh-ibrahim-zauq a owl:NamedIndividual,
+        upkg:Poet ;
+    rdfs:label "Zauq"@en ;
+    rdfs:comment "Expected: Ustad, Shagird, LineageLink, GrandUstad, ClassicalPoet; hasLineageAncestor Shah Naseer."@en ;
+    upkg:belongsToSchool upkg:DelhiSchool ;
+    upkg:birthYear 1789 ;
+    upkg:bornIn city:delhi ;
+    upkg:deathYear 1854 ;
+    upkg:diedIn city:delhi ;
+    upkg:hasUstad poet:shah-naseer .
+
+city:delhi a owl:NamedIndividual,
+        upkg:City ;
+    rdfs:label "Delhi"@en ;
+    rdfs:comment "Expected: nothing new; located in India."@en ;
+    upkg:locatedIn upkg:India .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( poet:allama-iqbal poet:bahadur-shah-zafar poet:dagh-dehlvi poet:faiz-ahmad-faiz poet:josh-malihabadi poet:khwaja-haidar-ali-aatish poet:mirza-ghalib poet:noon-meem-rashid poet:shah-naseer poet:sheikh-ibrahim-zauq work:afsaana-e-shahr-noon-meem-rashid-nazms work:dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals work:gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals work:mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms ) .
+

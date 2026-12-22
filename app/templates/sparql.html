@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}SPARQL{% endblock %}
+{% block body %}
+<p class="eyebrow">SPARQL 1.1 Protocol · local + federated</p>
+<h1>Ask <i>the graph</i></h1>
+<p class="lede">This page is also an endpoint: <code>GET /sparql?query=…</code> returns
+<code>application/sparql-results+json</code>. Federated <code>SERVICE</code> clauses to Wikidata and DBpedia are evaluated live.</p>
+<label class="field">Competency question
+<select id="ex"><option value="">Choose one…</option>
+{% for e in examples %}<option value="{{ loop.index0 }}">{{ e.title }}</option>{% endfor %}</select></label>
+<textarea id="q" spellcheck="false">{{ prefixes }}
+SELECT ?name ?born WHERE { ?p a upkg:ClassicalPoet ; foaf:name ?name ; upkg:birthYear ?born } ORDER BY ?born</textarea>
+<button class="btn" id="run">Run query</button> <span id="info" class="muted" style="margin-left:12px"></span>
+<div id="out" style="margin-top:24px"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const EX = {{ examples|tojson }};
+document.getElementById('ex').onchange = e => { if (e.target.value !== '') document.getElementById('q').value = EX[e.target.value].query; };
+document.getElementById('run').onclick = async () => {
+  const info = document.getElementById('info'), out = document.getElementById('out');
+  info.textContent = 'running…'; out.innerHTML = '';
+  const t = performance.now();
+  const r = await fetch('/sparql', {method: 'POST', body: new URLSearchParams({query: document.getElementById('q').value})});
+  if (!r.ok) { info.textContent = await r.text(); return; }
+  const ct = r.headers.get('content-type');
+  if (!ct.includes('json')) { out.innerHTML = '<pre></pre>'; out.firstChild.textContent = await r.text(); info.textContent=''; return; }
+  const j = await r.json();
+  if ('boolean' in j) { info.textContent = 'ASK → ' + j.boolean; return; }
+  const vars = j.head.vars, rows = j.results.bindings;
+  info.textContent = rows.length + ' rows · ' + ((performance.now() - t) / 1000).toFixed(2) + ' s';
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const cell = b => !b ? '' : b.type === 'uri' ? `<a href="${b.value.replace('https://w3id.org/upkg/', '/')}">${esc(b.value.replace(/^.*[\/#]/, ''))}</a>` : esc(b.value);
+  out.innerHTML = '<table class="list"><thead><tr>' + vars.map(v => `<th>${v}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + vars.map(v => `<td>${cell(r[v])}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+};
+</script>
+{% endblock %}

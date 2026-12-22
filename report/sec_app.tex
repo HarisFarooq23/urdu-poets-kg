@@ -1,0 +1,25 @@
+Silsila Explorer (\texttt{app/}) is the bonus end-user application. It is a Flask web application whose every page is built from SPARQL queries over the reasoned graph, and its back-end can be switched from the in-memory RDFLib graph to the GraphDB endpoint by setting \texttt{UPKG\_ENDPOINT}, so the same code runs against the published repository. It offers six views (Fig.~\ref{fig:app}):
+\begin{itemize}
+\item \textbf{Poet index} with live search over English, takhallus and Urdu names (Nastaliq script), plus headline counts computed by SPARQL.
+\item \textbf{Poet profile} (\texttt{/poet/<slug>}): facts, \emph{badges} for every class the reasoner inferred (Fig.~\ref{fig:app}b shows Dagh as Classical poet, Grand ustad, Great ustad, Lineage link and others), the ustad and shagird lists, the transitive \texttt{hasUstad+} silsila with generation counts, an interactive lineage graph (vis-network), contemporaries from SWRL rule R2, works by form, and external links.
+\item \textbf{Live federated view}: a button runs a SPARQL query with a \texttt{SERVICE} clause to Wikidata at request time and shows exact dates, places, occupations and the Wikidata description (Fig.~\ref{fig:app}c). Wikidata returns two different death dates for Majrooh, a data-quality observation that only federation makes visible.
+\item \textbf{Lineage map} (\texttt{/silsila}): the complete ustad--shagird network laid out by generation and coloured by dabistan.
+\item \textbf{Reasoner classes} (\texttt{/explore}): every defined class with its members, making the reasoning results browsable.
+\item \textbf{SPARQL endpoint} (\texttt{/sparql}): a SPARQL~1.1 protocol endpoint (\texttt{GET /sparql?query=} returns \texttt{application/sparql-results+json}) with an editor preloaded with the competency questions.
+\end{itemize}
+Each resource IRI is dereferenceable with content negotiation: \texttt{Accept: text/turtle} (or \texttt{?format=ttl}) returns the resource's description in Turtle, so the application doubles as a linked-data server. Testing found and fixed two practical problems: RDFLib's SPARQL parser is not thread-safe under Flask's threaded server (queries are now serialised by a lock), and the OWL~2~RL closure makes every class \prop{owl:equivalentClass} to itself, so the class browser filters for genuine (blank-node) definitions.
+
+\begin{figure*}[t]
+\centering
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\includegraphics[width=0.325\textwidth]{app_home.jpg} &
+\includegraphics[width=0.325\textwidth]{app_poet_dagh.jpg} &
+\includegraphics[width=0.325\textwidth]{app_live_federated.jpg} \\
+\footnotesize (a) Poet index & \footnotesize (b) Profile with inferred-class badges & \footnotesize (c) Silsila graph and live Wikidata facts \\[3pt]
+\includegraphics[width=0.325\textwidth]{app_silsila_map.jpg} &
+\includegraphics[width=0.325\textwidth]{app_reasoner_classes.jpg} &
+\includegraphics[width=0.325\textwidth]{app_sparql.jpg} \\
+\footnotesize (d) Lineage map by generation & \footnotesize (e) Reasoner classes & \footnotesize (f) SPARQL endpoint and editor \\
+\end{tabular}
+\caption{Silsila Explorer, the end-user application. All views are generated from SPARQL over the reasoned graph; (c) also queries Wikidata live through \texttt{SERVICE}.}\label{fig:app}
+\end{figure*}

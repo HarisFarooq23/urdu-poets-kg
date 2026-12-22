@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Silsila Explorer{% endblock %} · Urdu Poets KG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% block topbar %}
+<header class="top">
+  <a class="brand" href="/"><i>sil</i>sila<span class="ur">سلسلہ</span></a>
+  <nav>
+    {% for href, label in [('/#index', 'Poets'), ('/silsila', 'Lineage map'), ('/explore', 'Reasoner'), ('/sparql', 'SPARQL'), ('/ontology', 'Ontology')] %}
+    <a href="{{ href }}" class="{{ 'on' if request.path == href }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+{% endblock %}
+{% block main %}<main class="page">{% block body %}{% endblock %}</main>{% endblock %}
+<footer class="site">
+  <span>Urdu Poets Knowledge Graph · AI311 KRR · Fall 2026</span>
+  <span>Back-end: {{ backend }}</span>
+  <span>Data: Rekhta (MIT) + curation · Wikidata · DBpedia</span>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+# X4  Poets born in present-day India who died in present-day Pakistan, or vice versa.   [local]
+SELECT ?name ?born ?bornCountry ?died ?diedCountry WHERE {
+  ?p a upkg:CrossBorderPoet ; foaf:name ?name ;
+     upkg:bornIn/rdfs:label ?born ; upkg:diedIn/rdfs:label ?died ;
+     upkg:bornInCountry/rdfs:label ?bornCountry ; upkg:diedInCountry/rdfs:label ?diedCountry .
+  FILTER(lang(?bornCountry) = "en" && lang(?diedCountry) = "en")
+} ORDER BY ?name

@@ -1,0 +1,9 @@
+# CQ8  Which Progressive Writers' Movement members are in the graph, and when were they born?   [federated]
+SELECT ?name ?birthDate ?birthPlaceLabel WHERE {
+  ?p a upkg:ProgressivePoet ; foaf:name ?name ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P569 ?birthDate .
+    OPTIONAL { ?wd wdt:P19 ?bp . ?bp rdfs:label ?birthPlaceLabel FILTER(lang(?birthPlaceLabel) = "en") }
+  }
+} ORDER BY ?birthDate

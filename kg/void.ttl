@@ -1,0 +1,52 @@
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix poet: <https://w3id.org/upkg/poet/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/upkg/dataset> a void:Dataset ;
+    dct:description "Urdu poets, their ghazals, nazms and shers (from the Rekhta catalogue), schools, movements, eras, places and ustad-shagird lineages, linked to Wikidata and DBpedia."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://huggingface.co/datasets/Pranjalya/ghazals-nazms-shers-rekhta> ;
+    dct:title "Urdu Poets Knowledge Graph"@en ;
+    void:exampleResource poet:mirza-ghalib ;
+    void:sparqlEndpoint <http://localhost:7200/repositories/upkg> ;
+    void:subset <https://w3id.org/upkg/graph/data>,
+        <https://w3id.org/upkg/graph/enrichment>,
+        <https://w3id.org/upkg/graph/links>,
+        <https://w3id.org/upkg/linkset/dbpedia>,
+        <https://w3id.org/upkg/linkset/wikidata> ;
+    void:uriSpace "https://w3id.org/upkg/" ;
+    void:vocabulary dct:,
+        skos:,
+        foaf:,
+        schema:,
+        <https://w3id.org/upkg/ontology> .
+
+<https://w3id.org/upkg/activity/wikidata-enrichment> a prov:Activity ;
+    prov:used <https://dbpedia.org/sparql>,
+        <https://query.wikidata.org/sparql> .
+
+<https://w3id.org/upkg/graph/data> void:triples 32079 .
+
+<https://w3id.org/upkg/graph/enrichment> void:triples 229 ;
+    prov:wasGeneratedBy <https://w3id.org/upkg/activity/wikidata-enrichment> .
+
+<https://w3id.org/upkg/graph/links> void:triples 340 .
+
+<https://w3id.org/upkg/linkset/dbpedia> a void:Linkset ;
+    void:linkPredicate owl:sameAs ;
+    void:target dbr: ;
+    void:triples 82 .
+
+<https://w3id.org/upkg/linkset/wikidata> a void:Linkset ;
+    void:linkPredicate owl:sameAs ;
+    void:target wd: ;
+    void:triples 166 .
+

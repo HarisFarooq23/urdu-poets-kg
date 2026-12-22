@@ -1,0 +1,10 @@
+# CQ9  Which poets were born in one city and died in another?   [federated: places from Wikidata]
+SELECT ?name ?bornIn ?diedIn WHERE {
+  ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P19 ?b ; wdt:P20 ?d . FILTER(?b != ?d)
+    ?b rdfs:label ?bornIn FILTER(lang(?bornIn) = "en")
+    ?d rdfs:label ?diedIn FILTER(lang(?diedIn) = "en")
+  }
+} ORDER BY ?name

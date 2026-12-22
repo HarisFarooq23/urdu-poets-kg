@@ -1,0 +1,6 @@
+# CQ5  Which poets wrote in two or more forms?   [local]
+SELECT ?name (COUNT(DISTINCT ?form) AS ?forms) (GROUP_CONCAT(DISTINCT ?formLabel; separator=", ") AS ?formList) WHERE {
+  ?w upkg:writtenBy ?p ; upkg:hasGenre ?form .
+  ?form rdfs:label ?formLabel FILTER(lang(?formLabel) = "en")
+  ?p foaf:name ?name .
+} GROUP BY ?name HAVING (COUNT(DISTINCT ?form) >= 2) ORDER BY DESC(?forms) ?name

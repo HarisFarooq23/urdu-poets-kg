@@ -1,0 +1,10 @@
+{
+ "real": {
+  "conforms": true,
+  "violations": 0
+ },
+ "injected": {
+  "conforms": false,
+  "violations": 8
+ }
+}

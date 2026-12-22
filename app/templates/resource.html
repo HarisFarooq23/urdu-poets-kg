@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ uri|local }}{% endblock %}
+{% block body %}
+<p class="eyebrow">{{ kind }}</p>
+<h1><i>{{ uri|local }}</i></h1>
+<p class="uri"><code>{{ uri }}</code> · <a href="?format=ttl">Turtle</a></p>
+<table class="list"><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.p|local }}</td><td class="{{ 'ur' if r.o and r.o[:1] > '\u0600' else '' }}">
+  {% if r.o.startswith('http') %}<a href="{{ r.o|internal }}">{{ r.olabel or (r.o|local) }}</a>{% else %}{{ r.o }}{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% if inv %}<h2 style="margin-top:40px">Incoming links</h2><table class="list"><tbody>
+{% for r in inv %}<tr><td><a href="{{ r.s|internal }}">{{ r.slabel or (r.s|local) }}</a></td><td>{{ r.p|local }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}

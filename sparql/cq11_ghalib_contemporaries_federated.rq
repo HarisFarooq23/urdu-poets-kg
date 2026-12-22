@@ -1,0 +1,11 @@
+# CQ11  Which poets were alive at the same time as Ghalib?   [federated: dates from Wikidata]
+SELECT ?name ?birth ?death WHERE {
+  poet:mirza-ghalib owl:sameAs ?gwd . FILTER(STRSTARTS(STR(?gwd), "http://www.wikidata.org/entity/"))
+  ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd . FILTER(?p != poet:mirza-ghalib)
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?gwd wdt:P569 ?gb ; wdt:P570 ?gd .
+    ?wd  wdt:P569 ?birth ; wdt:P570 ?death .
+    FILTER(?birth < ?gd && ?death > ?gb)
+  }
+} ORDER BY ?birth

@@ -1,0 +1,20 @@
+# Only the web app, the reasoned graph, the T-Box and the queries are deployed.
+data/
+report/
+overleaf/
+figures/
+results/
+docs/
+graphdb/
+publish/
+shapes/
+sparql/graphdb/
+app/static/img/raw/*.jpg
+kg/upkg-data.ttl
+kg/upkg-kg.nt
+kg/upkg-links.ttl
+kg/upkg-enrichment.ttl
+ontology/*.owl
+ontology/upkg-annotated-individuals.ttl
+**/__pycache__/
+.claude/

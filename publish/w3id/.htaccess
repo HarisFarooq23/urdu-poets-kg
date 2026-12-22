@@ -1,0 +1,16 @@
+# Persistent identifiers for the Urdu Poets KG (to be submitted as a pull request to
+# https://github.com/perma-id/w3id.org under /upkg/). Redirects w3id.org/upkg/... to the
+# deployed Silsila Explorer, which performs content negotiation (HTML / Turtle / RDF-XML).
+Options +FollowSymLinks
+RewriteEngine on
+
+# ontology document
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ontology$ https://upkg.example.org/ontology [R=303,L]
+RewriteRule ^ontology$ https://upkg.example.org/ontology [R=303,L]
+
+# resources: poet/, work/, sher/, city/
+RewriteRule ^(poet|work|sher|city)/(.+)$ https://upkg.example.org/$1/$2 [R=303,L]
+
+# SPARQL endpoint
+RewriteRule ^sparql$ https://upkg.example.org/sparql [R=307,L]

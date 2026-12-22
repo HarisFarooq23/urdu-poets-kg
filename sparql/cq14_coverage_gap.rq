@@ -1,0 +1,6 @@
+# CQ14  Which poets have no Wikidata match yet (coverage gap)?   [local]
+SELECT ?poet ?name ?born WHERE {
+  ?poet a upkg:Poet ; foaf:name ?name .
+  OPTIONAL { ?poet upkg:birthYear ?born }
+  FILTER NOT EXISTS { ?poet upkg:wikidataID ?id }
+} ORDER BY ?name

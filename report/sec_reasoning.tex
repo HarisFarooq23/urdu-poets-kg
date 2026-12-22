@@ -1,0 +1,80 @@
+\subsection{Strategy: why a hybrid design}
+The obvious plan, loading the complete graph (T-Box plus 102 poets plus 4{,}581 works) into HermiT \cite{hermit} and realising it, did not work on our hardware. On a laptop with 8~GB of RAM, full realisation ran for more than 14 minutes under both Java~8 and Java~25 without finishing, with the machine paging. The works are the problem: each is an individual with a nominal-valued functional property (\prop{hasGenre}) and a functional \prop{writtenBy}, inside a \texttt{AllDifferent} context, so tableau reasoning must consider many equalities. Instead of shrinking the ontology, we split the reasoning by what each engine does well (Fig.~\ref{fig:pipeline}):
+\begin{enumerate}
+\item[\textbf{A.}] \textbf{HermiT (OWL~2~DL) on the poet module}: the T-Box plus poets, places, lineage, links and enrichment, without works (3{,}527 triples). This yields everything that needs full DL: cardinality, complement, datatype facets, nominals.
+\item[\textbf{B.}] \textbf{owlrl (OWL~2~RL) on the full KG} \cite{owlrl,owl2profiles}: the same rule semantics GraphDB's \texttt{owl2-rl} ruleset applies, over all 33{,}564 triples. It classifies works (\cls{Ghazal}, \cls{Nazm}, \cls{Sher}) and derives \prop{wrote}, \prop{practisesForm} and the existential classes \cls{GhazalGo}, \cls{NazmNigar}.
+\item[\textbf{C.}] \textbf{Pellet with SWRL} \cite{pellet,swrl} on the poet module: three rules that need variables or built-ins OWL cannot express.
+\item[\textbf{D.}] \textbf{HermiT on eleven deliberately broken copies} to test that the axioms detect errors.
+\item[\textbf{E.}] \textbf{An open-world versus closure experiment.}
+\end{enumerate}
+The union of asserted triples and inferences from A, B and C is materialised as \texttt{kg/upkg-inferred.ttl} (\INFTOTAL{} triples), which the SPARQL queries and the application use. The whole run takes 6--14 minutes on our laptop (\texttt{scripts/s05\_reason.py}; report in \texttt{results/reasoning\_report.md}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_inferred_classes.png}
+\caption{Members of each defined class after reasoning, by engine. No class membership is asserted in the data: every poet is typed only \cls{Poet}.}\label{fig:inferred}
+\end{figure}
+
+\subsection{Engine A: OWL 2 DL realisation with HermiT}
+HermiT reported the poet module \emph{consistent}, with \emph{no unsatisfiable classes}, and classified and realised it in about 63~s. Because the data asserts only \cls{Poet}, every membership in Fig.~\ref{fig:inferred} is an entailment. Selected results:
+\begin{itemize}
+\item \textbf{Lineage}: 17 \cls{Ustad}, 31 \cls{Shagird}, 9 \cls{LineageLink} (e.g.\ Zauq, Dagh, Jigar, Ameer Minai, Atish), 7 \cls{GrandUstad} and 5 \cls{GreatUstad} (Ameer Minai, Dagh, Ghalib, Mushafi, Zauq). \cls{GreatUstad} requires \emph{three distinct} shagirds; it is inferred only because the A-Box declares the poets pairwise different.
+\item \textbf{Time}: 38 \cls{ClassicalPoet} (datatype facet $<$1857) and 64 \cls{ModernPoet}. The latter is a complement, inferred because \prop{birthYear} is functional: a poet with birth year 1911 cannot also have a birth year below 1857.
+\item \textbf{Geography}: 85 \cls{IndiaBornPoet}, 12 \cls{PakistanBornPoet}, 15 \cls{CrossBorderPoet} (e.g.\ Josh, Jaun Elia, Habib Jalib, Fahmida Riaz, who was born in Meerut and died in Lahore), and 3 \cls{DiedAbroadPoet}: Bahadur Shah Zafar (exiled to Rangoon), Ibn-e-Insha (London) and N.\,M.\ Rashid (London). The last class is the complement of an enumeration.
+\item \textbf{Property entailments}: \prop{hasDadaUstad}(Iqbal) = Zauq and \prop{hasDadaUstad}(Majrooh) = Dagh via the chain; \prop{hasLineageAncestor}(Majrooh) = \{Jigar, Dagh, Zauq, Shah Naseer\} via transitivity; \prop{bornInCountry}(Faiz) = Pakistan and \prop{diedInCountry}(Zafar) = Myanmar via chains. In total, 1{,}008 DL-entailed triples are added to the graph.
+\end{itemize}
+
+\subsection{Engine B: OWL 2 RL materialisation}
+owlrl expanded the 33{,}564 asserted triples to 135{,}842 in about 110~s. Most of the growth comes from \prop{owl:sameAs} semantics (every fact is copied onto the Wikidata and DBpedia aliases) and from reflexive and schema triples. The classifier assigned 1{,}858 \cls{Ghazal}, 900 \cls{Nazm} and 1{,}823 \cls{Sher} individuals and found 42 \cls{GhazalGo}, 32 \cls{NazmNigar} and 32 \cls{MultiFormPoet}. As expected, OWL~2~RL derives \emph{zero} \cls{Ustad} or \cls{ClassicalPoet} members: min-cardinality, datatype facets and complement on the right-hand side of an equivalence are outside the profile. This is a concrete reason to keep a DL reasoner alongside a rule-based triple store such as GraphDB.
+
+The materialised graph keeps only inferences whose subject is a UPKG resource. An early version also kept edges whose \emph{object} had been rewritten to a Wikidata alias (\texttt{poet:iqbal hasUstad wd:Q\ldots}). These made a naive \texttt{COUNT} of lineage edges return 85 instead of 33, and we now remove them (18{,}372 triples).
+
+\subsection{Engine C: SWRL rules with Pellet}
+Three rules (\texttt{ontology/upkg-rules.owl}) capture knowledge outside OWL's tree-shaped expressivity:
+\begin{lstlisting}[language={},keywordstyle=\ttfamily]
+R1 hasUstad(?x,?y) ^ belongsToSchool(?y,?s) -> inTraditionOf(?x,?s)
+R2 Poet(?a) ^ Poet(?b) ^ birthYear(?a,?ba) ^ deathYear(?a,?da) ^ birthYear(?b,?bb)
+   ^ deathYear(?b,?db) ^ lessThan(?ba,?db) ^ lessThan(?bb,?da) ^ differentFrom(?a,?b)
+   -> contemporaryOf(?a,?b)
+R3 hasUstad(?x,?y) ^ belongsToSchool(?x,?s1) ^ belongsToSchool(?y,?s2) ^ differentFrom(?s1,?s2)
+   -> CrossSchoolShagird(?x)
+\end{lstlisting}
+R1 compares two variables bound to the same school, R2 compares numbers with built-ins, and R3 compares two \emph{different} variables: none can be written as an OWL class expression. Pellet completed in 260--600~s depending on machine load. R1 places shagirds who have no school of their own into their ustad's tradition (Iqbal, Jigar and Majrooh into the Delhi tradition). R2 produced 2{,}099 symmetric \prop{contemporaryOf} pairs, which answer CQ11 locally. R3 found exactly one cross-school shagird: \textbf{Ameerullah Tasleem}, a Lucknow poet trained by the Delhi poet Naseem Dehlvi. This is historically right, since Tasleem's lineage runs back to Momin of Delhi \cite{sadiq1964}, and it would be tedious to find by hand.
+
+\subsection{Consistency-checking scenarios (D)}
+A consistent ontology may still be too weak to catch errors. To test the axioms, we made eleven copies of the poet module (plus Ghalib's works), injected one realistic error into each, and ran HermiT (Table~\ref{tab:scen}). All eleven behaved as designed. S2/S3 deserve comment. Asserting that Ghalib was born in both Agra and Delhi is \emph{not} inconsistent under OWL's open-world semantics. Because \prop{bornIn} is functional, the reasoner instead \emph{concludes} that Agra and Delhi are the same city. Only after the cities are declared different (S3) does the error surface. This is the unique-name assumption in action, and it is why the A-Box carries \texttt{AllDifferent} axioms.
+
+\begin{table}[t]
+\centering
+\caption{Inconsistency scenarios (HermiT). All 11 pass.}\label{tab:scen}
+\footnotesize
+\begin{tabular}{@{}l p{3.75cm} p{2.0cm} l@{}}
+\toprule
+\# & Injected error & Violated axiom & HermiT \\
+\midrule
+S1 & a Ghalib sher also given form Nazm & functional \prop{hasGenre} & incons. \\
+S2 & Ghalib born in Agra \emph{and} Delhi (no UNA) & functional \prop{bornIn} & consistent$^{*}$ \\
+S3 & S2 + AllDifferent(Agra, Delhi) & UNA & incons. \\
+S4 & Ghalib is his own ustad & irreflexive & incons. \\
+S5 & Zauq made shagird of his shagird Dagh & asymmetric & incons. \\
+S6 & Iqbal typed as a City & disjointness & incons. \\
+S7 & Ghalib given a second birth year & functional & incons. \\
+S8 & Faiz (b.\ 1911) typed ClassicalPoet & facet, disjointness & incons. \\
+S9 & linking error: Ghalib sameAs Mir & UNA & incons. \\
+S10 & a Ghalib sher typed Nazm & Sher, Nazm disjoint & incons. \\
+S11 & Lucknow poet typed DelhiSchoolPoet & functional \prop{belongsToSchool} & incons. \\
+\bottomrule
+\multicolumn{4}{@{}p{8.4cm}@{}}{\scriptsize $^{*}$Expected: the reasoner infers Agra \prop{owl:sameAs} Delhi instead of reporting a clash.}\\
+\end{tabular}
+\end{table}
+
+\subsection{Open world versus closed world (E)}\label{sec:owa}
+\cls{NonGhazalPoet} $\equiv$ \cls{Poet} $\sqcap \neg$\cls{GhazalGo} has \emph{zero} members after reasoning, although several poets have no ghazal in the data. This is correct under the open-world assumption: absence of a recorded ghazal is not evidence of absence. We tested a closure axiom, \prop{wrote} \textsf{only} \{\emph{the catalogued works}\}, on two poets:
+\begin{itemize}
+\item \textbf{N.\,M.\ Rashid}, the modernist known for free-verse nazms. The scrape holds 51 nazms, 5 ghazals and 3 shers. He stays a \cls{GhazalGo}, and closure changes nothing.
+\item \textbf{Mirza Ghalib}. The scrape holds 50 shers and no ghazal. Before closure, nothing follows. After closure, HermiT \emph{correctly} concludes that Ghalib is a \cls{NonGhazalPoet}: a valid entailment from false premises, since Ghalib is the canonical ghazal poet.
+\end{itemize}
+The lesson for knowledge-graph practice is that closure axioms encode a completeness claim about the data. They should be added only where completeness is known, which is why the annotated-individuals file, not the published graph, carries the closure for Rashid's hand-picked work.
+
+\subsection{Reasoning in Prot\'eg\'e}
+The same scenarios can be reproduced in Prot\'eg\'e. Open \texttt{upkg-annotated-individuals.owl}, start HermiT, inspect the yellow inferred types and use \emph{Explain} on, for example, Zauq's \cls{LineageLink} type, which shows the justification through \prop{hasShagird} (inverse of \prop{hasUstad}) and the two min-cardinality definitions. Adding Atish as \cls{DelhiSchoolPoet} makes Prot\'eg\'e report the inconsistency of S11 with its explanation. \texttt{docs/PROTEGE\_GUIDE.md} gives each step, and the OntoGraf/OWLViz plug-ins produce the class diagrams for the rubric's visualisation item.

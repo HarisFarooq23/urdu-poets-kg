@@ -1,0 +1,71 @@
+=== Real KG ===
+Validation Report
+Conforms: True
+
+
+=== KG with injected errors ===
+Validation Report
+Conforms: False
+Results (8):
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:integer ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:maxInclusive Literal("2026", datatype=xsd:integer) ; sh:minInclusive Literal("1600", datatype=xsd:integer) ; sh:path upkg:deathYear ]
+	Focus Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Result Path: upkg:deathYear
+	Message: More than 1 values on <https://w3id.org/upkg/poet/mirza-ghalib>->upkg:deathYear
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype rdf:langString ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("A poet needs exactly one English name.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path foaf:name ]
+	Focus Node: <https://w3id.org/upkg/poet/test-poet>
+	Result Path: foaf:name
+	Message: A poet needs exactly one English name.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("Rekhta slug must be a lowercase URL slug.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path upkg:rekhtaSlug ; sh:pattern Literal("^[a-z0-9-]+$") ]
+	Focus Node: <https://w3id.org/upkg/poet/test-poet>
+	Result Path: upkg:rekhtaSlug
+	Message: Rekhta slug must be a lowercase URL slug.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/altaf-hussain-hali>
+	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+              $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
+	Message: Ustad must have been alive when the shagird was at least 10 years old.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/bahadur-shah-zafar>
+	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+              $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
+	Message: Ustad must have been alive when the shagird was at least 10 years old.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/hargopal-tafta>
+	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+              $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
+	Message: Ustad must have been alive when the shagird was at least 10 years old.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/mir-mehdi-majrooh>
+	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+              $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
+	Message: Ustad must have been alive when the shagird was at least 10 years old.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
+	Source Constraint: [ sh:message Literal("Death year must not precede birth year.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this WHERE { $this upkg:birthYear ?b ; upkg:deathYear ?d . FILTER(?d < ?b) }") ]
+	Message: Death year must not precede birth year.

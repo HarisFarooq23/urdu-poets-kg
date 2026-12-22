@@ -1,0 +1,9 @@
+# X1  Size of every defined (inferred) class - a classification overview.   [local]
+SELECT ?class (COUNT(DISTINCT ?x) AS ?members) WHERE {
+  VALUES ?class { upkg:Ustad upkg:Shagird upkg:LineageLink upkg:GrandUstad upkg:GreatUstad
+                  upkg:ClassicalPoet upkg:ModernPoet upkg:GhazalGo upkg:NazmNigar upkg:MultiFormPoet
+                  upkg:DelhiSchoolPoet upkg:LucknowSchoolPoet upkg:ProgressivePoet upkg:MovementPoet
+                  upkg:PakistanBornPoet upkg:IndiaBornPoet upkg:CrossBorderPoet upkg:DiedAbroadPoet
+                  upkg:Ghazal upkg:Nazm upkg:Sher }
+  OPTIONAL { ?x a ?class }
+} GROUP BY ?class ORDER BY DESC(?members)

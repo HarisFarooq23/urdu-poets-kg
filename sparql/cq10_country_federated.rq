@@ -1,0 +1,8 @@
+# CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]
+SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
+  ?p a upkg:Poet ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P19/wdt:P17 ?c . ?c rdfs:label ?country FILTER(lang(?country) = "en")
+  }
+} GROUP BY ?country ORDER BY DESC(?poets)

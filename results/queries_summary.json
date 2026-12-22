@@ -1,0 +1,116 @@
+{
+ "cq01_schools": {
+  "title": "CQ1  Which poets belong to the Delhi school, and which to the Lucknow school?   [local]",
+  "rows": 40,
+  "status": "ok",
+  "seconds": 0.07
+ },
+ "cq02_ustad_shagird": {
+  "title": "CQ2  Who was the ustad of a given poet (Dagh Dehlvi), and who were that poet's shagirds?   [local]",
+  "rows": 6,
+  "status": "ok",
+  "seconds": 0.02
+ },
+ "cq03_silsila": {
+  "title": "CQ3  What is the full teaching lineage (silsila) above a given poet (Majrooh Sultanpuri)?   [local]",
+  "rows": 4,
+  "status": "ok",
+  "seconds": 0.01
+ },
+ "cq04_ustad_and_shagird": {
+  "title": "CQ4  Which poets were both an ustad and a shagird?   [local, uses the reasoner's LineageLink class]",
+  "rows": 9,
+  "status": "ok",
+  "seconds": 0.02
+ },
+ "cq05_multiform": {
+  "title": "CQ5  Which poets wrote in two or more forms?   [local]",
+  "rows": 42,
+  "status": "ok",
+  "seconds": 0.97
+ },
+ "cq06_form_counts": {
+  "title": "CQ6  How many ghazals, nazms and shers does each poet have?   [local]",
+  "rows": 43,
+  "status": "ok",
+  "seconds": 0.64
+ },
+ "cq07_classical_federated": {
+  "title": "CQ7  Which poets does the reasoner classify as classical (born before 1857)?   [federated]",
+  "rows": 42,
+  "status": "ok",
+  "seconds": 142.93
+ },
+ "cq08_progressives_federated": {
+  "title": "CQ8  Which Progressive Writers' Movement members are in the graph, and when were they born?   [federated]",
+  "rows": 15,
+  "status": "ok",
+  "seconds": 45.44
+ },
+ "cq09_born_died_federated": {
+  "title": "CQ9  Which poets were born in one city and died in another?   [federated: places from Wikidata]",
+  "rows": 87,
+  "status": "ok",
+  "seconds": 575.65
+ },
+ "cq10_country_federated": {
+  "title": "CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]",
+  "rows": 5,
+  "status": "ok",
+  "seconds": 433.53
+ },
+ "cq11_ghalib_contemporaries_federated": {
+  "title": "CQ11  Which poets were alive at the same time as Ghalib?   [federated: dates from Wikidata]",
+  "rows": 34,
+  "status": "ok",
+  "seconds": 747.51
+ },
+ "cq12_lucknow_descriptions_federated": {
+  "title": "CQ12  What is the English description of each Lucknow-school poet?   [federated: Wikidata + DBpedia]",
+  "rows": 14,
+  "status": "ok",
+  "seconds": 78.68
+ },
+ "cq13_grand_ustads": {
+  "title": "CQ13  Which ustads had shagirds who themselves became ustads?   [local, reasoner class GrandUstad]",
+  "rows": 18,
+  "status": "ok",
+  "seconds": 0.02
+ },
+ "cq14_coverage_gap": {
+  "title": "CQ14  Which poets have no Wikidata match yet (coverage gap)?   [local]",
+  "rows": 10,
+  "status": "ok",
+  "seconds": 0.03
+ },
+ "x01_class_summary": {
+  "title": "X1  Size of every defined (inferred) class - a classification overview.   [local]",
+  "rows": 21,
+  "status": "ok",
+  "seconds": 0.21
+ },
+ "x02_lineage_vs_wikidata_federated": {
+  "title": "X2  Which of our ustad-shagird links are missing from Wikidata (P1066 'student of')?   [federated]",
+  "rows": 23,
+  "status": "ok",
+  "seconds": 111.88
+ },
+ "x03_died_abroad": {
+  "title": "X3  Poets who died outside India and Pakistan (complement-of-enumeration class).   [local]",
+  "rows": 3,
+  "status": "ok",
+  "seconds": 0.02
+ },
+ "x04_cross_border": {
+  "title": "X4  Poets born in present-day India who died in present-day Pakistan, or vice versa.   [local]",
+  "rows": 15,
+  "status": "ok",
+  "seconds": 0.02
+ },
+ "x05_rekhta_slug_drift_federated": {
+  "title": "X5  Data-quality: Rekhta slugs that differ between the source dataset and Wikidata P9459.   [federated]",
+  "rows": 3,
+  "status": "ok",
+  "seconds": 324.11
+ }
+}

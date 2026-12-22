@@ -1,0 +1,5 @@
+# X3  Poets who died outside India and Pakistan (complement-of-enumeration class).   [local]
+SELECT ?name ?city ?country WHERE {
+  ?p a upkg:DiedAbroadPoet ; foaf:name ?name ; upkg:diedIn ?c .
+  ?c rdfs:label ?city ; upkg:locatedIn/rdfs:label ?country FILTER(lang(?country) = "en")
+}

@@ -1,0 +1,513 @@
+@prefix city: <https://w3id.org/upkg/city/> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix poet: <https://w3id.org/upkg/poet/> .
+@prefix upkg: <https://w3id.org/upkg/ontology#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+city:agra owl:sameAs wd:Q42941 .
+
+city:ahmedabad owl:sameAs wd:Q1070 .
+
+city:aligarh owl:sameAs wd:Q201832 .
+
+city:allahabad owl:sameAs wd:Q162442 .
+
+city:ambala owl:sameAs wd:Q456624 .
+
+city:amritsar owl:sameAs wd:Q48403 .
+
+city:amroha owl:sameAs wd:Q584515 .
+
+city:andole owl:sameAs wd:Q3424024 .
+
+city:aonla owl:sameAs wd:Q581791 .
+
+city:aurangabad owl:sameAs wd:Q200713 .
+
+city:azamgarh owl:sameAs wd:Q526757 .
+
+city:badayun owl:sameAs wd:Q798839 .
+
+city:balrampur owl:sameAs wd:Q612328 .
+
+city:barabanki owl:sameAs wd:Q3780142 .
+
+city:bareilly owl:sameAs wd:Q213026 .
+
+city:bhopal owl:sameAs wd:Q80989 .
+
+city:bulandshahr owl:sameAs wd:Q861248 .
+
+city:delhi owl:sameAs wd:Q1353 .
+
+city:dera-ghazi-khan owl:sameAs wd:Q999076 .
+
+city:dina owl:sameAs wd:Q1226177 .
+
+city:faizabad owl:sameAs wd:Q842411 .
+
+city:gonda owl:sameAs wd:Q2428556 .
+
+city:gorakhpur owl:sameAs wd:Q5584396 .
+
+city:gujranwala owl:sameAs wd:Q243322 .
+
+city:gwalior owl:sameAs wd:Q158467 .
+
+city:haripur owl:sameAs wd:Q520821 .
+
+city:hoshiarpur owl:sameAs wd:Q928349 .
+
+city:hyderabad owl:sameAs wd:Q1361 .
+
+city:indore owl:sameAs wd:Q66616 .
+
+city:islamabad owl:sameAs wd:Q1362 .
+
+city:jalandhar owl:sameAs wd:Q33377 .
+
+city:jhang owl:sameAs wd:Q1026616 .
+
+city:karachi owl:sameAs wd:Q8660 .
+
+city:khairabad owl:sameAs wd:Q599786 .
+
+city:khushab owl:sameAs wd:Q1249939 .
+
+city:kohat owl:sameAs wd:Q1195983 .
+
+city:lahore owl:sameAs wd:Q11739 .
+
+city:london owl:sameAs wd:Q84 .
+
+city:lucknow owl:sameAs wd:Q47916 .
+
+city:ludhiana owl:sameAs wd:Q200123 .
+
+city:malihabad owl:sameAs wd:Q2543287 .
+
+city:manikpur owl:sameAs wd:Q2247212 .
+
+city:meerut owl:sameAs wd:Q200237 .
+
+city:mohan owl:sameAs wd:Q1925021 .
+
+city:moradabad owl:sameAs wd:Q330643 .
+
+city:mubarakpur owl:sameAs wd:Q12447218 .
+
+city:multan owl:sameAs wd:Q185453 .
+
+city:mumbai owl:sameAs wd:Q1156 .
+
+city:murshidabad owl:sameAs wd:Q1017175 .
+
+city:najibabad owl:sameAs wd:Q2543489 .
+
+city:new-delhi owl:sameAs wd:Q987 .
+
+city:okara owl:sameAs wd:Q968211 .
+
+city:panipat owl:sameAs wd:Q139706 .
+
+city:patna owl:sameAs wd:Q80484 .
+
+city:phillaur owl:sameAs wd:Q2719352 .
+
+city:rae-bareli owl:sameAs wd:Q65424092 .
+
+city:rudauli owl:sameAs wd:Q2551318 .
+
+city:sahiwal owl:sameAs wd:Q523778 .
+
+city:sargodha owl:sameAs wd:Q855997 .
+
+city:sialkot owl:sameAs wd:Q643883 .
+
+city:sikandarabad owl:sameAs wd:Q2717646 .
+
+city:sultanpur owl:sameAs wd:Q1021406 .
+
+city:taunsa owl:sameAs wd:Q3243471 .
+
+city:tonk owl:sameAs wd:Q1000511 .
+
+city:yangon owl:sameAs wd:Q37995 .
+
+upkg:AligarhMovement owl:sameAs wd:Q4726562 .
+
+upkg:Bangladesh owl:sameAs wd:Q902 .
+
+upkg:HalqaEArbabEZauq owl:sameAs wd:Q5643493 .
+
+upkg:India owl:sameAs wd:Q668 .
+
+upkg:Myanmar owl:sameAs wd:Q836 .
+
+upkg:Pakistan owl:sameAs wd:Q843 .
+
+upkg:ProgressiveWritersMovement owl:sameAs wd:Q3631014 .
+
+upkg:UnitedKingdom owl:sameAs wd:Q145 .
+
+upkg:UnitedStates owl:sameAs wd:Q30 .
+
+poet:ada-jafarey owl:sameAs dbr:Ada_Jafri,
+        wd:Q13211492 ;
+    upkg:wikidataID "Q13211492" .
+
+poet:adil-mansuri owl:sameAs dbr:Adil_Mansuri,
+        wd:Q2724090 ;
+    upkg:wikidataID "Q2724090" .
+
+poet:ahmad-faraz owl:sameAs dbr:Ahmad_Faraz,
+        wd:Q379507 ;
+    upkg:wikidataID "Q379507" .
+
+poet:ahmad-mushtaq owl:sameAs wd:Q108673928 ;
+    upkg:wikidataID "Q108673928" .
+
+poet:ahmad-nadeem-qasmi owl:sameAs dbr:Ahmad_Nadeem_Qasmi,
+        wd:Q3694899 ;
+    upkg:wikidataID "Q3694899" .
+
+poet:akbar-allahabadi owl:sameAs dbr:Akbar_Allahabadi,
+        wd:Q3595820 ;
+    upkg:wikidataID "Q3595820" .
+
+poet:akhtar-shirani owl:sameAs dbr:Akhtar_Sheerani,
+        wd:Q4700819 ;
+    upkg:wikidataID "Q4700819" .
+
+poet:akhtarul-iman owl:sameAs dbr:Akhtar_ul_Iman,
+        wd:Q4700820 ;
+    upkg:wikidataID "Q4700820" .
+
+poet:ali-sardar-jafri owl:sameAs dbr:Ali_Sardar_Jafri,
+        wd:Q3595881 ;
+    upkg:wikidataID "Q3595881" .
+
+poet:allama-iqbal owl:sameAs dbr:Muhammad_Iqbal,
+        wd:Q484141 ;
+    upkg:wikidataID "Q484141" .
+
+poet:altaf-hussain-hali owl:sameAs dbr:Altaf_Hussain_Hali,
+        wd:Q1066898 ;
+    upkg:wikidataID "Q1066898" .
+
+poet:ameer-minai owl:sameAs dbr:Amir_Meenai,
+        wd:Q4746598 ;
+    upkg:wikidataID "Q4746598" .
+
+poet:arzoo-lakhnavi owl:sameAs dbr:Arzoo_Lakhnavi,
+        wd:Q99575167 ;
+    upkg:wikidataID "Q99575167" .
+
+poet:asghar-gondvi owl:sameAs dbr:Asghar_Gondvi,
+        wd:Q6677167 ;
+    upkg:wikidataID "Q6677167" .
+
+poet:asrarul-haq-majaz owl:sameAs dbr:Majaz,
+        wd:Q15132657 ;
+    upkg:wikidataID "Q15132657" .
+
+poet:bahadur-shah-zafar owl:sameAs dbr:Bahadur_Shah_Zafar,
+        wd:Q127369 ;
+    upkg:wikidataID "Q127369" .
+
+poet:bashar-nawaz owl:sameAs dbr:Bashar_Nawaz,
+        wd:Q20683549 ;
+    upkg:wikidataID "Q20683549" .
+
+poet:bekhud-dehlvi owl:sameAs dbr:Bekhud_Dehlvi,
+        wd:Q18571742 ;
+    upkg:wikidataID "Q18571742" .
+
+poet:chakbast-brij-narayan owl:sameAs dbr:Brij_Narayan_Chakbast,
+        wd:Q3630316 ;
+    upkg:wikidataID "Q3630316" .
+
+poet:dagh-dehlvi owl:sameAs dbr:Daagh_Dehlvi,
+        wd:Q2886598 ;
+    upkg:wikidataID "Q2886598" .
+
+poet:fahmida-riaz owl:sameAs dbr:Fahmida_Riaz,
+        wd:Q5429572 ;
+    upkg:wikidataID "Q5429572" .
+
+poet:faiz-ahmad-faiz owl:sameAs dbr:Faiz_Ahmad_Faiz,
+        wd:Q381296 ;
+    upkg:wikidataID "Q381296" .
+
+poet:fani-badayuni owl:sameAs dbr:Fani_Badayuni,
+        wd:Q5433865 ;
+    upkg:wikidataID "Q5433865" .
+
+poet:firaq-gorakhpuri owl:sameAs dbr:Firaq_Gorakhpuri,
+        wd:Q82071 ;
+    upkg:wikidataID "Q82071" .
+
+poet:gulzar owl:sameAs dbr:Gulzar,
+        wd:Q468339 ;
+    upkg:wikidataID "Q468339" .
+
+poet:habib-jalib owl:sameAs dbr:Habib_Jalib,
+        wd:Q5636783 ;
+    upkg:wikidataID "Q5636783" .
+
+poet:hafeez-jalandhari owl:sameAs dbr:Hafeez_Jalandhari,
+        wd:Q1593557 ;
+    upkg:wikidataID "Q1593557" .
+
+poet:hargopal-tafta owl:sameAs wd:Q94517876 ;
+    upkg:wikidataID "Q94517876" .
+
+poet:hasrat-mohani owl:sameAs dbr:Hasrat_Mohani,
+        wd:Q3764778 ;
+    upkg:wikidataID "Q3764778" .
+
+poet:ibn-e-insha owl:sameAs dbr:Ibn-e-Insha,
+        wd:Q3694577 ;
+    upkg:wikidataID "Q3694577" .
+
+poet:iftikhar-husain-muztar-khairabadi owl:sameAs dbr:Muztar_Khairabadi,
+        wd:Q6944472 ;
+    upkg:wikidataID "Q6944472" .
+
+poet:insha-allah-khan-insha owl:sameAs dbr:Insha_Allah_Khan,
+        wd:Q1664527 ;
+    upkg:wikidataID "Q1664527" .
+
+poet:jalal-lakhnavi owl:sameAs wd:Q6736639 ;
+    upkg:wikidataID "Q6736639" .
+
+poet:jan-nisar-akhtar owl:sameAs dbr:Jan_Nisar_Akhtar,
+        wd:Q3498015 ;
+    upkg:wikidataID "Q3498015" .
+
+poet:jaun-eliya owl:sameAs dbr:Jaun_Elia,
+        wd:Q3695580 ;
+    upkg:wikidataID "Q3695580" .
+
+poet:jigar-moradabadi owl:sameAs dbr:Jigar_Moradabadi,
+        wd:Q81187 ;
+    upkg:wikidataID "Q81187" .
+
+poet:josh-malihabadi owl:sameAs dbr:Josh_Malihabadi,
+        wd:Q3631671 ;
+    upkg:wikidataID "Q3631671" .
+
+poet:jurat-qalandar-bakhsh owl:sameAs dbr:Qalandar_Bakhsh_Jurat,
+        wd:Q20687324 ;
+    upkg:wikidataID "Q20687324" .
+
+poet:kaifi-azmi owl:sameAs dbr:Kaifi_Azmi,
+        wd:Q82066 ;
+    upkg:wikidataID "Q82066" .
+
+poet:khan-e-arzu owl:sameAs wd:Q7502254 ;
+    upkg:wikidataID "Q7502254" .
+
+poet:khumar-barabankavi owl:sameAs dbr:Khumar_Barabankvi,
+        wd:Q6402952 ;
+    upkg:wikidataID "Q6402952" .
+
+poet:khwaja-haidar-ali-aatish owl:sameAs dbr:Khwaja_Haidar_Ali_Aatish,
+        wd:Q6403425 ;
+    upkg:wikidataID "Q6403425" .
+
+poet:khwaja-meer-dard owl:sameAs dbr:Khwaja_Mir_Dard,
+        wd:Q3694580 ;
+    upkg:wikidataID "Q3694580" .
+
+poet:kishwar-naheed owl:sameAs dbr:Kishwar_Naheed,
+        wd:Q6416670 ;
+    upkg:wikidataID "Q6416670" .
+
+poet:majeed-amjad owl:sameAs dbr:Majeed_Amjad,
+        wd:Q7551966 ;
+    upkg:wikidataID "Q7551966" .
+
+poet:majrooh-sultanpuri owl:sameAs dbr:Majrooh_Sultanpuri,
+        wd:Q1715105 ;
+    upkg:wikidataID "Q1715105" .
+
+poet:makhdoom-mohiuddin owl:sameAs dbr:Makhdoom_Mohiuddin,
+        wd:Q3764772 ;
+    upkg:wikidataID "Q3764772" .
+
+poet:meer-anees owl:sameAs dbr:Mir_Anees,
+        wd:Q6872029 ;
+    upkg:wikidataID "Q6872029" .
+
+poet:meer-hasan owl:sameAs dbr:Mir_Hasan_\(poet\),
+        wd:Q33110531 ;
+    upkg:wikidataID "Q33110531" .
+
+poet:meer-taqi-meer owl:sameAs dbr:Mir_Taqi_Mir,
+        wd:Q1771132 ;
+    upkg:wikidataID "Q1771132" .
+
+poet:meeraji owl:sameAs dbr:Meeraji,
+        wd:Q6807679 ;
+    upkg:wikidataID "Q6807679" .
+
+poet:mirza-ghalib owl:sameAs dbr:Ghalib,
+        wd:Q107000 ;
+    upkg:wikidataID "Q107000" .
+
+poet:mirza-salaamat-ali-dabeer owl:sameAs dbr:Mirza_Salaamat_Ali_Dabeer,
+        wd:Q6874916 ;
+    upkg:wikidataID "Q6874916" .
+
+poet:mohammad-husain-azad owl:sameAs dbr:Muhammad_Husain_Azad,
+        wd:Q1067276 ;
+    upkg:wikidataID "Q1067276" .
+
+poet:mohammad-rafi-sauda owl:sameAs dbr:Mirza_Muhammad_Rafi_Sauda,
+        wd:Q3631204 ;
+    upkg:wikidataID "Q3631204" .
+
+poet:mohsin-naqvi owl:sameAs dbr:Mohsin_Naqvi,
+        wd:Q6894496 ;
+    upkg:wikidataID "Q6894496" .
+
+poet:moin-ahsan-jazbi owl:sameAs wd:Q18572148 ;
+    upkg:wikidataID "Q18572148" .
+
+poet:momin-khan-momin owl:sameAs dbr:Momin_Khan_Momin,
+        wd:Q3635814 ;
+    upkg:wikidataID "Q3635814" .
+
+poet:munawwar-rana owl:sameAs dbr:Munawwar_Rana,
+        wd:Q6935624 ;
+    upkg:wikidataID "Q6935624" .
+
+poet:muneer-niyazi owl:sameAs dbr:Munir_Niazi,
+        wd:Q3694921 ;
+    upkg:wikidataID "Q3694921" .
+
+poet:mushafi-ghulam-hamdani owl:sameAs <http://dbpedia.org/resource/Ghulam_Hamdani_Mas'hafi>,
+        wd:Q18356831 ;
+    upkg:wikidataID "Q18356831" .
+
+poet:nasir-kazmi owl:sameAs dbr:Nasir_Kazmi,
+        wd:Q372946 ;
+    upkg:wikidataID "Q372946" .
+
+poet:nazeer-akbarabadi owl:sameAs dbr:Nazeer_Akbarabadi,
+        wd:Q3695734 ;
+    upkg:wikidataID "Q3695734" .
+
+poet:nida-fazli owl:sameAs dbr:Nida_Fazli,
+        wd:Q3631073 ;
+    upkg:wikidataID "Q3631073" .
+
+poet:nooh-narvi owl:sameAs wd:Q20567291 ;
+    upkg:wikidataID "Q20567291" .
+
+poet:noon-meem-rashid owl:sameAs dbr:Noon_Meem_Rashid,
+        wd:Q3846082 ;
+    upkg:wikidataID "Q3846082" .
+
+poet:obaidullah-aleem owl:sameAs dbr:Obaidullah_Aleem,
+        wd:Q7074588 ;
+    upkg:wikidataID "Q7074588" .
+
+poet:pandit-daya-shankar-naseem-lakhnawi owl:sameAs dbr:Daya_Shankar_Kaul_Nasim,
+        wd:Q5243006 ;
+    upkg:wikidataID "Q5243006" .
+
+poet:parveen-shakir owl:sameAs dbr:Parveen_Shakir,
+        wd:Q45174 ;
+    upkg:wikidataID "Q45174" .
+
+poet:pirzada-qasim owl:sameAs dbr:Pirzada_Qasim,
+        wd:Q7198149 ;
+    upkg:wikidataID "Q7198149" .
+
+poet:qateel-shifai owl:sameAs dbr:Qateel_Shifai,
+        wd:Q3243478 ;
+    upkg:wikidataID "Q3243478" .
+
+poet:rahat-indori owl:sameAs dbr:Rahat_Indori,
+        wd:Q7283319 ;
+    upkg:wikidataID "Q7283319" .
+
+poet:riyaz-khairabadi owl:sameAs wd:Q18571615 ;
+    upkg:wikidataID "Q18571615" .
+
+poet:saghar-siddiqui owl:sameAs dbr:Saghar_Siddiqui,
+        wd:Q7399029 ;
+    upkg:wikidataID "Q7399029" .
+
+poet:sahir-ludhianvi owl:sameAs dbr:Sahir_Ludhianvi,
+        wd:Q1102757 ;
+    upkg:wikidataID "Q1102757" .
+
+poet:saleem-kausar owl:sameAs dbr:Saleem_Kausar,
+        wd:Q15983275 ;
+    upkg:wikidataID "Q15983275" .
+
+poet:seemab-akbarabadi owl:sameAs dbr:Seemab_Akbarabadi,
+        wd:Q3634003 ;
+    upkg:wikidataID "Q3634003" .
+
+poet:shad-azimabadi owl:sameAs dbr:Shad_Azimabadi,
+        wd:Q114861401 ;
+    upkg:wikidataID "Q114861401" .
+
+poet:shah-naseer owl:sameAs wd:Q67892516 ;
+    upkg:wikidataID "Q67892516" .
+
+poet:shahryar owl:sameAs dbr:Akhlaq_Mohammed_Khan,
+        wd:Q3595359 ;
+    upkg:wikidataID "Q3595359" .
+
+poet:shakeb-jalali owl:sameAs dbr:Shakeb_Jalali,
+        wd:Q7462677 ;
+    upkg:wikidataID "Q7462677" .
+
+poet:shakeel-badayuni-3 owl:sameAs dbr:Shakeel_Badayuni,
+        wd:Q2552960 ;
+    upkg:wikidataID "Q2552960" .
+
+poet:shefta-mustafa-khan owl:sameAs dbr:Nawab_Mustafa_Khan_Shefta,
+        wd:Q6803939 ;
+    upkg:wikidataID "Q6803939" .
+
+poet:sheikh-ibrahim-zauq owl:sameAs dbr:Mohammad_Ibrahim_Zauq,
+        wd:Q107035 ;
+    upkg:wikidataID "Q107035" .
+
+poet:shibli-nomani owl:sameAs dbr:Shibli_Nomani,
+        wd:Q773259 ;
+    upkg:wikidataID "Q773259" .
+
+poet:siraj-aurangabadi owl:sameAs dbr:Siraj_Aurangabadi,
+        wd:Q7529913 ;
+    upkg:wikidataID "Q7529913" .
+
+poet:tahzeeb-hafi owl:sameAs wd:Q141531833 ;
+    upkg:wikidataID "Q141531833" .
+
+poet:wali-mohammad-wali owl:sameAs dbr:Wali_Mohammed_Wali,
+        wd:Q905327 ;
+    upkg:wikidataID "Q905327" .
+
+poet:waseem-barelvi owl:sameAs dbr:Wasim_Barelvi,
+        wd:Q7972659 ;
+    upkg:wikidataID "Q7972659" .
+
+poet:yagana-changezi owl:sameAs dbr:Yagana_Changezi,
+        wd:Q8046682 ;
+    upkg:wikidataID "Q8046682" .
+
+poet:zaheer-dehlvi owl:sameAs wd:Q13646734 ;
+    upkg:wikidataID "Q13646734" .
+
+poet:zehra-nigaah owl:sameAs dbr:Zehra_Nigah,
+        wd:Q8068539 ;
+    upkg:wikidataID "Q8068539" .
+

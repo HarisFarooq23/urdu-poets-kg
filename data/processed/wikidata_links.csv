@@ -1,0 +1,103 @@
+slug,qid,method,confidence,label_en,candidate_label,wikidata_rekhta_id,dbpedia
+adil-mansuri,Q2724090,name-search,medium,Adil Mansuri,Adil Mansuri,,http://dbpedia.org/resource/Adil_Mansuri
+ahmad-faraz,Q379507,exact-P9459,high,Ahmad Faraz,,,http://dbpedia.org/resource/Ahmad_Faraz
+ahmad-mushtaq,Q108673928,name-search,medium,Ahmed Mushtaq,Ahmed Mushtaq,,
+ahmad-nadeem-qasmi,Q3694899,exact-P9459,high,Ahmad Nadeem Qasmi,,,http://dbpedia.org/resource/Ahmad_Nadeem_Qasmi
+aitbar-sajid,,unmatched,,,,,
+akbar-allahabadi,Q3595820,exact-P9459,high,Akbar Allahabadi,,,http://dbpedia.org/resource/Akbar_Allahabadi
+akhtarul-iman,Q4700820,name-search,medium,Akhtar-Ul-Iman,Akhtar-Ul-Iman,,http://dbpedia.org/resource/Akhtar_ul_Iman
+ali-sardar-jafri,Q3595881,exact-P9459,high,Ali Sardar Jafri,,,http://dbpedia.org/resource/Ali_Sardar_Jafri
+allama-iqbal,Q484141,exact-P9459,high,Muhammad Iqbal,,,http://dbpedia.org/resource/Muhammad_Iqbal
+ameer-minai,Q4746598,exact-P9459,high,Amir Meenai,,,http://dbpedia.org/resource/Amir_Meenai
+asrarul-haq-majaz,Q15132657,name-search,medium,Majaz,Majaz,,http://dbpedia.org/resource/Majaz
+bahadur-shah-zafar,Q127369,exact-P9459,high,Bahadur Shah Zafar,,,http://dbpedia.org/resource/Bahadur_Shah_Zafar
+bashar-nawaz,Q20683549,exact-P9459,high,Bashar Nawaz,,,http://dbpedia.org/resource/Bashar_Nawaz
+faiz-ahmad-faiz,Q381296,exact-P9459,high,Faiz Ahmad Faiz,,,http://dbpedia.org/resource/Faiz_Ahmad_Faiz
+firaq-gorakhpuri,Q82071,exact-P9459,high,Firaq Gorakhpuri,,,http://dbpedia.org/resource/Firaq_Gorakhpuri
+gulzar,Q468339,name-search,medium,Gulzar,Gulzar,,http://dbpedia.org/resource/Gulzar
+hasrat-mohani,Q3764778,exact-P9459,high,Hasrat Mohani,,,http://dbpedia.org/resource/Hasrat_Mohani
+jaun-eliya,Q3695580,name-search,medium,Jaun Elia,Jaun Elia,,http://dbpedia.org/resource/Jaun_Elia
+jigar-moradabadi,Q81187,exact-P9459,high,Jigar Moradabadi,,,http://dbpedia.org/resource/Jigar_Moradabadi
+kaifi-azmi,Q82066,exact-P9459,high,Kaifi Azmi,,,http://dbpedia.org/resource/Kaifi_Azmi
+khumar-barabankavi,Q6402952,exact-P9459,high,Khumar Barabankvi,,,http://dbpedia.org/resource/Khumar_Barabankvi
+majrooh-sultanpuri,Q1715105,exact-P9459,high,Majrooh Sultanpuri,,,http://dbpedia.org/resource/Majrooh_Sultanpuri
+meer-taqi-meer,Q1771132,exact-P9459,high,Mir Taqi Mir,,,http://dbpedia.org/resource/Mir_Taqi_Mir
+mirza-ghalib,Q107000,exact-P9459,high,Mirza Ghalib,,,http://dbpedia.org/resource/Ghalib
+mohammad-rafi-sauda,Q3631204,name-search,medium,Mirza Muhammad Rafi Sauda,Mirza Muhammad Rafi Sauda,sauda-mohammad-rafi,http://dbpedia.org/resource/Mirza_Muhammad_Rafi_Sauda
+momin-khan-momin,Q3635814,exact-P9459,high,Momin Khan Momin,,,http://dbpedia.org/resource/Momin_Khan_Momin
+munawwar-rana,Q6935624,name-search,medium,Munawwar Rana,Munawwar Rana,,http://dbpedia.org/resource/Munawwar_Rana
+muneer-niyazi,Q3694921,exact-P9459,high,Munir Niazi,,,http://dbpedia.org/resource/Munir_Niazi
+nasir-kazmi,Q372946,exact-P9459,high,Nasir Kazmi,,,http://dbpedia.org/resource/Nasir_Kazmi
+nida-fazli,Q3631073,exact-P9459,high,Nida Fazli,,,http://dbpedia.org/resource/Nida_Fazli
+noon-meem-rashid,Q3846082,exact-P9459,high,Noon Meem Rashid,,,http://dbpedia.org/resource/Noon_Meem_Rashid
+parveen-shakir,Q45174,exact-P9459,high,Parveen Shakir,,,http://dbpedia.org/resource/Parveen_Shakir
+pirzada-qasim,Q7198149,exact-P9459,high,Pirzada Qasim,,,http://dbpedia.org/resource/Pirzada_Qasim
+qateel-shifai,Q3243478,exact-P9459,high,Qateel Shifai,,,http://dbpedia.org/resource/Qateel_Shifai
+rahat-indori,Q7283319,exact-P9459,high,Rahat Indori,,,http://dbpedia.org/resource/Rahat_Indori
+sahir-ludhianvi,Q1102757,exact-P9459,high,Sahir Ludhianvi,,,http://dbpedia.org/resource/Sahir_Ludhianvi
+saleem-kausar,Q15983275,name-search,medium,Saleem Kausar,Saleem Kausar,,http://dbpedia.org/resource/Saleem_Kausar
+shad-azimabadi,Q114861401,exact-P9459,high,Shad Azimabadi,,,http://dbpedia.org/resource/Shad_Azimabadi
+shahryar,Q3595359,name-search,medium,Akhlaq Mohammed Khan,Akhlaq Mohammed Khan,,http://dbpedia.org/resource/Akhlaq_Mohammed_Khan
+shakeel-badayuni-3,Q2552960,exact-P9459,high,Shakeel Badayuni,,,http://dbpedia.org/resource/Shakeel_Badayuni
+tahzeeb-hafi,Q141531833,manual,high,Tehzeeb Hafi,,,
+waseem-barelvi,Q7972659,exact-P9459,high,Wasim Barelvi,,,http://dbpedia.org/resource/Wasim_Barelvi
+zafar-iqbal,,unmatched,,,,,
+khan-e-arzu,Q7502254,name-search,medium,Siraj-ud-Din Ali Khan Arzu,Siraj-ud-Din Ali Khan Arzu,,
+shaikh-zahooruddin-hatim,,unmatched,,,,,
+wali-mohammad-wali,Q905327,exact-P9459,high,Wali Mohammed Wali,,,http://dbpedia.org/resource/Wali_Mohammed_Wali
+siraj-aurangabadi,Q7529913,exact-P9459,high,Siraj Aurangabadi,,,http://dbpedia.org/resource/Siraj_Aurangabadi
+khwaja-meer-dard,Q3694580,exact-P9459,high,Khwaja Mir Dard,,,http://dbpedia.org/resource/Khwaja_Mir_Dard
+nazeer-akbarabadi,Q3695734,exact-P9459,high,Nazeer Akbarabadi,,,http://dbpedia.org/resource/Nazeer_Akbarabadi
+meer-hasan,Q33110531,exact-P9459,high,Meer Hasan,,,http://dbpedia.org/resource/Mir_Hasan_(poet)
+shah-naseer,Q67892516,exact-P9459,high,,,,
+sheikh-ibrahim-zauq,Q107035,name-search,medium,Mohammad Ibrahim Zauq,Mohammad Ibrahim Zauq,,http://dbpedia.org/resource/Mohammad_Ibrahim_Zauq
+shefta-mustafa-khan,Q6803939,exact-P9459,high,Nawab Mustafa Khan Shefta,,,http://dbpedia.org/resource/Nawab_Mustafa_Khan_Shefta
+naseem-dehlvi,,unmatched,,,,,
+zaheer-dehlvi,Q13646734,exact-P9459,high,Zahir Dehlawi,,,
+hargopal-tafta,Q94517876,name-search,medium,Munshī Hargopāl Taftah,Munshī Hargopāl Taftah,,
+mir-mehdi-majrooh,,unmatched,,,,,
+dagh-dehlvi,Q2886598,exact-P9459,high,Daagh Dehlvi,,,http://dbpedia.org/resource/Daagh_Dehlvi
+altaf-hussain-hali,Q1066898,exact-P9459,high,Altaf Hussain Hali,,,http://dbpedia.org/resource/Altaf_Hussain_Hali
+mohammad-husain-azad,Q1067276,exact-P9459,high,Mohammed Hussain Azad,,,http://dbpedia.org/resource/Muhammad_Husain_Azad
+bekhud-dehlvi,Q18571742,exact-P9459,high,Bekhud Dehelvi,,,http://dbpedia.org/resource/Bekhud_Dehlvi
+nooh-narvi,Q20567291,exact-P9459,high,,,,
+seemab-akbarabadi,Q3634003,exact-P9459,high,Seemab Akbarabadi,,,http://dbpedia.org/resource/Seemab_Akbarabadi
+mushafi-ghulam-hamdani,Q18356831,exact-P9459,high,Mushafi Ghulam Hamdani,,,http://dbpedia.org/resource/Ghulam_Hamdani_Mas'hafi
+insha-allah-khan-insha,Q1664527,exact-P9459,high,Insha Allah Khan,,,http://dbpedia.org/resource/Insha_Allah_Khan
+jurat-qalandar-bakhsh,Q20687324,exact-P9459,high,Qalandar Bakhsh Jurat,,,http://dbpedia.org/resource/Qalandar_Bakhsh_Jurat
+imam-bakhsh-nasikh,,unmatched,,,,,
+khwaja-haidar-ali-aatish,Q6403425,name-search,medium,Khwaja Haidar Ali Aatish,Khwaja Haidar Ali Aatish,,http://dbpedia.org/resource/Khwaja_Haidar_Ali_Aatish
+pandit-daya-shankar-naseem-lakhnawi,Q5243006,manual,high,Daya Shankar Kaul Nasim,,,http://dbpedia.org/resource/Daya_Shankar_Kaul_Nasim
+meer-khaleeq,,unmatched,,,,,
+meer-anees,Q6872029,exact-P9459,high,Mir Babar Ali Anis,,,http://dbpedia.org/resource/Mir_Anees
+mirza-salaamat-ali-dabeer,Q6874916,exact-P9459,high,Mirza Salaamat Ali Dabeer,,,http://dbpedia.org/resource/Mirza_Salaamat_Ali_Dabeer
+muzaffar-ali-aseer,,unmatched,,,,,
+jalal-lakhnavi,Q6736639,exact-P9459,high,Jalal Lakhnavi,,,
+arzoo-lakhnavi,Q99575167,exact-P9459,high,Arzoo Lakhnavi,,,http://dbpedia.org/resource/Arzoo_Lakhnavi
+riyaz-khairabadi,Q18571615,exact-P9459,high,Riyaz Khairabadi,,,
+iftikhar-husain-muztar-khairabadi,Q6944472,name-search,medium,Muztar Khairabadi,Muztar Khairabadi,,http://dbpedia.org/resource/Muztar_Khairabadi
+jaleel-manikpuri,,unmatched,,,,,
+tasleem-lakhnavi,,unmatched,,,,,
+chakbast-brij-narayan,Q3630316,exact-P9459,high,Brij Narayan Chakbast,,,http://dbpedia.org/resource/Brij_Narayan_Chakbast
+yagana-changezi,Q8046682,exact-P9459,high,Yagana Changezi,,,http://dbpedia.org/resource/Yagana_Changezi
+fani-badayuni,Q5433865,name-search,medium,Fani Badayuni,Fani Badayuni,,http://dbpedia.org/resource/Fani_Badayuni
+asghar-gondvi,Q6677167,exact-P9459,high,Asghar Gondvi,,,http://dbpedia.org/resource/Asghar_Gondvi
+shibli-nomani,Q773259,exact-P9459,high,Muhammad Shibli Nomani,,,http://dbpedia.org/resource/Shibli_Nomani
+josh-malihabadi,Q3631671,exact-P9459,high,Josh Malihabadi,,,http://dbpedia.org/resource/Josh_Malihabadi
+akhtar-shirani,Q4700819,exact-P9459,high,Akhtar Sheerani,,,http://dbpedia.org/resource/Akhtar_Sheerani
+hafeez-jalandhari,Q1593557,exact-P9459,high,Abu-Al-Asar Hafeez Jullundhri,,,http://dbpedia.org/resource/Hafeez_Jalandhari
+meeraji,Q6807679,exact-P9459,high,Meeraji,,,http://dbpedia.org/resource/Meeraji
+majeed-amjad,Q7551966,exact-P9459,high,Majeed Amjad,,,http://dbpedia.org/resource/Majeed_Amjad
+makhdoom-mohiuddin,Q3764772,exact-P9459,high,Makhdoom Mohiuddin,,,http://dbpedia.org/resource/Makhdoom_Mohiuddin
+jan-nisar-akhtar,Q3498015,name-search,medium,Jan Nisar Akhtar,Jan Nisar Akhtar,,http://dbpedia.org/resource/Jan_Nisar_Akhtar
+moin-ahsan-jazbi,Q18572148,exact-P9459,high,Moin Ahsan Jazbi,,,
+habib-jalib,Q5636783,exact-P9459,high,Habib Jalib,,,http://dbpedia.org/resource/Habib_Jalib
+ibn-e-insha,Q3694577,exact-P9459,high,Ibn-e-Insha,,,http://dbpedia.org/resource/Ibn-e-Insha
+ada-jafarey,Q13211492,exact-P9459,high,Ada Jafri,,,http://dbpedia.org/resource/Ada_Jafri
+fahmida-riaz,Q5429572,exact-P9459,high,Fahmida Riaz,,,http://dbpedia.org/resource/Fahmida_Riaz
+kishwar-naheed,Q6416670,exact-P9459,high,Kishwar Naheed,,,http://dbpedia.org/resource/Kishwar_Naheed
+mohsin-naqvi,Q6894496,exact-P9459,high,Mohsin Naqvi,,,http://dbpedia.org/resource/Mohsin_Naqvi
+obaidullah-aleem,Q7074588,exact-P9459,high,Obaidullah Aleem,,,http://dbpedia.org/resource/Obaidullah_Aleem
+saghar-siddiqui,Q7399029,exact-P9459,high,Sagar Siddiqui,,,http://dbpedia.org/resource/Saghar_Siddiqui
+shakeb-jalali,Q7462677,exact-P9459,high,Shakeb Jalali,,,http://dbpedia.org/resource/Shakeb_Jalali
+zehra-nigaah,Q8068539,exact-P9459,high,Zehra Nigah,,,http://dbpedia.org/resource/Zehra_Nigah

@@ -1,0 +1,7 @@
+# CQ3  What is the full teaching lineage (silsila) above a given poet (Majrooh Sultanpuri)?   [local]
+# hasUstad+ is a SPARQL 1.1 property path; the distance is the number of intermediate hops.
+SELECT ?ancestor ?name (COUNT(DISTINCT ?mid) AS ?generationsUp) WHERE {
+  poet:majrooh-sultanpuri upkg:hasUstad* ?mid .
+  ?mid upkg:hasUstad+ ?ancestor .
+  ?ancestor foaf:name ?name .
+} GROUP BY ?ancestor ?name ORDER BY ?generationsUp

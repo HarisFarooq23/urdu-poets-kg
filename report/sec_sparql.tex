@@ -1,0 +1,68 @@
+All fourteen competency questions and five extra analytical queries (X01--X05) are stored as plain \texttt{.rq} files and run in two ways: from Python with RDFLib (\texttt{scripts/s07\_run\_queries.py}, which writes one CSV per query to \texttt{results/queries/} and a Markdown report), and in the GraphDB Workbench using the prefixed copies in \texttt{sparql/graphdb/}. Local queries run against the materialised graph. Federated queries use SPARQL~1.1 \texttt{SERVICE} \cite{sparqlfed} to call the Wikidata endpoint at query time. Table~\ref{tab:results} summarises the answers; we discuss representative queries below.
+
+\begin{table*}[t]
+\centering
+\caption{Answers to the competency questions (RDFLib over \texttt{upkg-inferred.ttl}; federated queries call query.wikidata.org live)}\label{tab:results}
+\small
+\begin{tabularx}{\textwidth}{@{}l l r r X@{}}
+\toprule
+ID & Kind & Rows & Time (s) & Answer (summary) \\
+\midrule
+CQ1 & local & 40 & 0.1 & 21 Delhi-school and 19 Lucknow-school poets, ordered by birth (Arzu, Hatim, Sauda, Dard \ldots{} / Mushafi, Insha, Nasikh, Atish \ldots) \\
+CQ2 & local & 6 & 0.0 & Dagh Dehlvi: ustad Zauq; shagirds Iqbal, Bekhud, Jigar, Nooh Narvi, Seemab Akbarabadi \\
+CQ3 & local & 4 & 0.0 & Majrooh's silsila: Jigar (1 generation up), Dagh (2), Zauq (3), Shah Naseer (4) \\
+CQ4 & local & 9 & 0.0 & Poets who were both master and disciple, e.g.\ Zauq (ustad Shah Naseer; shagirds Zafar, Dagh, Azad, Zaheer), Ameer Minai, Atish, Tasleem \\
+CQ5 & local & 42 & 1.0 & 42 poets practised at least two forms; 31 practised all three (e.g.\ Faraz, Faiz, Iqbal, Qasmi) \\
+CQ6 & local & 43 & 0.6 & 1{,}858 ghazals, 900 nazms, 1{,}823 shers; largest: Iqbal, Faiz, Muneer Niazi (150 each); Ghalib: 50 shers, no ghazal \\
+CQ7 & federated & 42 & 143 & 38 classical poets with Wikidata birth dates; 7 have no date in Wikidata; Arzu has two Wikidata dates (1688, 1689) vs.\ 1687 in the KG \\
+CQ8 & federated & 15 & 45 & 13 Progressive poets with exact dates and places (Hasrat Mohani 1875 \ldots{} Sahir Ludhianvi 1921) \\
+CQ9 & federated & 87 & 576 & 65 poets born in one city and died in another, e.g.\ Faraz (Kohat $\rightarrow$ Islamabad), Ada Jafri (Budaun $\rightarrow$ Karachi) \\
+CQ10 & federated & 5 & 434 & Wikidata P19/P17: India 72, Pakistan 11, British Empire 8, British Raj 4, UK 1 (see discussion) \\
+CQ11 & federated & 34 & 748 & 27 poets whose lifespans overlap Ghalib's (1797--1869), from Mir to Dagh; SWRL rule R2 gives the same set locally in milliseconds \\
+CQ12 & federated & 14 & 79 & Wikidata descriptions of the 14 linked Lucknow poets; DBpedia currently serves no abstracts or thumbnails for them \\
+CQ13 & local & 18 & 0.0 & 7 grand-ustads (Shah Naseer, Zauq, Mushafi, Momin, Naseem Dehlvi, Aseer, Dagh) with the shagird and grand-shagird \\
+CQ14 & local & 10 & 0.0 & 10 poets without a Wikidata item, 8 of them classical (Tasleem, Naseem Dehlvi, Nasikh, Khaleeq, Aseer \ldots) \\
+\midrule
+X01 & local & 21 & 0.2 & member counts of all defined classes (Fig.~\ref{fig:inferred}) \\
+X02 & federated & 23 & 112 & of 23 curated lineage edges between linked poets, only 3 (13\%) exist in Wikidata as P1066 \\
+X03 & local & 3 & 0.0 & died outside the subcontinent: Zafar (Yangon), Ibn-e-Insha and N.\,M.\ Rashid (London) \\
+X04 & local & 15 & 0.0 & cross-border poets, all born in India and died in Pakistan \\
+X05 & federated & 3 & 324 & Rekhta slug drift between Wikidata P9459 and our slugs (Sauda, Hafeez Jalandhari, Daya Shankar Naseem) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Reasoning-dependent local queries}
+The local queries are short because the reasoner has already done the work. CQ4 simply asks for members of the defined class \cls{LineageLink}. CQ3 uses a property path, and counting the intermediate hops gives the generation distance (Listing~\ref{lst:cq3}). Without the HermiT triples CQ4 and CQ13 return nothing, while CQ3 and CQ2 still work, because property paths and inverse lookups are SPARQL features. Comparing the two variants is a compact demonstration of what the ontology adds over the raw graph.
+
+\begin{lstlisting}[language=SPARQL,caption={CQ3: silsila above Majrooh Sultanpuri, with generation distance},label=lst:cq3]
+SELECT ?ancestor ?name (COUNT(DISTINCT ?mid) AS ?generationsUp)
+WHERE {
+  poet:majrooh-sultanpuri upkg:hasUstad* ?mid .
+  ?mid upkg:hasUstad+ ?ancestor .
+  ?ancestor foaf:name ?name .
+} GROUP BY ?ancestor ?name ORDER BY ?generationsUp
+\end{lstlisting}
+
+\subsection{Federated queries}
+CQ7 (Listing~\ref{lst:cq7}) combines a class that only a DL reasoner can populate (\cls{ClassicalPoet}, a datatype-facet definition) with live data from Wikidata. It shows the pattern used throughout: the local graph selects and filters, and \texttt{SERVICE} enriches. The answers expose genuine disagreements. Wikidata gives two birth years for Khan-e-Arzu, neither matching our curated year, and seven classical poets have no birth date there at all.
+
+\begin{lstlisting}[language=SPARQL,caption={CQ7: classical poets (inferred) with live Wikidata birth dates},label=lst:cq7]
+SELECT ?name ?kgBirthYear ?wikidataBirth WHERE {
+  ?p a upkg:ClassicalPoet ; foaf:name ?name ;
+     upkg:birthYear ?kgBirthYear .
+  OPTIONAL {
+    ?p upkg:wikidataID ?qid .
+    BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+    SERVICE <https://query.wikidata.org/sparql> {
+      ?wd wdt:P569 ?wikidataBirth . }
+  }
+} ORDER BY ?kgBirthYear
+\end{lstlisting}
+
+CQ10 is the most instructive federated result. Wikidata's ``country'' (P17) of a birthplace is a multi-valued, time-dependent statement, so following \texttt{P19/P17} returns ``British Empire'' and ``British Raj'' for 12 poets, next to present-day India (72) and Pakistan (11). Our ontology instead links each city to exactly one \emph{present-day} country through a functional \prop{locatedIn}, and the reasoner classifies 85 poets as \cls{IndiaBornPoet} and 12 as \cls{PakistanBornPoet}. Neither answer is wrong: they are different readings of the question, and the federated query makes the modelling choice visible.
+
+X02 measures the value of the curated lineage. Of the 23 ustad--shagird edges whose two poets both have Wikidata items, only three (Hali$\rightarrow$Ghalib, Zaheer$\rightarrow$Zauq, Muztar$\rightarrow$Ameer Minai) are recorded there as ``student of'' (P1066). UPKG therefore adds substantial knowledge to the open web of data, and these 20 edges are candidates for contribution back to Wikidata.
+
+\subsection{Performance}
+Local queries finish in milliseconds to about a second over the \INFTOTAL-triple graph. Federated queries take from 45~s to about 12~minutes, because RDFLib evaluates \texttt{SERVICE} once per local solution (one HTTP request per poet) and Wikidata throttles bursts. The query runner therefore sends a descriptive User-Agent, retries with back-off on HTTP 429/5xx and caches responses. CQ11 shows the trade-off: answered through Wikidata it takes 748~s, while SWRL rule R2 had already materialised \prop{contemporaryOf}, so the local equivalent is instantaneous. Materialising stable external facts, as our enrichment graph does for Urdu names and missing years, is the practical middle ground.

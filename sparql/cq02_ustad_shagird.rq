@@ -1,0 +1,7 @@
+# CQ2  Who was the ustad of a given poet (Dagh Dehlvi), and who were that poet's shagirds?   [local]
+SELECT ?relation ?name WHERE {
+  { poet:dagh-dehlvi upkg:hasUstad ?x . BIND("ustad" AS ?relation) }
+  UNION
+  { ?x upkg:hasUstad poet:dagh-dehlvi . BIND("shagird" AS ?relation) }
+  ?x foaf:name ?name .
+} ORDER BY ?relation ?name

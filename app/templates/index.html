@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Silsila Explorer{% endblock %}
+{% block topbar %}{% endblock %}
+{% block main %}
+<div class="hero-svh-probe" aria-hidden="true"></div>
+<section class="hero" data-active="0" aria-label="Silsila Explorer">
+  <div class="hero-photos-layer">
+    {% for h in hero %}
+    <img class="hero-photo hero-photo--{{ ['left', 'mid', 'right'][loop.index0] }}" src="{{ url_for('static', filename='img/hero/' ~ h.slug ~ '.jpg') }}"
+         width="1050" height="1406" alt="Portrait of {{ h.name }}">
+    {% endfor %}
+  </div>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+  <h1 class="hero-wordmark" aria-label="silsila">
+    <span class="hero-wm-letter hero-wm-italic" aria-hidden="true">s</span><span class="hero-wm-letter hero-wm-sans hero-wm-ref" aria-hidden="true">i</span><span class="hero-wm-letter hero-wm-serif" aria-hidden="true">l</span><span class="hero-wm-letter hero-wm-sans" aria-hidden="true">s</span><span class="hero-wm-letter hero-wm-italic" aria-hidden="true">i</span><span class="hero-wm-letter hero-wm-serif" aria-hidden="true">l</span><span class="hero-wm-letter hero-wm-italic" aria-hidden="true">a</span><span class="hero-wm-probe" aria-hidden="true"></span>
+  </h1>
+
+  <svg class="hero-guides-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="720" cy="450" r="507" opacity="0.48"/>
+    <circle cx="720" cy="450" r="680" opacity="0.24"/>
+    <line x1="720" y1="-2600" x2="720" y2="3500" opacity="0.18"/>
+    <line x1="-2280" y1="-2550" x2="3720" y2="3450" opacity="0.18"/>
+    <line x1="-2280" y1="3450" x2="3720" y2="-2550" opacity="0.18"/>
+    <line class="hero-guide-xheight" x1="-3600" y1="400" x2="5040" y2="400" opacity="0.15"/>
+    <line class="hero-guide-baseline" x1="-3600" y1="500" x2="5040" y2="500" opacity="0.15"/>
+  </svg>
+
+  <nav class="hero-ui-anchor hero-nav-main" aria-label="Primary">
+    <a href="#index" class="hero-enter-item hero-dim-target">Poets</a>
+    <a href="/silsila" class="hero-enter-item hero-dim-target">Lineage map</a>
+    <a href="/explore" class="hero-enter-item hero-dim-target">Reasoner<span class="hero-case-break">classes</span></a>
+    <a href="/sparql" class="hero-enter-item hero-dim-target">SPARQL</a>
+    <a href="/ontology" class="hero-enter-item hero-dim-target">Ontology</a>
+  </nav>
+
+  <div class="hero-ui-anchor hero-tagline">
+    <span class="hero-enter-item">Masters, disciples</span>
+    <span class="hero-enter-item">and the lineages of Urdu verse</span>
+  </div>
+
+  <nav class="hero-ui-anchor hero-nav-lang" aria-label="Dabistans">
+    <a href="/explore#DelhiSchoolPoet" class="hero-enter-item hero-dim-target">Dabistan-e-Dehli</a>
+    <a href="/explore#LucknowSchoolPoet" class="hero-enter-item hero-dim-target">Dabistan-e-Lucknow</a>
+    <a href="/explore#ProgressivePoet" class="hero-enter-item hero-dim-target">Progressives</a>
+    <span class="ur hero-enter-item">اردو شعرا کا علمی گراف</span>
+  </nav>
+
+  <nav class="hero-ui-anchor hero-link-list" aria-label="Featured poets">
+    <div class="hero-link-list-inner">
+      <div class="hero-link-bar" aria-hidden="true"></div>
+      {% for q in quick %}
+      <a href="/poet/{{ q.slug }}" class="hero-link-row hero-enter-item">
+        <span>{{ q.label }}<small>{{ q.years }}</small></span>
+        <svg class="hero-link-arrow" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 8.8L8.8 2.2M3.2 2.2H8.8V7.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+      </a>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <div class="hero-ui-anchor hero-contact-block">
+    <a href="/sparql" class="hero-contact-link hero-enter-item">Ask the graph</a>
+    <span class="hero-contact-sub hero-enter-item">SPARQL endpoint · 14 competency questions</span>
+  </div>
+
+  <div class="hero-ui-anchor hero-footer-left hero-enter-item">{{ stats.poets }} poets · {{ '{:,}'.format(stats.works|int) }} works · {{ stats.lineage }} silsila links</div>
+  <a href="#faces" class="hero-ui-anchor hero-scroll hero-enter-item">Scroll ↓</a>
+  <div class="hero-ui-anchor hero-footer-right hero-enter-item">UPKG · AI311 KRR © 2026</div>
+</section>
+
+<main class="page">
+  <section id="faces">
+    <p class="eyebrow">I · Faces of the silsila</p>
+    <h2>Thirteen poets, <i>in black and white</i></h2>
+    <p class="lede">Portraits linked from Wikidata (P18) and Wikimedia Commons. Hover to bring a face forward; click to open the poet's
+      profile, built live from SPARQL over the reasoned graph.</p>
+    <div class="faces">
+      {% for f in faces %}
+      <a class="face" href="/poet/{{ f.slug }}">
+        <img src="{{ url_for('static', filename='img/poets/' ~ f.slug ~ '.jpg') }}" alt="{{ f.name }}" loading="lazy">
+        <figcaption><b>{{ f.tk or f.name }}</b><span>{{ f.b or '?' }}–{{ f.d or '' }}{% if f.school %} · {{ f.school.split(' ')[0] }}{% endif %}</span></figcaption>
+      </a>
+      {% endfor %}
+    </div>
+    <details class="credits"><summary>Image credits</summary>
+      <ul>{% for f in faces %}<li>{{ f.name }}: <a href="{{ f.page }}" target="_blank" rel="noopener">{{ f.file }}</a>{% if f.artist %}, {{ f.artist }}{% endif %} ({{ f.license }}). Converted to black and white.</li>{% endfor %}</ul>
+    </details>
+  </section>
+
+  <hr class="rule">
+
+  <section id="index">
+    <div class="index-head">
+      <div>
+        <p class="eyebrow">II · The index</p>
+        <h2>Every poet in the graph</h2>
+      </div>
+      <div class="stats">
+        <div><b>{{ stats.poets }}</b><span>poets</span></div>
+        <div><b>{{ '{:,}'.format(stats.works|int) }}</b><span>works</span></div>
+        <div><b>{{ stats.lineage }}</b><span>ustad → shagird</span></div>
+        <div><b>{{ stats.cities }}</b><span>cities</span></div>
+        <div><b>{{ stats.sameas }}</b><span>owl:sameAs</span></div>
+      </div>
+    </div>
+    <input id="q" type="search" placeholder="Search by name, takhallus or Urdu name: Ghalib, غالب, Dagh …">
+    <table class="list" id="poets">
+      <thead><tr><th>Poet</th><th class="hide-sm">Takhallus</th><th class="ur hide-sm">نام</th><th>Life</th><th>School</th><th class="hide-sm">Era</th></tr></thead>
+      <tbody>
+      {% for p in poets %}
+        <tr data-k="{{ (p.name ~ ' ' ~ (p.tk or '') ~ ' ' ~ (p.ur or '') ~ ' ' ~ p.slug)|lower }}">
+          <td><a href="/poet/{{ p.slug }}">{{ p.name }}</a></td><td class="hide-sm">{{ p.tk or '' }}</td>
+          <td class="ur hide-sm">{{ p.ur or '' }}</td>
+          <td class="num">{{ p.b or '?' }}–{{ p.d or '' }}</td>
+          <td>{% if p.school %}<span class="chip {{ 'delhi' if 'Delhi' in p.school else 'lucknow' }}">{{ p.school }}</span>{% endif %}</td>
+          <td class="muted hide-sm">{{ (p.era or '').split(' (')[0] }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='hero.js') }}"></script>
+<script>
+const q = document.getElementById('q');
+q.addEventListener('input', () => {
+  const v = q.value.trim().toLowerCase();
+  document.querySelectorAll('#poets tbody tr').forEach(tr => tr.style.display = tr.dataset.k.includes(v) ? '' : 'none');
+});
+</script>
+{% endblock %}

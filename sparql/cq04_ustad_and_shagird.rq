@@ -1,0 +1,6 @@
+# CQ4  Which poets were both an ustad and a shagird?   [local, uses the reasoner's LineageLink class]
+SELECT ?name (GROUP_CONCAT(DISTINCT ?uName; separator=", ") AS ?ustads)
+             (GROUP_CONCAT(DISTINCT ?sName; separator=", ") AS ?shagirds) WHERE {
+  ?p a upkg:LineageLink ; foaf:name ?name ;
+     upkg:hasUstad/foaf:name ?uName ; upkg:hasShagird/foaf:name ?sName .
+} GROUP BY ?name ORDER BY ?name

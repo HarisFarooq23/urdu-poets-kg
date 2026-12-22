@@ -1,0 +1,15 @@
+{
+ "poets": 102,
+ "lineage_edges": 33,
+ "cities": 66,
+ "ghazals": 1858,
+ "nazms": 900,
+ "shers": 1823,
+ "triples_data": 32079,
+ "triples_links": 340,
+ "triples_enrichment": 229,
+ "triples_tbox": 916,
+ "triples_total": 33770,
+ "sameAs_wikidata": 166,
+ "sameAs_dbpedia": 82
+}

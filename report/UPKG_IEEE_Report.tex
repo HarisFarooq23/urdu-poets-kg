@@ -1,0 +1,563 @@
+\documentclass[conference,10pt]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\newcommand{\INFTOTAL}{68{,}792}
+
+\graphicspath{{../figures/}}
+
+\definecolor{kw}{HTML}{1F5FA8}
+\definecolor{cm}{HTML}{6A737D}
+\definecolor{st}{HTML}{B35900}
+\lstdefinelanguage{SPARQL}{
+  morekeywords={SELECT,WHERE,FILTER,OPTIONAL,SERVICE,GROUP,BY,ORDER,DESC,ASC,COUNT,DISTINCT,BIND,IRI,CONCAT,
+    STRSTARTS,STR,PREFIX,VALUES,MINUS,NOT,EXISTS,GROUP_CONCAT,AS,a,lang,separator,LIMIT,UNION,REPLACE},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]"}
+\lstset{basicstyle=\ttfamily\scriptsize, keywordstyle=\color{kw}\bfseries, commentstyle=\color{cm}\itshape,
+  stringstyle=\color{st}, breaklines=true, columns=fullflexible, frame=single, rulecolor=\color{black!25},
+  xleftmargin=2pt, xrightmargin=2pt, aboveskip=4pt, belowskip=4pt, showstringspaces=false,
+  literate={⊑}{{$\sqsubseteq$}}1 {≡}{{$\equiv$}}1 {⊓}{{$\sqcap$}}1 {⊔}{{$\sqcup$}}1 {¬}{{$\neg$}}1 {∃}{{$\exists$}}1
+           {∀}{{$\forall$}}1 {≥}{{$\geq$}}1 {∘}{{$\circ$}}1 {→}{{$\rightarrow$}}1 {∧}{{$\wedge$}}1}
+
+\newcommand{\up}[1]{\texttt{upkg:#1}}
+\newcommand{\cls}[1]{\textsf{#1}}
+\newcommand{\prop}[1]{\textit{#1}}
+\newcommand{\dl}[1]{$\mathsf{#1}$}
+
+\begin{document}
+
+\title{Urdu Poets Knowledge Graph (UPKG):\\ Modelling Ustad--Shagird Lineages, Literary Schools and Poetic Forms\\ as Linked Open Data}
+
+\author{
+\IEEEauthorblockN{Haris Farooq (2024395)}
+\IEEEauthorblockA{BS (Artificial Intelligence), Section A\\ AI311, Fall 2026}
+\and
+\IEEEauthorblockN{Saad Hassan Ellahie (2024545)}
+\IEEEauthorblockA{BS (Artificial Intelligence), Section A\\ AI311, Fall 2026}
+\and
+\IEEEauthorblockN{Abdul Rafay (2024017)}
+\IEEEauthorblockA{BS (Artificial Intelligence), Section A\\ AI311, Fall 2026}
+\thanks{AI311 Knowledge Representation and Problem Solving, semester project, Fall 2026. Instructor: Engr.\ Aneeqa Ramzan.}
+}
+
+\maketitle
+
+\begin{abstract}
+Urdu poetry is transmitted through a centuries-old master--disciple institution, the \emph{ustad--shagird} relation, and is organised by rival literary schools (\emph{dabistan}s of Delhi and Lucknow), literary movements and poetic forms (ghazal, nazm, sher). None of this structure exists as machine-readable linked data: the largest corpus, Rekhta, is published as HTML, and its Hugging Face dump is a set of nested JSON files. This paper presents the Urdu Poets Knowledge Graph (UPKG), built end to end following the course methodology: a non-RDF source dataset; fourteen competency questions; a conceptual model reusing FOAF, Schema.org, SKOS, Dublin Core, PROV and VoID; an OWL~2~DL ontology with 36 classes, 21 object properties and 9 datatype properties that exercises enumeration, cardinality, value and universal restrictions, union, intersection, complement, datatype facets and property chains; RDF conversion under a persistent \texttt{w3id.org} URI scheme; links to Wikidata (92 of 102 poets) and DBpedia (82 poets); SHACL validation; a hybrid reasoning pipeline (HermiT for OWL~2~DL realisation, an OWL~2~RL rule engine for materialisation of 4{,}581 works, and Pellet for SWRL rules); eleven deliberately broken consistency scenarios; an open-world/closure experiment; local and federated SPARQL queries; a ready-to-load GraphDB repository (configuration and loader script); and an end-user web application, \emph{Silsila Explorer}. The materialised graph holds 33{,}564 asserted and 35{,}228 inferred triples. Beyond the course deliverables, the integration surfaced genuine data-quality findings, including birth-year disagreements between the curated record and Wikidata for 13 of 92 poets and a gap in the scraped corpus (no ghazals for Ghalib) that turns a closure axiom into a false conclusion.
+\end{abstract}
+
+\begin{IEEEkeywords}
+knowledge graph, ontology engineering, OWL 2, SPARQL, linked open data, Wikidata, digital humanities, Urdu poetry, reasoning, SWRL, SHACL
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Urdu poetry occupies a central place in the cultural life of Pakistan and North India. Its classical canon, from Wali Dakhni and Mir Taqi Mir in the eighteenth century through Ghalib, Zauq and Dagh in the nineteenth, to Iqbal, Faiz and Faraz in the twentieth, is still recited, sung and quoted daily \cite{russell1992,schimmel1975,sadiq1964}. What distinguishes the tradition from many others is the strength of its \emph{institutions}. A young poet traditionally submitted verse to an \emph{ustad} (master) for \emph{islah} (correction) and became that master's \emph{shagird} (disciple). Over generations these relations form \emph{silsilas}, teaching lineages that critics and audiences still use to place a poet: Iqbal was a shagird of Dagh, who was a shagird of Zauq, who was a shagird of Shah Naseer \cite{pritchett1994,faruqi2001}. The tradition is further organised into two rival \emph{dabistan}s (schools), Delhi and Lucknow, into twentieth-century movements such as the Progressive Writers' Movement and Halqa-e-Arbab-e-Zauq, and into forms: the \emph{ghazal} (a lyric of rhyming couplets), the \emph{nazm} (a thematically unified poem) and the stand-alone \emph{sher} (couplet).
+
+These relations are exactly what a knowledge graph is good at: they are typed, they compose (an ustad of an ustad is a \emph{dada-ustad}), they cross-cut time and space, and they invite queries that no web page answers directly, for instance ``Which poets were both a master and a disciple?'' or ``Which classical poets of the Lucknow school have no Wikidata entry?''. Yet the knowledge sits in prose biographies and in Rekhta's HTML pages \cite{rekhta}. Wikidata records a few teacher relations, but sparsely and without schools or forms.
+
+This project builds UPKG, the Urdu Poets Knowledge Graph, following every step of the AI311 project brief: dataset selection, competency questions, conceptual modelling, ontology design and validation in Prot\'eg\'e and in Python, RDF generation, linking, publication with a SPARQL endpoint, querying (local and federated), reasoning, visualisation and an end-user application. Our contributions are:
+\begin{enumerate}
+\item an OWL~2~DL ontology for the Urdu literary tradition that meets and exceeds the course's structural requirements, with every construct justified by a competency question;
+\item a reproducible Python pipeline that converts the Rekhta JSON dump plus a curated lineage table into 33{,}564 RDF triples with persistent \texttt{w3id.org} IRIs, links 92 of 102 poets to Wikidata and 82 to DBpedia, and validates the result with SHACL;
+\item a \emph{hybrid} reasoning design, motivated by measured intractability of full OWL~2~DL realisation on 8~GB hardware, that combines HermiT, an OWL~2~RL engine and Pellet with SWRL;
+\item a set of eleven consistency scenarios and an open-world/closure experiment that show both what the axioms buy and where they mislead;
+\item \emph{Silsila Explorer}, a Flask application that exposes the graph as dereferenceable linked data, an interactive lineage explorer, a federated live view and a SPARQL protocol endpoint.
+\end{enumerate}
+
+Section~\ref{sec:motivation} motivates the use case; Section~\ref{sec:data} describes the data; Section~\ref{sec:cq} lists the competency questions; Sections~\ref{sec:conceptual}--\ref{sec:ontology} present the conceptual model and the ontology; Sections~\ref{sec:rdf}--\ref{sec:publish} cover conversion, linking, validation and publication; Section~\ref{sec:sparql} answers the competency questions; Section~\ref{sec:reasoning} reports reasoning; Section~\ref{sec:app} presents the application; Section~\ref{sec:reflection} reflects on the work and its limits.
+
+%=====================================================================
+\section{Motivation and Use Case}\label{sec:motivation}
+%=====================================================================
+\subsection{Who needs this graph?}
+We identified three user groups during the proposal stage.
+\emph{Students and teachers of Urdu literature} need to see a poet in context: the poet's ustad, the school the poet belonged to, the contemporaries. Today this means reading several biographies.
+\emph{Digital humanities researchers} want to ask aggregate questions (how many classical poets were trained across school lines? how did Partition redistribute birth and death places?), which require structured data.
+\emph{Developers of cultural applications} (recitation apps, museum kiosks, educational games) need stable identifiers and an API.
+
+\subsection{Scenario}
+A student preparing a seminar on Majrooh Sultanpuri, the film lyricist, opens Silsila Explorer, searches ``Majrooh'' and sees that his ustad was Jigar Moradabadi. The lineage view expands upward: Jigar was a shagird of Dagh Dehlvi, Dagh of Zauq, Zauq of Shah Naseer. The student learns, from inferred classes, that Dagh is a \emph{GreatUstad} (at least three shagirds) and that Zauq is a \emph{LineageLink} (both master and disciple). Clicking ``live facts'' sends a federated query to Wikidata that returns Majrooh's exact birth date and place. Every page has a permanent IRI that the student can cite, and the same IRI returns Turtle to a program.
+
+\subsection{Why a knowledge graph and not a database?}
+Three properties of the domain favour RDF and OWL over a relational schema:
+(i) \emph{transitive and composed relations}: lineage depth is unbounded, so the silsila is a transitive closure and the dada-ustad a property chain, both native to OWL~2 and SPARQL~1.1 property paths;
+(ii) \emph{definitional knowledge}: ``Ustad'', ``Classical poet'' and ``Cross-border poet'' are \emph{defined} by conditions, and a reasoner classifies poets into them without anyone asserting membership;
+(iii) \emph{integration}: biographical facts already exist in Wikidata and DBpedia. Linking with \prop{owl:sameAs} lets us reuse them through federated queries instead of copying them \cite{heath2011}.
+
+%=====================================================================
+\section{Dataset}\label{sec:data}
+%=====================================================================
+\subsection{Primary source: Rekhta on Hugging Face}
+The primary dataset is \texttt{Pranjalya/ghazals-nazms-shers-rekhta} on Hugging Face \cite{rekhtaHF}, a scrape of Rekhta. It consists of six JSON files (Table~\ref{tab:raw}). Poems are keyed by poet path and then by work URL, and each work carries the text in four scripts: Urdu (Nastaliq), Devanagari (Hindi), romanised Urdu and an English gloss. The poet lists carry a display name, a Rekhta path, a free-text location, a free-text active-years field and a one-line description.
+
+\begin{table}[t]
+\centering
+\caption{Raw source files (non-RDF JSON)}\label{tab:raw}
+\begin{tabular}{@{}lr@{}}
+\toprule
+File & Records \\
+\midrule
+\texttt{rekhta\_top\_poets\_list.json} & 43 poets \\
+\texttt{rekhta\_all\_poets\_list.json} & 2{,}444 poets \\
+\texttt{rekhta\_top\_poets\_ghazals.json} & 1{,}858 ghazals \\
+\texttt{rekhta\_top\_poets\_nazms.json} & 900 nazms \\
+\texttt{rekhta\_top\_poets\_shers.json} & 1{,}823 shers \\
+\texttt{rekhta\_top\_poets\_poems\_list.json} & index \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evidence that the data is not already linked data}
+The course requires a non-RDF source. The dump is plain nested JSON with no IRIs, no vocabulary and no links. Rekhta itself publishes HTML. Wikidata has a ``Rekhta author ID'' property (P9459), but the IDs are bare strings, and Wikidata holds no poems, no school membership and very few teacher relations: for the 33 lineage edges in our graph, Wikidata's P1066 (``student of'') covers only a small fraction, which our query X02 quantifies.
+
+\subsection{Curated supplement}
+The dump has no lineage, school, movement or structured dates. We therefore curated four CSV tables from standard literary histories \cite{russell1992,schimmel1975,sadiq1964,pritchett1994}:
+\begin{itemize}
+\item \texttt{poets\_curated.csv}: 102 poets, namely the 43 top poets plus 59 classical poets needed to close the lineages (Shah Naseer, Mushafi, Khan-e-Arzu, Tasleem, Aseer and others), with takhallus (pen name), birth and death years, birth and death cities, school, movements and era;
+\item \texttt{lineage.csv}: 33 shagird$\rightarrow$ustad edges, for example Iqbal$\rightarrow$Dagh$\rightarrow$Zauq$\rightarrow$Shah Naseer, Majrooh$\rightarrow$Jigar$\rightarrow$Dagh, Hasrat Mohani$\rightarrow$Tasleem$\rightarrow$Naseem Dehlvi$\rightarrow$Momin, Anees$\rightarrow$Khaleeq$\rightarrow$Mushafi, Zafar$\rightarrow$\{Shah Naseer, Zauq, Ghalib\};
+\item \texttt{cities.csv}: 66 cities with their present-day country;
+\item \texttt{name\_variants.csv} and \texttt{wikidata\_overrides.csv}: spelling variants and two manually verified Wikidata matches.
+\end{itemize}
+Free-text fields in the dump were parsed where possible; curated values take priority when they disagree.
+
+\subsection{Characteristics and gaps}
+The corpus is skewed. Works exist only for the 43 top poets, and the scrape is uneven: Mirza Ghalib, arguably the most famous ghazal poet, has \emph{zero} ghazals and zero nazms in the dump, only 50 shers. We keep this gap visible because it becomes an instructive failure case for closed-world reasoning (Section~\ref{sec:owa}).
+
+%=====================================================================
+\section{Competency Questions}\label{sec:cq}
+%=====================================================================
+Following Gr\"uninger and Fox \cite{gruninger1995} and the NeOn methodology \cite{suarez2012neon}, the ontology's scope was fixed by competency questions (CQs) before modelling (Table~\ref{tab:cqs}). Seven are answered locally, six need federation with Wikidata or DBpedia, and one (CQ14) measures linking coverage. Each CQ is implemented as a SPARQL file \texttt{sparql/cqNN\_*.rq}; Section~\ref{sec:sparql} reports the answers.
+
+\begin{table*}[t]
+\centering
+\caption{Competency questions and the ontology constructs each exercises}\label{tab:cqs}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l X@{}}
+\toprule
+ID & Question & Kind & Constructs required \\
+\midrule
+CQ1 & Which poets belong to the Delhi school and which to the Lucknow school? & local & enumeration \cls{LiterarySchool}, value restriction \cls{DelhiSchoolPoet} \\
+CQ2 & Who were the ustads and shagirds of a given poet (Dagh Dehlvi)? & local & \prop{hasUstad} / inverse \prop{hasShagird} \\
+CQ3 & What is the complete silsila above a poet (Majrooh Sultanpuri)? & local & transitive \prop{hasLineageAncestor}, property path \texttt{hasUstad+} \\
+CQ4 & Which poets were both an ustad and a shagird? & local & intersection \cls{LineageLink} $\equiv$ \cls{Ustad} $\sqcap$ \cls{Shagird} \\
+CQ5 & Which poets practised two or more forms? & local & property chain \prop{practisesForm}, \cls{MultiFormPoet} \\
+CQ6 & How many ghazals, nazms and shers does the graph hold per poet? & local & \cls{Ghazal}/\cls{Nazm}/\cls{Sher} defined by \prop{hasGenre} value \\
+CQ7 & Which poets are classical (born before 1857), with exact birth dates? & federated & datatype facet \texttt{int[<1857]}; Wikidata P569 \\
+CQ8 & Which Progressive Writers' Movement members are in the graph, with birth dates and places? & federated & \cls{ProgressivePoet}; Wikidata P569, P19 \\
+CQ9 & Which poets were born in one city and died in another? & federated & Wikidata P19, P20 \\
+CQ10 & How many poets were born in places now in Pakistan versus India? & federated & Wikidata P19/P17 path \\
+CQ11 & Which poets were Ghalib's contemporaries? & federated & Wikidata P569, P570; SWRL R2 locally \\
+CQ12 & What do Wikidata and DBpedia say about the Lucknow-school poets? & federated & \cls{LucknowSchoolPoet}; schema:description, dbo:thumbnail \\
+CQ13 & Which poets were grand-ustads (an ustad whose shagird became an ustad)? & local & existential \cls{GrandUstad} $\equiv \exists$\prop{hasShagird}.\cls{Ustad} \\
+CQ14 & Which poets have no Wikidata match (coverage gap)? & local & \texttt{FILTER NOT EXISTS} over links \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+%=====================================================================
+\section{Conceptual Model}\label{sec:conceptual}
+%=====================================================================
+Fig.~\ref{fig:cm} shows the conceptual model. The central entity is \cls{Poet}. A poet \prop{wrote} \cls{LiteraryWork}s, each of exactly one \cls{Genre} (ghazal, nazm or sher); was \prop{bornIn} and \prop{diedIn} a \cls{City} that is \prop{locatedIn} a \cls{Country}; \prop{belongsToSchool} a \cls{LiterarySchool}; is \prop{memberOfMovement} of \cls{LiteraryMovement}s; \prop{flourishedIn} an \cls{Era}; and has a \cls{RekhtaProfilePage}. The reflexive edge \prop{hasUstad} between poets carries the lineage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_conceptual_model.png}
+\caption{Conceptual model (T-Box overview). Boxes are classes, arrows are object properties; dashed boxes show reused vocabularies.}\label{fig:cm}
+\end{figure}
+
+\subsection{Vocabulary reuse}
+Following linked-data practice \cite{heath2011,noy2001}, UPKG reuses established vocabularies wherever their semantics fit, and aligns its own terms to them (Table~\ref{tab:reuse}).
+
+\begin{table}[t]
+\centering
+\caption{Reused vocabularies and alignments}\label{tab:reuse}
+\footnotesize
+\begin{tabular}{@{}p{1.3cm}p{6.6cm}@{}}
+\toprule
+Vocabulary & Use in UPKG \\
+\midrule
+FOAF \cite{foaf} & \cls{Poet} $\sqsubseteq$ foaf:Person; foaf:name; \prop{hasRekhtaProfile} $\sqsubseteq$ foaf:page; \cls{RekhtaProfilePage} $\sqsubseteq$ foaf:Document \\
+Schema.org \cite{schemaorg} & \cls{Poet} $\sqsubseteq$ schema:Person; \cls{LiteraryWork} $\sqsubseteq$ schema:CreativeWork; schema:Place \\
+SKOS \cite{skos} & \cls{Genre} $\sqsubseteq$ skos:Concept; skos:prefLabel / altLabel (Urdu labels) \\
+DC Terms \cite{dcterms} & dct:title for works; \prop{writtenBy} $\sqsubseteq$ dct:creator; dct:license \\
+Wikidata \cite{wikidata} & \prop{hasUstad} $\equiv$ wdt:P1066, \prop{hasShagird} $\equiv$ wdt:P802, \prop{bornIn} $\equiv$ wdt:P19, \prop{diedIn} $\equiv$ wdt:P20, \prop{memberOfMovement} $\equiv$ wdt:P135 \\
+DBpedia \cite{dbpedia} & owl:sameAs targets; dbo:thumbnail; dbo:abstract (when present) \\
+PROV-O \cite{provo} & prov:Activity, prov:used, prov:wasGeneratedBy for the enrichment graph \\
+VoID \cite{void} & dataset description, triple counts, linksets, SPARQL endpoint \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelling decisions}
+\emph{Ustad--shagird as an object property, not a reified relation.} The tradition sometimes records \emph{when} islah took place, but our sources do not, so a binary property suffices and keeps property chains and transitivity available. A reified \cls{Discipleship} class is a natural extension.
+\emph{Forms as individuals of an enumerated class.} Genre is a closed, three-valued vocabulary, so we model it as an enumeration (\cls{Genre} $\equiv$ \{\textsf{GhazalForm}, \textsf{NazmForm}, \textsf{SherForm}\}) and \emph{define} the work classes \cls{Ghazal}, \cls{Nazm}, \cls{Sher} by value restrictions. Data never asserts a work's class; the reasoner derives it.
+\emph{Years, not dates.} Classical dates are often known only to the year and are contested. We store \prop{birthYear}/\prop{deathYear} as \texttt{xsd:integer} and fetch exact dates from Wikidata at query time (CQ7), which also exposes disagreements (Section~\ref{sec:quality}).
+\emph{Present-day countries.} Birth cities are linked to present-day countries (Delhi$\rightarrow$India, Lahore$\rightarrow$Pakistan, Rangoon$\rightarrow$Myanmar). This is anachronistic for poets born under the Mughal empire or British India, but it is the reading CQ10 asks for and matches Wikidata's P17.
+
+%=====================================================================
+\section{Ontology Design}\label{sec:ontology}
+%=====================================================================
+The ontology was written programmatically with Owlready2 \cite{owlready} (\texttt{scripts/s02\_build\_ontology.py}) and saved as RDF/XML (\texttt{upkg-ontology.owl}, for Prot\'eg\'e) and Turtle. Its IRI is \url{https://w3id.org/upkg/ontology}, prefix \texttt{upkg:}. The T-Box has 916 triples: 36 classes of our own (plus 6 reused), 21 object properties, 9 datatype properties of our own (plus foaf:name and dct:title), and 19 named individuals that the class definitions need (3 forms, 2 schools, 4 eras, 6 countries, 4 movements). Fig.~\ref{fig:hier} shows the asserted and inferred class hierarchy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_class_hierarchy.png}
+\caption{Class hierarchy. Defined (equivalent-class) poet categories sit under \cls{Poet}; the reasoner places every individual into them.}\label{fig:hier}
+\end{figure}
+
+\subsection{Classes and required class constructors}
+Table~\ref{tab:req} maps each requirement of the brief to the axiom that satisfies it. In description-logic notation, the key definitions are:
+{\small
+\begin{align*}
+\mathsf{Genre} &\equiv \{\mathsf{GhazalForm}, \mathsf{NazmForm}, \mathsf{SherForm}\}\\
+\mathsf{LiteraryCollective} &\equiv \mathsf{LiterarySchool} \sqcup \mathsf{LiteraryMovement}\\
+\mathsf{Ghazal} &\equiv \mathsf{LiteraryWork} \sqcap \exists \mathit{hasGenre}.\{\mathsf{GhazalForm}\}\\
+\mathsf{Ustad} &\equiv \mathsf{Poet} \sqcap {\geq}1\, \mathit{hasShagird}.\mathsf{Poet}\\
+\mathsf{LineageLink} &\equiv \mathsf{Ustad} \sqcap \mathsf{Shagird}\\
+\mathsf{GrandUstad} &\equiv \mathsf{Poet} \sqcap \exists \mathit{hasShagird}.\mathsf{Ustad}\\
+\mathsf{GreatUstad} &\equiv \mathsf{Poet} \sqcap {\geq}3\, \mathit{hasShagird}.\mathsf{Poet}\\
+\mathsf{ClassicalPoet} &\equiv \mathsf{Poet} \sqcap \exists \mathit{birthYear}.\mathtt{int}[<1857]\\
+\mathsf{ModernPoet} &\equiv \mathsf{Poet} \sqcap \neg\mathsf{ClassicalPoet} \sqcap \exists \mathit{birthYear}.\mathtt{int}\\
+\mathsf{PureGhazalGo} &\equiv \mathsf{Poet} \sqcap \exists \mathit{wrote}.\mathsf{Ghazal} \sqcap \forall \mathit{wrote}.\mathsf{Ghazal}\\
+\mathsf{NonGhazalPoet} &\equiv \mathsf{Poet} \sqcap \neg\mathsf{GhazalGo}\\
+\mathsf{CrossBorderPoet} &\equiv (\mathsf{Poet} \sqcap \exists \mathit{bornIn}.\exists\mathit{locatedIn}.\{\mathsf{India}\} \\
+&\qquad \sqcap \exists \mathit{diedIn}.\exists\mathit{locatedIn}.\{\mathsf{Pakistan}\}) \sqcup (\ldots)\\
+\mathsf{DiedAbroadPoet} &\equiv \mathsf{Poet} \sqcap \exists\mathit{diedIn}.\exists\mathit{locatedIn}.\\
+&\qquad (\mathsf{Country} \sqcap \neg\{\mathsf{India}, \mathsf{Pakistan}\})
+\end{align*}}
+The year 1857, the end of the Mughal court and of the classical Delhi \emph{mushaira} culture, is the conventional boundary between classical and modern Urdu poetry \cite{russell1992}. \cls{ModernPoet} uses complement; because \prop{birthYear} is functional, HermiT can prove that a poet born in 1911 is \emph{not} classical and so is modern, an inference no OWL~2~RL engine makes.
+
+\begin{table*}[t]
+\centering
+\caption{Course requirements and how UPKG meets them}\label{tab:req}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.0cm} p{1.6cm} X@{}}
+\toprule
+Requirement (brief) & UPKG & Where / example \\
+\midrule
+$\geq$ 20 classes & 36 (+6 reused) & Poet, LiteraryWork, Genre, Ghazal, Nazm, Sher, LiteraryCollective, LiterarySchool, LiteraryMovement, Era, Place, City, Country, RekhtaProfilePage, Ustad, Shagird, LineageLink, GrandUstad, GreatUstad, ClassicalPoet, ModernPoet, DeceasedPoet, GhazalGo, NazmNigar, MultiFormPoet, NonGhazalPoet, PureGhazalGo, DelhiSchoolPoet, LucknowSchoolPoet, ProgressivePoet, MovementPoet, PakistanBornPoet, IndiaBornPoet, CrossBorderPoet, DiedAbroadPoet, CrossSchoolShagird \\
+Enumeration class & 3 & Genre, LiterarySchool $\equiv$ \{DelhiSchool, LucknowSchool\}, Era (4 eras) \\
+Cardinality restriction & 3 & Ustad, Shagird ($\geq$1), GreatUstad ($\geq$3, qualified) \\
+Range (value / universal) restriction & 9 & Ghazal/Nazm/Sher, DelhiSchoolPoet, LucknowSchoolPoet, ProgressivePoet (\texttt{hasValue}); PureGhazalGo (\texttt{allValuesFrom}); ClassicalPoet (datatype facet) \\
+Union class & 2 & LiteraryCollective; CrossBorderPoet (union of two intersections) \\
+Intersection class & 6+ & LineageLink, MultiFormPoet, every defined poet class \\
+Complement class & 3 & ModernPoet, NonGhazalPoet, DiedAbroadPoet ($\neg$ of an enumeration) \\
+$\geq$ 7 object properties & 21 & see Table~\ref{tab:props} \\
+Functional & 7 & writtenBy, bornIn, diedIn, locatedIn, hasGenre, belongsToSchool (+ datatype birthYear, deathYear, rekhtaSlug, wikidataID) \\
+Inverse functional & 2 & wrote, hasRekhtaProfile \\
+$\geq$ 3 with ranges & 21 & all object properties have domain and range \\
+$\geq$ 7 datatype properties & 9 (+2) & takhallus, nameUrdu, birthYear, deathYear, rekhtaSlug, wikidataID, rekhtaLocation, firstLineUrdu, firstLineRoman; foaf:name, dct:title \\
+Consistency checked & yes & HermiT (Prot\'eg\'e and Python), 11 inconsistency scenarios \\
+Two ontology files & yes & \texttt{upkg-ontology.owl} (T-Box), \texttt{upkg-full.owl} (T-Box + A-Box) \\
+$\geq$ 10 annotated individuals & 18 & \texttt{upkg-annotated-individuals.owl}: 10 poets, 4 cities, 4 works, each with rdfs:comment \\
+SWRL (bonus) & 3 rules & \texttt{upkg-rules.owl}, run with Pellet \\
+Application (bonus) & yes & Silsila Explorer (Flask) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Object properties}
+Table~\ref{tab:props} lists the object properties and their characteristics. Several design points matter for reasoning:
+\begin{itemize}
+\item \prop{hasUstad} $\sqsubseteq$ \prop{hasLineageAncestor}, which is transitive, and \prop{hasShagird} $\sqsubseteq$ \prop{hasLineageDescendant}, its inverse. The silsila is therefore an entailment, not a recursive query.
+\item \prop{hasUstad} is \emph{asymmetric} and \emph{irreflexive}: no poet is his own ustad, and no two poets are each other's ustad. Because OWL~2~DL forbids these characteristics on transitive properties, we place them on the non-transitive sub-property and transitivity on the super-property.
+\item Property chains: \prop{hasDadaUstad} $\equiv$ \prop{hasUstad} $\circ$ \prop{hasUstad}; \prop{bornInCountry} $\sqsupseteq$ \prop{bornIn} $\circ$ \prop{locatedIn}; \prop{practisesForm} $\sqsupseteq$ \prop{wrote} $\circ$ \prop{hasGenre}.
+\item \prop{wrote} is inverse functional (a work has one author) and the inverse of the functional \prop{writtenBy}; data asserts only \prop{writtenBy}, and the reasoner adds \prop{wrote}.
+\item \prop{contemporaryOf} is symmetric and is populated by SWRL rule R2.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Object properties (F = functional, IF = inverse functional, T = transitive, S = symmetric, A = asymmetric, I = irreflexive)}\label{tab:props}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Property & Domain $\rightarrow$ Range & Char. & Notes \\
+\midrule
+wrote & Poet $\rightarrow$ LiteraryWork & IF & inv.\ writtenBy \\
+writtenBy & LiteraryWork $\rightarrow$ Poet & F & $\sqsubseteq$ dct:creator \\
+hasUstad & Poet $\rightarrow$ Poet & A, I & $\equiv$ wdt:P1066 \\
+hasShagird & Poet $\rightarrow$ Poet & & inv.\ hasUstad \\
+hasLineageAncestor & Poet $\rightarrow$ Poet & T & super of hasUstad \\
+hasLineageDescendant & Poet $\rightarrow$ Poet & T & inverse \\
+hasDadaUstad & Poet $\rightarrow$ Poet & & chain \\
+hasRekhtaProfile & Poet $\rightarrow$ RekhtaPage & IF & $\sqsubseteq$ foaf:page \\
+bornIn & Poet $\rightarrow$ City & F & $\equiv$ wdt:P19 \\
+diedIn & Poet $\rightarrow$ City & F & $\equiv$ wdt:P20 \\
+basedIn & Poet $\rightarrow$ City & & \\
+locatedIn & City $\rightarrow$ Country & F & \\
+bornInCountry & Poet $\rightarrow$ Country & & chain \\
+diedInCountry & Poet $\rightarrow$ Country & & chain \\
+hasGenre & LiteraryWork $\rightarrow$ Genre & F & \\
+practisesForm & Poet $\rightarrow$ Genre & & chain \\
+belongsToSchool & Poet $\rightarrow$ LiterarySchool & F & \\
+memberOfMovement & Poet $\rightarrow$ LitMovement & & $\equiv$ wdt:P135 \\
+flourishedIn & Poet $\rightarrow$ Era & & \\
+contemporaryOf & Poet $\rightarrow$ Poet & S & SWRL R2 \\
+inTraditionOf & Poet $\rightarrow$ LiterarySchool & & SWRL R1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Datatype properties and annotations}
+Datatype properties carry names and identifiers: \prop{takhallus}, \prop{nameUrdu} (\texttt{@ur}), \prop{birthYear}, \prop{deathYear} (functional \texttt{xsd:integer}), \prop{rekhtaSlug}, \prop{wikidataID} (functional strings), \prop{rekhtaLocation}, and \prop{firstLineUrdu}/\prop{firstLineRoman} for works. Every class and property has an English \texttt{rdfs:label}, most have an Urdu \texttt{skos:altLabel} (e.g.\ \emph{ustad}, \emph{shagird}, \emph{ghazal-go}) and an \texttt{rdfs:comment}.
+
+Two OWL~2 pitfalls shaped these choices. First, declaring \texttt{rdfs:range xsd:string} on foaf:name made the ontology \emph{inconsistent} with the data, because language-tagged literals (\texttt{"Mirza Ghalib"@en}) are \texttt{rdf:langString}, which is disjoint from \texttt{xsd:string} in OWL~2. We removed the range rather than strip the language tags. Second, Owlready2 serialised \texttt{dct:title} in the ontology header as a \emph{data property assertion} on the ontology IRI, which HermiT also treated as a clash; the header now uses Dublin Core \emph{Elements} annotation properties.
+
+\subsection{Disjointness and unique names}
+Top-level classes are pairwise disjoint (\cls{Poet}, \cls{LiteraryWork}, \cls{Genre}, \cls{LiteraryCollective}, \cls{Era}, \cls{Place}, \cls{RekhtaProfilePage}), as are \cls{City}/\cls{Country}, \cls{Ghazal}/\cls{Nazm}/\cls{Sher} and \cls{ClassicalPoet}/\cls{ModernPoet}. OWL does not make the unique name assumption (UNA), so the nominal sets are declared \texttt{owl:AllDifferent}, and the A-Box adds an \texttt{AllDifferent} axiom over all 102 poets. Without it, \cls{GreatUstad} ($\geq$3 shagirds) could never be inferred, since three shagird IRIs might denote one person.
+
+\subsection{Ontology files}
+The deliverables are:
+\begin{itemize}
+\item \texttt{ontology/upkg-ontology.owl} and \texttt{.ttl}: T-Box only, no data individuals;
+\item \texttt{ontology/upkg-full.owl}: T-Box plus the complete A-Box (poets, cities, works, links);
+\item \texttt{ontology/upkg-annotated-}\allowbreak\texttt{individuals.owl}: 18 hand-annotated individuals (10 poets, 4 cities, 4 works) that import the T-Box via a Prot\'eg\'e catalog file; each individual's \texttt{rdfs:comment} states which classes the reasoner should infer;
+\item \texttt{ontology/upkg-rules.owl}: the SWRL rules.
+\end{itemize}
+
+\subsection{Validation in Prot\'eg\'e}
+The annotated-individuals file is the one we open in Prot\'eg\'e~5.6 \cite{protege} for the rubric's ``graph generation and validation in Prot\'eg\'e'' step (procedure in \texttt{docs/PROTEGE\_GUIDE.md}). Running HermiT from the Reasoner menu classifies the ontology in about 1.5~s, reports it consistent, and shows the inferred types highlighted in yellow. Table~\ref{tab:annot} lists what HermiT inferred for each annotated poet; we reproduced exactly the same results from Python.
+
+\begin{table}[t]
+\centering
+\caption{Annotated individuals: types inferred by HermiT in 1.5\,s (all poets are also inferred \cls{DeceasedPoet})}\label{tab:annot}
+\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{5.7cm}@{}}
+\toprule
+Individual & Inferred classes (besides Poet) \\
+\midrule
+Shah Naseer & Ustad, GrandUstad, ClassicalPoet, DelhiSchoolPoet, IndiaBornPoet \\
+Ibrahim Zauq & Ustad, Shagird, LineageLink, GrandUstad, ClassicalPoet, DelhiSchoolPoet, IndiaBornPoet \\
+Dagh Dehlvi & Ustad, Shagird, LineageLink, ClassicalPoet, DelhiSchoolPoet \\
+Allama Iqbal & Shagird, ModernPoet, PakistanBornPoet (Sialkot) \\
+Mirza Ghalib & Ustad, GhazalGo (via the annotated ghazal and inverse \prop{writtenBy}), ClassicalPoet, DelhiSchoolPoet, IndiaBornPoet \\
+Bahadur Shah Zafar & Shagird, ClassicalPoet, IndiaBornPoet, DiedAbroadPoet (Yangon $\rightarrow$ Myanmar) \\
+Faiz Ahmad Faiz & ModernPoet, ProgressivePoet, MovementPoet, GhazalGo, NazmNigar, MultiFormPoet, PakistanBornPoet \\
+Josh Malihabadi & ModernPoet, ProgressivePoet, MovementPoet, IndiaBornPoet, CrossBorderPoet \\
+N.\,M.\ Rashid & ModernPoet, MovementPoet, NazmNigar, NonGhazalPoet (only with the closure axiom) \\
+Atish & ClassicalPoet, LucknowSchoolPoet \\
+4 works & Ghazal (2), Nazm (2), from \prop{hasGenre} values \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{RDF Generation}\label{sec:rdf}
+%=====================================================================
+\subsection{URI scheme}
+All resources use persistent \texttt{w3id.org} identifiers \cite{w3id}, with readable slugs taken from Rekhta paths where they exist:
+\begin{center}\scriptsize
+\begin{tabular}{@{}ll@{}}
+Ontology & \texttt{https://w3id.org/upkg/ontology\#Poet} \\
+Poet & \texttt{https://w3id.org/upkg/poet/mirza-ghalib} \\
+Work & \texttt{https://w3id.org/upkg/work/<rekhta-work-slug>} \\
+Sher & \texttt{https://w3id.org/upkg/sher/<poet>-<n>} \\
+City & \texttt{https://w3id.org/upkg/city/delhi} \\
+\end{tabular}
+\end{center}
+Slugs are lowercase, ASCII and hyphenated; SHACL enforces the pattern \verb|^[a-z0-9]+(-[a-z0-9]+)*$|. The repository includes a \texttt{.htaccess} for the w3id.org redirect service (\texttt{publish/w3id/}) that 303-redirects HTML clients to the application and RDF clients to Turtle, the standard Cool-URI pattern \cite{heath2011}.
+
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 5mm,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=9mm, text width=21mm, fill=white},
+  src/.style={box, fill=blue!6}, res/.style={box, fill=orange!10}, eng/.style={box, fill=green!8},
+  ar/.style={-{Latex[length=1.6mm]}, black!55}]
+\node[src] (hf) {Rekhta dump\\(Hugging Face JSON)\\4{,}581 works};
+\node[src, below=of hf] (cur) {Curated CSVs\\102 poets, 33 lineage\\edges, 66 cities};
+\node[box, right=of hf] (onto) {\textbf{s02} T-Box\\Owlready2\\36 cl., 21 OP, 9 DP};
+\node[box, right=of cur] (link) {\textbf{s03} Linking\\P9459 / search\\Wikidata, DBpedia};
+\node[box, right=of onto, yshift=-6.5mm] (kg) {\textbf{s04} RDF conversion\\RDFLib, w3id IRIs\\33{,}564 triples};
+\node[eng, right=of kg, yshift=11mm] (hermit) {\textbf{A} HermiT\\OWL 2 DL\\(poet module)};
+\node[eng, below=1.5mm of hermit] (owlrl) {\textbf{B} owlrl\\OWL 2 RL\\(full KG)};
+\node[eng, below=1.5mm of owlrl] (pellet) {\textbf{C} Pellet\\SWRL R1--R3};
+\node[box, below=of kg] (shacl) {\textbf{s06} SHACL\\pySHACL\\0 violations};
+\node[res, right=of owlrl] (inf) {upkg-inferred.ttl\\asserted + inferred};
+\node[res, right=of inf, yshift=9mm] (gdb) {GraphDB repo\\SPARQL endpoint\\(owl2-rl)};
+\node[res, right=of inf, yshift=-9mm] (app) {Silsila Explorer\\Flask, /sparql,\\linked-data IRIs};
+\node[res, below=of inf] (q) {\textbf{s07} 14 CQs + 5 extra\\local + federated};
+\node[src, below=of q, xshift=16mm] (wd) {Wikidata / DBpedia\\endpoints};
+\draw[ar] (hf) -- (kg); \draw[ar] (cur) -- (link); \draw[ar] (hf) -- (link);
+\draw[ar] (onto) -- (kg); \draw[ar] (link) -- (kg); \draw[ar] (kg) -- (shacl);
+\draw[ar] (kg) -- (hermit.west); \draw[ar] (kg) -- (owlrl.west); \draw[ar] (kg) -- (pellet.west);
+\draw[ar] (hermit.east) -- (inf); \draw[ar] (owlrl) -- (inf); \draw[ar] (pellet.east) -- (inf);
+\draw[ar] (inf) -- (gdb); \draw[ar] (inf) -- (app); \draw[ar] (inf) -- (q);
+\draw[ar, dashed] (wd) -- (q); \draw[ar, dashed] (wd) -| (app);
+\draw[ar, dashed] (link.south) |- (wd.west);
+\end{tikzpicture}
+\caption{The UPKG pipeline. Blue: sources; white: Python steps (\texttt{scripts/sNN\_*.py}); green: the three reasoning engines of the hybrid design; orange: published outputs. Dashed arrows are live calls to external SPARQL endpoints.}\label{fig:pipeline}
+\end{figure*}
+\subsection{Conversion pipeline}
+\texttt{scripts/s04\_build\_kg.py} uses RDFLib \cite{rdflib} to convert the JSON and CSV files into five graphs (Table~\ref{tab:graphs}). Works are asserted minimally, as \cls{LiteraryWork} with \prop{hasGenre}, \prop{writtenBy}, \prop{dct:title}, \prop{firstLineUrdu} and \prop{firstLineRoman}. Their specific class (\cls{Ghazal}, etc.) and the inverse \prop{wrote} are left to the reasoner, so the data cannot contradict the ontology's definitions. Every poet also gets \prop{rekhtaSlug}, a \cls{RekhtaProfilePage} (only when the profile is verified), a \prop{dct:source} pointing to the Hugging Face dataset, curator notes (\prop{skos:note}) and labels in English and Urdu.
+
+\begin{table}[t]
+\centering
+\caption{Generated RDF graphs}\label{tab:graphs}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Triples & Content \\
+\midrule
+\texttt{upkg-ontology.ttl} & 916 & T-Box \\
+\texttt{upkg-data.ttl} & 32{,}079 & poets, cities, lineage, 4{,}581 works \\
+\texttt{upkg-links.ttl} & 340 & owl:sameAs to Wikidata, DBpedia \\
+\texttt{upkg-enrichment.ttl} & 229 & Urdu names, thumbnails, gap-filled years \\
+\texttt{void.ttl} & -- & VoID + PROV dataset description \\
+\midrule
+\texttt{upkg-kg.ttl} (union) & 33{,}564 & published graph \\
+\texttt{upkg-inferred.ttl} & \INFTOTAL & asserted + inferred \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[language=SPARQL,caption={Turtle generated for Dagh Dehlvi (abridged; the Urdu name is elided here)},label=lst:turtle]
+poet:dagh-dehlvi a upkg:Poet ;
+  foaf:name "Dagh Dehlvi"@en ; upkg:takhallus "Dagh" ;
+  upkg:nameUrdu "..."@ur ;
+  upkg:birthYear 1831 ; upkg:deathYear 1905 ;
+  upkg:bornIn city:delhi ; upkg:diedIn city:hyderabad ;
+  upkg:belongsToSchool upkg:DelhiSchool ;
+  upkg:flourishedIn upkg:ColonialEra ;
+  upkg:hasUstad poet:sheikh-ibrahim-zauq ;
+  upkg:rekhtaSlug "dagh-dehlvi" ; upkg:wikidataID "Q2886598" ;
+  upkg:hasRekhtaProfile <https://www.rekhta.org/poets/dagh-dehlvi> ;
+  owl:sameAs wd:Q2886598 , dbr:Daagh_Dehlvi ;
+  skos:note "Ustad of the Nizam of Hyderabad"@en ;
+  dct:source <https://huggingface.co/datasets/Pranjalya/...> .
+\end{lstlisting}
+
+Fig.~\ref{fig:abox} visualises the A-Box neighbourhood of Mirza Ghalib, and Fig.~\ref{fig:works} the distribution of works by form.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_abox_ghalib.png}
+\caption{A-Box neighbourhood of \texttt{poet:mirza-ghalib}: ustad--shagird edges, places, school, era and external links.}\label{fig:abox}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_works_by_form.png}
+\caption{Works per poet by form (top poets). The corpus is dominated by ghazals and shers; Ghalib has shers only, a scrape gap.}\label{fig:works}
+\end{figure}
+
+%=====================================================================
+\section{Linking to Wikidata and DBpedia}\label{sec:linking}
+%=====================================================================
+\texttt{scripts/s03\_link\_wikidata.py} links poets and places in three stages, most reliable first:
+\begin{enumerate}
+\item \textbf{Exact identifier match.} Wikidata property P9459 (``Rekhta author ID'') holds Rekhta slugs. One SPARQL query retrieves all items with P9459, and a slug match is taken as certain: 73 poets.
+\item \textbf{Manual overrides.} Two poets whose Wikidata items lack P9459 were verified by hand (Pandit Daya Shankar Naseem, Tahzeeb Hafi).
+\item \textbf{Label search with type checks.} For the remaining poets, \texttt{wbsearchentities} is queried with each name variant. A candidate is accepted only if it is human (P31 = Q5) and has a poet or writer occupation or any Rekhta ID: 17 poets.
+\end{enumerate}
+In total 92 of 102 poets (90\%) are linked. The 10 unmatched poets are all minor classical figures (Tasleem Lakhnavi, Muzaffar Ali Aseer, Meer Khaleeq, Jaleel Manikpuri and others), which is itself a finding: Wikidata's coverage of the classical tradition thins out exactly where lineage knowledge matters. CQ14 lists them.
+
+DBpedia resources are found through DBpedia's own \prop{owl:sameAs} links to Wikidata, following one \prop{dbo:wikiPageRedirects} hop: 82 poets. The live DBpedia endpoint currently returns no \prop{dbo:abstract} for these resources, so 54 thumbnails are the only DBpedia facts we copy, and CQ12 falls back to Wikidata's \prop{schema:description}. Cities are linked the same way (65 of 66; the village of Mijwan was not found). Countries and movements were linked manually (e.g.\ PWM $\rightarrow$ Q3631014).
+
+Robustness mattered more than expected. Wikidata throttles clients (HTTP 429), so the linker uses a descriptive User-Agent, exponential back-off, batching (40 items per query) and a local cache. DBpedia's Virtuoso endpoint produced wrong groupings for queries combining \texttt{OPTIONAL}, \texttt{BIND} and \texttt{GROUP BY}, and occasionally malformed JSON; we split the query into simple per-property batches and request CSV. Fig.~\ref{fig:linking} summarises the linking outcome.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_linking.png}
+\caption{Linking outcome per stage for poets, and coverage of places and DBpedia.}\label{fig:linking}
+\end{figure}
+
+\subsection{Data-quality findings from linking}\label{sec:quality}
+Comparing curated years with Wikidata's P569/P570 (\texttt{results/data\_quality\_years.csv}): birth years agree for 79 of 92 linked poets and death years for 81 of 84. The disagreements are real ambiguities in the literature, not conversion errors, for example Atish (1778 vs.\ 1764), Mushafi (1750 vs.\ 1748), Anees (1803 vs.\ 1800), Jaun Elia (1931 vs.\ 1937), Muneer Niazi (1928 vs.\ 1923), Gulzar (1934 vs.\ two Wikidata values, 1933 and 1936), and Fani Badayuni's death (1941 vs.\ 1961). We keep the curated value, record the Wikidata value in the report, and expose live dates through federated CQ7 so users can see both. Query X05 also finds Wikidata items whose Rekhta ID differs from the current Rekhta slug (slug drift), which affects identifier-based linking.
+
+%=====================================================================
+\section{Validation with SHACL}\label{sec:shacl}
+%=====================================================================
+OWL axioms state what is \emph{true}, under the open-world assumption; they cannot express ``every poet \emph{must} have a name''. For such data constraints we wrote SHACL shapes \cite{shacl} (\texttt{shapes/upkg-shapes.ttl}) and validated with pySHACL \cite{pyshacl}:
+\begin{itemize}
+\item \textsf{PoetShape}: exactly one \texttt{@en} foaf:name; exactly one \prop{rekhtaSlug} matching the slug pattern; at most one birth and death year, each in 1600--2026; death after birth; and a SPARQL constraint that an ustad was alive when the shagird was at least ten years old;
+\item \textsf{WorkShape}: exactly one \prop{hasGenre} in the enumeration, exactly one \prop{writtenBy} that is a \cls{Poet};
+\item \textsf{CityShape}: exactly one \prop{locatedIn} \cls{Country};
+\item \textsf{LinkShape}: \prop{owl:sameAs} targets in the Wikidata or DBpedia namespace.
+\end{itemize}
+The published graph \emph{conforms} (0 violations). A copy with injected errors (a second death year for Ghalib, a nameless poet with a malformed slug, Ghalib's death year moved to 1790) produces 8 violations. These include four violations of the ``ustad alive'' rule, one for each of Ghalib's shagirds, which shows that the SPARQL-based constraint catches errors that span several resources.
+
+%=====================================================================
+\section{Publication}\label{sec:publish}
+%=====================================================================
+\subsection{GraphDB repository}
+For the course's SPARQL-endpoint requirement the graph is prepared for an Ontotext GraphDB \cite{graphdb} repository \texttt{upkg} configured with the \texttt{owl2-rl} ruleset (\texttt{graphdb/upkg-repo-config.ttl}). \texttt{scripts/s09\_publish\_graphdb.py} creates the repository through the REST API of a running GraphDB instance and loads each file into its own named graph (\texttt{.../graph/ontology}, \texttt{/data}, \texttt{/links}, \texttt{/enrichment}, \texttt{/void}, \texttt{/inferred}). GraphDB's forward-chaining engine then materialises the OWL~2~RL closure on load, so the SPARQL endpoint \url{http://localhost:7200/repositories/upkg} answers CQ1, CQ5 and CQ6 without the pre-computed file. DL-only classes such as \cls{Ustad} and \cls{ClassicalPoet} need the HermiT triples, which is why the \texttt{/inferred} graph (the materialised HermiT, OWL~2~RL and SWRL results) is loaded too. All queries ship pre-fixed with \texttt{PREFIX} headers in \texttt{sparql/graphdb/} for the Workbench, and GraphDB's \emph{Visual Graph} view provides the rubric's graph visualisation. Step-by-step instructions are in \texttt{docs/GRAPHDB\_GUIDE.md}.
+
+\subsection{Linked-data publication}
+Silsila Explorer (Section~\ref{sec:app}) also serves the graph directly: every IRI dereferences, with content negotiation, to HTML or Turtle, and \texttt{/sparql} implements the SPARQL~1.1 protocol. The VoID description advertises the endpoint, the licence (CC BY 4.0 for our curation, with Rekhta texts remaining Rekhta's), the linksets (166 Wikidata and 82 DBpedia \prop{owl:sameAs} triples) and PROV provenance. The data thus reaches five-star linked data \cite{bernerslee5star}: open licence, structured, non-proprietary format, IRIs for things, and links to other data.
+
+%=====================================================================
+\section{SPARQL Queries}\label{sec:sparql}
+%=====================================================================
+\input{sec_sparql}
+
+%=====================================================================
+\section{Reasoning}\label{sec:reasoning}
+%=====================================================================
+\input{sec_reasoning}
+
+%=====================================================================
+\section{End-User Application: Silsila Explorer}\label{sec:app}
+%=====================================================================
+\input{sec_app}
+
+%=====================================================================
+\section{Reflection, Limitations and Future Work}\label{sec:reflection}
+%=====================================================================
+\input{sec_reflection}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+\input{sec_conclusion}
+
+\section*{Acknowledgment}
+We thank Engr.\ Aneeqa Ramzan for guidance throughout AI311, the Rekhta Foundation for building the corpus, and the Wikidata and DBpedia communities for their open endpoints.
+
+\section*{Reproducibility}
+All code, data and outputs are in the project folder. \texttt{python run\_all.py} runs the pipeline end to end (\texttt{--offline} skips the network steps), and \texttt{python app/app.py} starts Silsila Explorer on port 5000. Appendix~\ref{app:files} lists the files.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendices
+\section{Deliverables and file map}\label{app:files}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{data/raw/}: Rekhta JSON dump (the non-RDF source).
+\item \texttt{data/curated/}: poets, lineage, cities, name variants, Wikidata overrides (CSV).
+\item \texttt{data/processed/}: Wikidata and DBpedia links and facts, place links.
+\item \texttt{ontology/upkg-ontology.owl} (+\texttt{.ttl}): T-Box only.
+\item \texttt{ontology/upkg-full.owl}: T-Box plus A-Box.
+\item \texttt{ontology/upkg-annotated-individuals.owl}: the 18 annotated individuals for Prot\'eg\'e.
+\item \texttt{ontology/upkg-rules.owl}: SWRL rules R1--R3.
+\item \texttt{kg/upkg-kg.ttl}, \texttt{.nt}: published graph; \texttt{kg/upkg-inferred.ttl}: asserted plus inferred; \texttt{kg/void.ttl}: VoID and PROV.
+\item \texttt{shapes/upkg-shapes.ttl}: SHACL shapes.
+\item \texttt{sparql/*.rq} and \texttt{sparql/graphdb/}: the 19 queries, plain and with prefixes.
+\item \texttt{results/}: reasoning, SHACL and query results and reports.
+\item \texttt{figures/}: every figure in this paper.
+\item \texttt{graphdb/}, \texttt{publish/w3id/}: repository configuration and w3id redirect rules.
+\item \texttt{app/}: Silsila Explorer (Flask).
+\item \texttt{scripts/s01}--\texttt{s09}: pipeline steps; \texttt{run\_all.py} runs them in order.
+\item \texttt{docs/}: step-by-step Prot\'eg\'e and GraphDB guides.
+\end{itemize}}
+\end{document}

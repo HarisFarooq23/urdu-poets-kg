@@ -1,0 +1,7 @@
+# X5  Data-quality: Rekhta slugs that differ between the source dataset and Wikidata P9459.   [federated]
+SELECT ?name ?ourSlug ?wikidataSlug WHERE {
+  ?p a upkg:Poet ; foaf:name ?name ; upkg:rekhtaSlug ?ourSlug ; upkg:wikidataID ?qid .
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+  SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P9459 ?wikidataSlug . }
+  FILTER(?ourSlug != ?wikidataSlug)
+}

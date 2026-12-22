@@ -1,0 +1,37 @@
+[1/5] exact match on Rekhta author ID (P9459) ...
+      exact/manual: 75 / 102
+[2/5] name search for the remaining poets ...
+      adil-mansuri                             -> Q2724090 (Adil Mansuri)
+      ahmad-mushtaq                            -> Q108673928 (Ahmed Mushtaq)
+      aitbar-sajid                             -> NO MATCH
+      akhtarul-iman                            -> Q4700820 (Akhtar-Ul-Iman)
+      asrarul-haq-majaz                        -> Q15132657 (Majaz)
+      gulzar                                   -> Q468339 (Gulzar)
+      jaun-eliya                               -> Q3695580 (Jaun Elia)
+      mohammad-rafi-sauda                      -> Q3631204 (Mirza Muhammad Rafi Sauda)
+      munawwar-rana                            -> Q6935624 (Munawwar Rana)
+      saleem-kausar                            -> Q15983275 (Saleem Kausar)
+      shahryar                                 -> Q3595359 (Akhlaq Mohammed Khan)
+      zafar-iqbal                              -> NO MATCH
+      khan-e-arzu                              -> Q7502254 (Siraj-ud-Din Ali Khan Arzu)
+      shaikh-zahooruddin-hatim                 -> NO MATCH
+      sheikh-ibrahim-zauq                      -> Q107035 (Mohammad Ibrahim Zauq)
+      naseem-dehlvi                            -> NO MATCH
+      hargopal-tafta                           -> Q94517876 (Munshī Hargopāl Taftah)
+      mir-mehdi-majrooh                        -> NO MATCH
+      imam-bakhsh-nasikh                       -> NO MATCH
+      khwaja-haidar-ali-aatish                 -> Q6403425 (Khwaja Haidar Ali Aatish)
+      meer-khaleeq                             -> NO MATCH
+      muzaffar-ali-aseer                       -> NO MATCH
+      iftikhar-husain-muztar-khairabadi        -> Q6944472 (Muztar Khairabadi)
+      jaleel-manikpuri                         -> NO MATCH
+      tasleem-lakhnavi                         -> NO MATCH
+      fani-badayuni                            -> Q5433865 (Fani Badayuni)
+      jan-nisar-akhtar                         -> Q3498015 (Jan Nisar Akhtar)
+[3/5] fetching biographical facts for 92 items ...
+[4/5] looking up DBpedia resources for 92 Wikidata items ...
+[5/5] linking cities, countries, movements and schools ...
+
+Poets linked: 92/102  by method: {'exact-P9459': 73, 'manual': 2, 'name-search': 17}
+DBpedia URIs: 82, with abstract: 0, with thumbnail: 54
+Cities linked: 65/66

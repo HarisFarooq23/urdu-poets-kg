@@ -1,0 +1,10 @@
+# X2  Which of our ustad-shagird links are missing from Wikidata (P1066 'student of')?   [federated]
+# Shows the added value of the curated lineage over the open KG.
+SELECT ?shagirdName ?ustadName ?inWikidata WHERE {
+  ?s upkg:hasUstad ?u . ?s foaf:name ?shagirdName . ?u foaf:name ?ustadName .
+  ?s upkg:wikidataID ?sq . ?u upkg:wikidataID ?uq .
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?sq)) AS ?swd)
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?uq)) AS ?uwd)
+  OPTIONAL { SERVICE <https://query.wikidata.org/sparql> { ?swd wdt:P1066 ?uwd . BIND(true AS ?hit) } }
+  BIND(BOUND(?hit) AS ?inWikidata)
+} ORDER BY ?inWikidata ?ustadName

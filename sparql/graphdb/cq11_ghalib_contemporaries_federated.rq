@@ -1,0 +1,30 @@
+PREFIX upkg: <https://w3id.org/upkg/ontology#>
+PREFIX poet: <https://w3id.org/upkg/poet/>
+PREFIX work: <https://w3id.org/upkg/work/>
+PREFIX sher: <https://w3id.org/upkg/sher/>
+PREFIX city: <https://w3id.org/upkg/city/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX schema: <https://schema.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX void: <http://rdfs.org/ns/void#>
+# CQ11  Which poets were alive at the same time as Ghalib?   [federated: dates from Wikidata]
+SELECT ?name ?birth ?death WHERE {
+  poet:mirza-ghalib owl:sameAs ?gwd . FILTER(STRSTARTS(STR(?gwd), "http://www.wikidata.org/entity/"))
+  ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd . FILTER(?p != poet:mirza-ghalib)
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?gwd wdt:P569 ?gb ; wdt:P570 ?gd .
+    ?wd  wdt:P569 ?birth ; wdt:P570 ?death .
+    FILTER(?birth < ?gd && ?death > ?gb)
+  }
+} ORDER BY ?birth

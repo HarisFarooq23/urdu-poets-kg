@@ -1,0 +1,29 @@
+PREFIX upkg: <https://w3id.org/upkg/ontology#>
+PREFIX poet: <https://w3id.org/upkg/poet/>
+PREFIX work: <https://w3id.org/upkg/work/>
+PREFIX sher: <https://w3id.org/upkg/sher/>
+PREFIX city: <https://w3id.org/upkg/city/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX schema: <https://schema.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX void: <http://rdfs.org/ns/void#>
+# X2  Which of our ustad-shagird links are missing from Wikidata (P1066 'student of')?   [federated]
+# Shows the added value of the curated lineage over the open KG.
+SELECT ?shagirdName ?ustadName ?inWikidata WHERE {
+  ?s upkg:hasUstad ?u . ?s foaf:name ?shagirdName . ?u foaf:name ?ustadName .
+  ?s upkg:wikidataID ?sq . ?u upkg:wikidataID ?uq .
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?sq)) AS ?swd)
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?uq)) AS ?uwd)
+  OPTIONAL { SERVICE <https://query.wikidata.org/sparql> { ?swd wdt:P1066 ?uwd . BIND(true AS ?hit) } }
+  BIND(BOUND(?hit) AS ?inWikidata)
+} ORDER BY ?inWikidata ?ustadName

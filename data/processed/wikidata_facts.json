@@ -1,0 +1,3309 @@
+{
+ "Q107000": {
+  "birth": [
+   "1797-12-27"
+  ],
+  "death": [
+   "1869-02-15"
+  ],
+  "birth_place": [
+   [
+    "Q64217566",
+    "Kala Mahal",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "death_place": [
+   [
+    "Q15816551",
+    "Ghalib ki Haveli",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [
+   "Q1066898",
+   "Q19660946",
+   "Q64217592",
+   "Q64217700",
+   "Q64217974",
+   "Q64218260",
+   "Q6811614"
+  ],
+  "rekhta": [
+   "mirza-ghalib"
+  ],
+  "label_en": "Mirza Ghalib",
+  "label_ur": "مرزا غالب",
+  "enwiki": "https://en.wikipedia.org/wiki/Ghalib"
+ },
+ "Q107035": {
+  "birth": [
+   "1790-08-22"
+  ],
+  "death": [
+   "1854-11-16"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Mohammad Ibrahim Zauq",
+  "label_ur": "محمد ابراہیم ذوق",
+  "enwiki": "https://en.wikipedia.org/wiki/Mohammad_Ibrahim_Zauq"
+ },
+ "Q18571742": {
+  "birth": [
+   "1863-03-21"
+  ],
+  "death": [
+   "1955-10-02"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q559834",
+    "Bharatpur",
+    "Q668",
+    "India",
+    "Point(77.49 27.217222222)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [
+   "Q107969281",
+   "Q110146063"
+  ],
+  "rekhta": [
+   "bekhud-dehlvi"
+  ],
+  "label_en": "Bekhud Dehelvi",
+  "label_ur": "بیخود دہلوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Bekhud_Dehlvi"
+ },
+ "Q18572148": {
+  "birth": [
+   "1912-08-21"
+  ],
+  "death": [
+   "2005-02-13"
+  ],
+  "birth_place": [
+   [
+    "Q12447218",
+    "Mubarakpur",
+    "Q668",
+    "India",
+    "Point(83.29 26.09)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "moin-ahsan-jazbi"
+  ],
+  "label_en": "Moin Ahsan Jazbi",
+  "label_ur": "معین احسن جذبی",
+  "enwiki": "https://en.wikipedia.org/wiki/Moin_Ahsan_Jazbi"
+ },
+ "Q20683549": {
+  "birth": [
+   "1935-08-18"
+  ],
+  "death": [
+   "2015-07-09"
+  ],
+  "birth_place": [
+   [
+    "Q200713",
+    "Aurangabad",
+    "Q668",
+    "India",
+    "Point(75.32 19.88)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q200713",
+    "Aurangabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "bashar-nawaz"
+  ],
+  "label_en": "Bashar Nawaz",
+  "label_ur": "بشر نواز",
+  "enwiki": "https://en.wikipedia.org/wiki/Bashar_Nawaz"
+ },
+ "Q20687324": {
+  "birth": [
+   "1748-01-01"
+  ],
+  "death": [
+   "1809-01-01",
+   "1810-01-01"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "jurat-qalandar-bakhsh"
+  ],
+  "label_en": "Qalandar Bakhsh Jurat",
+  "label_ur": "شیخ قلندر بخش جرات",
+  "enwiki": "https://en.wikipedia.org/wiki/Qalandar_Bakhsh_Jurat"
+ },
+ "Q33110531": {
+  "birth": [
+   "1727-01-01"
+  ],
+  "death": [
+   "1786-10-24",
+   "1787-01-01"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "meer-hasan"
+  ],
+  "label_en": "Meer Hasan",
+  "label_ur": "میر حسن دہلوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Mir_Hasan_(poet)"
+ },
+ "Q114861401": {
+  "birth": [
+   "1846-01-17"
+  ],
+  "death": [
+   "1927-01-07"
+  ],
+  "birth_place": [
+   [
+    "Q80484",
+    "Patna",
+    "Q668",
+    "India",
+    "Point(85.141388888 25.61)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q80484",
+    "Patna",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "shad-azimabadi"
+  ],
+  "label_en": "Shad Azimabadi",
+  "label_ur": "شاد عظیم آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Shad_Azimabadi"
+ },
+ "Q141531833": {
+  "birth": [
+   "1989-01-01"
+  ],
+  "death": [],
+  "birth_place": [],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Tehzeeb Hafi",
+  "label_ur": "تہذیب حافی",
+  "enwiki": "https://en.wikipedia.org/wiki/Tehzeeb_Hafi"
+ },
+ "Q2724090": {
+  "birth": [
+   "1936-05-18"
+  ],
+  "death": [
+   "2008-11-06"
+  ],
+  "birth_place": [
+   [
+    "Q1070",
+    "Ahmedabad",
+    "Q668",
+    "India",
+    "Point(72.579722222 23.021944444)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1408",
+    "New Jersey",
+    "Q30",
+    "United States",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Adil Mansuri",
+  "label_ur": null,
+  "enwiki": "https://en.wikipedia.org/wiki/Adil_Mansuri"
+ },
+ "Q2886598": {
+  "birth": [
+   "1831-05-25"
+  ],
+  "death": [
+   "1905-03-17"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "dagh-dehlvi"
+  ],
+  "label_en": "Daagh Dehlvi",
+  "label_ur": "داغ دہلوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Daagh_Dehlvi"
+ },
+ "Q3243478": {
+  "birth": [
+   "1919-12-24"
+  ],
+  "death": [
+   "2001-07-11"
+  ],
+  "birth_place": [
+   [
+    "Q13410476",
+    "Haripur District",
+    "Q843",
+    "Pakistan",
+    "Point(72.91146 33.9459)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "qateel-shifai"
+  ],
+  "label_en": "Qateel Shifai",
+  "label_ur": "قتیل شفائی",
+  "enwiki": "https://en.wikipedia.org/wiki/Qateel_Shifai"
+ },
+ "Q3498015": {
+  "birth": [
+   "1914-02-14"
+  ],
+  "death": [
+   "1976-08-19"
+  ],
+  "birth_place": [
+   [
+    "Q158467",
+    "Gwalior",
+    "Q668",
+    "India",
+    "Point(78.1775 26.2125)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Jan Nisar Akhtar",
+  "label_ur": "جاں نثار اختر",
+  "enwiki": "https://en.wikipedia.org/wiki/Jan_Nisar_Akhtar"
+ },
+ "Q3595359": {
+  "birth": [
+   "1936-06-16"
+  ],
+  "death": [
+   "2012-02-13"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q213026",
+    "Bareilly",
+    "Q668",
+    "India",
+    "Point(79.415 28.364)"
+   ],
+   [
+    "Q581791",
+    "Aonla, Uttar Pradesh",
+    "Q668",
+    "India",
+    "Point(79.15 28.28)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q201832",
+    "Aligarh",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Akhlaq Mohammed Khan",
+  "label_ur": "اخلاق محمد خان",
+  "enwiki": "https://en.wikipedia.org/wiki/Shahryar_(poet)"
+ },
+ "Q3595820": {
+  "birth": [
+   "1846-11-16"
+  ],
+  "death": [
+   "1921-09-09"
+  ],
+  "birth_place": [
+   [
+    "Q162442",
+    "Prayagraj",
+    "Q668",
+    "India",
+    "Point(81.85 25.45)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q162442",
+    "Prayagraj",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [
+   "Q130373057",
+   "Q130741633"
+  ],
+  "student": [],
+  "rekhta": [
+   "akbar-allahabadi"
+  ],
+  "label_en": "Akbar Allahabadi",
+  "label_ur": "اکبر الہ آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Akbar_Allahabadi"
+ },
+ "Q3595881": {
+  "birth": [
+   "1913-11-29"
+  ],
+  "death": [
+   "2000-08-01"
+  ],
+  "birth_place": [
+   [
+    "Q612328",
+    "Balrampur",
+    "Q668",
+    "India",
+    "Point(82.1854602 27.4295126)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ali-sardar-jafri"
+  ],
+  "label_en": "Ali Sardar Jafri",
+  "label_ur": "علی سردار جعفری",
+  "enwiki": "https://en.wikipedia.org/wiki/Ali_Sardar_Jafri"
+ },
+ "Q3630316": {
+  "birth": [
+   "1882-01-19"
+  ],
+  "death": [
+   "1926-02-02"
+  ],
+  "birth_place": [
+   [
+    "Q842411",
+    "Faizabad",
+    "Q668",
+    "India",
+    "Point(82.133333333 26.783333333)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q842411",
+    "Faizabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "chakbast-brij-narayan"
+  ],
+  "label_en": "Brij Narayan Chakbast",
+  "label_ur": "چکبست",
+  "enwiki": "https://en.wikipedia.org/wiki/Brij_Narayan_Chakbast"
+ },
+ "Q1102757": {
+  "birth": [
+   "1921-03-08"
+  ],
+  "death": [
+   "1980-10-25"
+  ],
+  "birth_place": [
+   [
+    "Q200123",
+    "Ludhiana",
+    "Q668",
+    "India",
+    "Point(75.848611111 30.908333333)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "sahir-ludhianvi"
+  ],
+  "label_en": "Sahir Ludhianvi",
+  "label_ur": "ساحر لدھیانوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Sahir_Ludhianvi"
+ },
+ "Q1593557": {
+  "birth": [
+   "1900-01-14"
+  ],
+  "death": [
+   "1982-12-21"
+  ],
+  "birth_place": [
+   [
+    "Q33377",
+    "Jalandhar",
+    "Q668",
+    "India",
+    "Point(75.579166666 31.325555555)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "hafeez-jalandhari",
+   "hafeez-jalandhari-1"
+  ],
+  "label_en": "Abu-Al-Asar Hafeez Jullundhri",
+  "label_ur": "حفیظ جالندھری",
+  "enwiki": "https://en.wikipedia.org/wiki/Hafeez_Jalandhari"
+ },
+ "Q1664527": {
+  "birth": [
+   "1752-01-01",
+   "1756-01-01"
+  ],
+  "death": [
+   "1817-05-19"
+  ],
+  "birth_place": [
+   [
+    "Q1017175",
+    "Murshidabad",
+    "Q668",
+    "India",
+    "Point(88.27 24.18)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "insha-allah-khan-insha"
+  ],
+  "label_en": "Insha Allah Khan",
+  "label_ur": "انشاء اللہ خان انشاء",
+  "enwiki": "https://en.wikipedia.org/wiki/Insha_Allah_Khan"
+ },
+ "Q1715105": {
+  "birth": [
+   "1919-10-01"
+  ],
+  "death": [
+   "2000-05-24",
+   "2000-05-25"
+  ],
+  "birth_place": [
+   [
+    "Q1021406",
+    "Sultanpur",
+    "Q668",
+    "India",
+    "Point(82.071666666 26.261666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "majrooh-sultanpuri"
+  ],
+  "label_en": "Majrooh Sultanpuri",
+  "label_ur": "مجروح سلطانپوری",
+  "enwiki": "https://en.wikipedia.org/wiki/Majrooh_Sultanpuri"
+ },
+ "Q1771132": {
+  "birth": [
+   "1723-05-28"
+  ],
+  "death": [
+   "1810-09-20"
+  ],
+  "birth_place": [
+   [
+    "Q4841594",
+    "Baggrave Hall",
+    "Q145",
+    "United Kingdom",
+    "Point(-0.968221 52.6744)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q145",
+    "United Kingdom",
+    "Q145",
+    "United Kingdom",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "meer-taqi-meer"
+  ],
+  "label_en": "Mir Taqi Mir",
+  "label_ur": "مير تقی میر",
+  "enwiki": "https://en.wikipedia.org/wiki/Mir_Taqi_Mir"
+ },
+ "Q2552960": {
+  "birth": [
+   "1916-08-03"
+  ],
+  "death": [
+   "1970-04-20"
+  ],
+  "birth_place": [
+   [
+    "Q798839",
+    "Budaun",
+    "Q668",
+    "India",
+    "Point(79.12 28.05)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "shakeel-badayuni-3"
+  ],
+  "label_en": "Shakeel Badayuni",
+  "label_ur": "شکیل بدایونی",
+  "enwiki": "https://en.wikipedia.org/wiki/Shakeel_Badayuni"
+ },
+ "Q3631073": {
+  "birth": [
+   "1938-10-12"
+  ],
+  "death": [
+   "2016-02-08"
+  ],
+  "birth_place": [
+   [
+    "Q158467",
+    "Gwalior",
+    "Q668",
+    "India",
+    "Point(78.1775 26.2125)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "nida-fazli"
+  ],
+  "label_en": "Nida Fazli",
+  "label_ur": "ندا فاضلی",
+  "enwiki": "https://en.wikipedia.org/wiki/Nida_Fazli"
+ },
+ "Q3631204": {
+  "birth": [
+   "1713-01-01"
+  ],
+  "death": [
+   "1781-01-01"
+  ],
+  "birth_place": [],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "sauda-mohammad-rafi"
+  ],
+  "label_en": "Mirza Muhammad Rafi Sauda",
+  "label_ur": "محمد رفیع سودا",
+  "enwiki": "https://en.wikipedia.org/wiki/Mirza_Muhammad_Rafi_Sauda"
+ },
+ "Q3631671": {
+  "birth": [
+   "1898-12-05"
+  ],
+  "death": [
+   "1982-02-22"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q1498",
+    "Uttar Pradesh",
+    "Q668",
+    "India",
+    "Point(80.91 26.85)"
+   ],
+   [
+    "Q2543287",
+    "Malihabad",
+    "Q668",
+    "India",
+    "Point(80.72 26.94)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1362",
+    "Islamabad",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "josh-malihabadi"
+  ],
+  "label_en": "Josh Malihabadi",
+  "label_ur": "جوش ملیح آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Josh_Malihabadi"
+ },
+ "Q3634003": {
+  "birth": [
+   "1882-06-05"
+  ],
+  "death": [
+   "1951-01-21",
+   "1951-01-31"
+  ],
+  "birth_place": [
+   [
+    "Q42941",
+    "Agra",
+    "Q668",
+    "India",
+    "Point(78.02 27.18)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "seemab-akbarabadi"
+  ],
+  "label_en": "Seemab Akbarabadi",
+  "label_ur": "سیماب اکبرآبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Seemab_Akbarabadi"
+ },
+ "Q3635814": {
+  "birth": [
+   "1801-01-01"
+  ],
+  "death": [
+   "1852-05-14"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "momin-khan-momin"
+  ],
+  "label_en": "Momin Khan Momin",
+  "label_ur": "مومن خان مومن",
+  "enwiki": "https://en.wikipedia.org/wiki/Momin_Khan_Momin"
+ },
+ "Q3694577": {
+  "birth": [
+   "1927-06-15"
+  ],
+  "death": [
+   "1978-01-11"
+  ],
+  "birth_place": [
+   [
+    "Q2719352",
+    "Phillaur",
+    "Q668",
+    "India",
+    "Point(75.78 31.03)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q84",
+    "London",
+    "Q145",
+    "United Kingdom",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ibn-e-insha"
+  ],
+  "label_en": "Ibn-e-Insha",
+  "label_ur": "ابن انشاء",
+  "enwiki": "https://en.wikipedia.org/wiki/Ibn-e-Insha"
+ },
+ "Q13211492": {
+  "birth": [
+   "1924-08-22"
+  ],
+  "death": [
+   "2015-03-12"
+  ],
+  "birth_place": [
+   [
+    "Q798839",
+    "Budaun",
+    "Q668",
+    "India",
+    "Point(79.12 28.05)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ada-jafarey"
+  ],
+  "label_en": "Ada Jafri",
+  "label_ur": "ادا جعفری",
+  "enwiki": "https://en.wikipedia.org/wiki/Ada_Jafri"
+ },
+ "Q15132657": {
+  "birth": [
+   "1911-10-19"
+  ],
+  "death": [
+   "1955-12-05"
+  ],
+  "birth_place": [
+   [
+    "Q633114",
+    "Barabanki district",
+    "Q668",
+    "India",
+    "Point(81.2 26.92)"
+   ],
+   [
+    "Q633114",
+    "Barabanki district",
+    "Q668",
+    "India",
+    "Point(81.3274 26.93864)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Majaz",
+  "label_ur": "مجاز لکھنوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Majaz_Lakhnawi"
+ },
+ "Q15983275": {
+  "birth": [
+   "1947-08-01"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q139706",
+    "Panipat",
+    "Q668",
+    "India",
+    "Point(76.97 29.3875)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Saleem Kausar",
+  "label_ur": "سلیم کوثر",
+  "enwiki": "https://en.wikipedia.org/wiki/Saleem_Kausar"
+ },
+ "Q18356831": {
+  "birth": [
+   "1748-01-01"
+  ],
+  "death": [
+   "1824-01-01"
+  ],
+  "birth_place": [
+   [
+    "Q584515",
+    "Amroha",
+    "Q668",
+    "India",
+    "Point(78.4675 28.9044)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "mushafi-ghulam-hamdani"
+  ],
+  "label_en": "Mushafi Ghulam Hamdani",
+  "label_ur": "مصحفی غلام ہمدانی۔",
+  "enwiki": "https://en.wikipedia.org/wiki/Mashafi"
+ },
+ "Q127369": {
+  "birth": [
+   "1775-10-24"
+  ],
+  "death": [
+   "1862-11-07"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q37995",
+    "Yangon",
+    "Q2376315",
+    "British rule in Myanmar",
+    null
+   ],
+   [
+    "Q37995",
+    "Yangon",
+    "Q836",
+    "Myanmar",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "bahadur-shah-zafar"
+  ],
+  "label_en": "Bahadur Shah Zafar",
+  "label_ur": "بہادر شاہ ظفر",
+  "enwiki": "https://en.wikipedia.org/wiki/Bahadur_Shah_Zafar"
+ },
+ "Q1066898": {
+  "birth": [
+   "1837-01-01"
+  ],
+  "death": [
+   "1914-12-31"
+  ],
+  "birth_place": [
+   [
+    "Q139706",
+    "Panipat",
+    "Q668",
+    "India",
+    "Point(76.97 29.3875)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q139706",
+    "Panipat",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [
+   "Q107000"
+  ],
+  "student": [],
+  "rekhta": [
+   "altaf-hussain-hali"
+  ],
+  "label_en": "Altaf Hussain Hali",
+  "label_ur": "الطاف حسین حالی",
+  "enwiki": "https://en.wikipedia.org/wiki/Altaf_Hussain_Hali"
+ },
+ "Q1067276": {
+  "birth": [
+   "1830-06-10"
+  ],
+  "death": [
+   "1910-01-22"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ],
+   [
+    "Q33296",
+    "Mughal Empire",
+    "",
+    null,
+    null
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ],
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    null
+   ],
+   [
+    "Q4478",
+    "Punjab",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "mohammad-husain-azad"
+  ],
+  "label_en": "Mohammed Hussain Azad",
+  "label_ur": "محمد حسین آزاد",
+  "enwiki": "https://en.wikipedia.org/wiki/Muhammad_Husain_Azad"
+ },
+ "Q13646734": {
+  "birth": [
+   "1835-01-01"
+  ],
+  "death": [
+   "1911-03-18"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ],
+   [
+    "Q33296",
+    "Mughal Empire",
+    "",
+    null,
+    null
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1240096",
+    "Hyderabad State",
+    "Q668",
+    "India",
+    null
+   ],
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    null
+   ],
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [
+   "Q107035"
+  ],
+  "student": [],
+  "rekhta": [
+   "zaheer-dehlvi"
+  ],
+  "label_en": "Zahir Dehlawi",
+  "label_ur": "ظہیر دہلوی",
+  "enwiki": null
+ },
+ "Q18571615": {
+  "birth": [
+   "1853-01-01"
+  ],
+  "death": [
+   "1934-01-01"
+  ],
+  "birth_place": [],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "riyaz-khairabadi"
+  ],
+  "label_en": "Riyaz Khairabadi",
+  "label_ur": "ریاض خیرآبادی",
+  "enwiki": null
+ },
+ "Q20567291": {
+  "birth": [
+   "1879-09-18"
+  ],
+  "death": [
+   "1962-10-10"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q1498",
+    "Uttar Pradesh",
+    "Q668",
+    "India",
+    "Point(80.91 26.85)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "nooh-narvi"
+  ],
+  "label_en": null,
+  "label_ur": "نوح ناروی",
+  "enwiki": null
+ },
+ "Q108673928": {
+  "birth": [
+   "1933-03-01"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q2629708",
+    "Punjab",
+    "Q129286",
+    "British Raj",
+    null
+   ],
+   [
+    "Q48403",
+    "Amritsar",
+    "Q668",
+    "India",
+    "Point(74.87704 31.626917)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Ahmed Mushtaq",
+  "label_ur": "احمد مشتاق",
+  "enwiki": null
+ },
+ "Q484141": {
+  "birth": [
+   "1877-11-09"
+  ],
+  "death": [
+   "1938-04-21"
+  ],
+  "birth_place": [
+   [
+    "Q643883",
+    "Sialkot",
+    "Q843",
+    "Pakistan",
+    "Point(74.533333333 32.5)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "allama-iqbal"
+  ],
+  "label_en": "Muhammad Iqbal",
+  "label_ur": "محمد اقبال",
+  "enwiki": "https://en.wikipedia.org/wiki/Muhammad_Iqbal"
+ },
+ "Q372946": {
+  "birth": [
+   "1925-12-08"
+  ],
+  "death": [
+   "1972-03-02"
+  ],
+  "birth_place": [
+   [
+    "Q456624",
+    "Ambala",
+    "Q668",
+    "India",
+    "Point(76.7725 30.378611111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "nasir-kazmi"
+  ],
+  "label_en": "Nasir Kazmi",
+  "label_ur": "ناصر کاظمی",
+  "enwiki": "https://en.wikipedia.org/wiki/Nasir_Kazmi"
+ },
+ "Q379507": {
+  "birth": [
+   "1931-01-12"
+  ],
+  "death": [
+   "2008-08-25"
+  ],
+  "birth_place": [
+   [
+    "Q1195983",
+    "Kohat",
+    "Q843",
+    "Pakistan",
+    "Point(71.439722222 33.59)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1362",
+    "Islamabad",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ahmad-faraz"
+  ],
+  "label_en": "Ahmad Faraz",
+  "label_ur": "احمد فراز",
+  "enwiki": "https://en.wikipedia.org/wiki/Ahmad_Faraz"
+ },
+ "Q381296": {
+  "birth": [
+   "1911-02-13"
+  ],
+  "death": [
+   "1984-11-20"
+  ],
+  "birth_place": [
+   [
+    "Q643883",
+    "Sialkot",
+    "Q843",
+    "Pakistan",
+    "Point(74.533333333 32.5)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "faiz-ahmad-faiz"
+  ],
+  "label_en": "Faiz Ahmad Faiz",
+  "label_ur": "فیض احمد فیض",
+  "enwiki": "https://en.wikipedia.org/wiki/Faiz_Ahmad_Faiz"
+ },
+ "Q468339": {
+  "birth": [
+   "1933-08-19",
+   "1936-08-18"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q1226177",
+    "Dina",
+    "Q843",
+    "Pakistan",
+    "Point(73.601111111 33.028333333)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Gulzar",
+  "label_ur": "گلزار",
+  "enwiki": "https://en.wikipedia.org/wiki/Gulzar"
+ },
+ "Q45174": {
+  "birth": [
+   "1952-11-24"
+  ],
+  "death": [
+   "1994-12-26"
+  ],
+  "birth_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    "Point(67.01 24.86)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1362",
+    "Islamabad",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "parveen-shakir"
+  ],
+  "label_en": "Parveen Shakir",
+  "label_ur": "پروین شاکر",
+  "enwiki": "https://en.wikipedia.org/wiki/Parveen_Shakir"
+ },
+ "Q3694580": {
+  "birth": [
+   "1721-01-01"
+  ],
+  "death": [
+   "1785-01-06"
+  ],
+  "birth_place": [
+   [
+    "Q2543287",
+    "Malihabad",
+    "Q668",
+    "India",
+    "Point(80.72 26.94)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "khwaja-meer-dard"
+  ],
+  "label_en": "Khwaja Mir Dard",
+  "label_ur": "خواجہ میر درد",
+  "enwiki": "https://en.wikipedia.org/wiki/Khwaja_Mir_Dard"
+ },
+ "Q3694899": {
+  "birth": [
+   "1916-11-20"
+  ],
+  "death": [
+   "2006-01-10",
+   "2006-07-10"
+  ],
+  "birth_place": [
+   [
+    "Q4761895",
+    "Angah",
+    "Q843",
+    "Pakistan",
+    "Point(72.083333333 32.6)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ahmad-nadeem-qasmi"
+  ],
+  "label_en": "Ahmad Nadeem Qasmi",
+  "label_ur": "احمد ندیم قاسمی",
+  "enwiki": "https://en.wikipedia.org/wiki/Ahmad_Nadeem_Qasmi"
+ },
+ "Q3694921": {
+  "birth": [
+   "1923-04-09"
+  ],
+  "death": [
+   "2006-12-26"
+  ],
+  "birth_place": [
+   [
+    "Q928349",
+    "Hoshiarpur",
+    "Q668",
+    "India",
+    "Point(75.917222222 31.532222222)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "muneer-niyazi"
+  ],
+  "label_en": "Munir Niazi",
+  "label_ur": "منیر نیازی",
+  "enwiki": "https://en.wikipedia.org/wiki/Munir_Niazi"
+ },
+ "Q3695580": {
+  "birth": [
+   "1937-12-14"
+  ],
+  "death": [
+   "2002-11-08"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q584515",
+    "Amroha",
+    "Q668",
+    "India",
+    "Point(78.4675 28.9044)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Jaun Elia",
+  "label_ur": "جون ایلیا",
+  "enwiki": "https://en.wikipedia.org/wiki/Jaun_Elia"
+ },
+ "Q3695734": {
+  "birth": [
+   "1735-01-01"
+  ],
+  "death": [
+   "1830-08-16"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q42941",
+    "Agra",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "nazeer-akbarabadi"
+  ],
+  "label_en": "Nazeer Akbarabadi",
+  "label_ur": "نظیر اکبر آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Nazeer_Akbarabadi"
+ },
+ "Q7399029": {
+  "birth": [
+   "1928-08-14"
+  ],
+  "death": [
+   "1974-07-19"
+  ],
+  "birth_place": [
+   [
+    "Q456624",
+    "Ambala",
+    "Q668",
+    "India",
+    "Point(76.7725 30.378611111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "saghar-siddiqui"
+  ],
+  "label_en": "Sagar Siddiqui",
+  "label_ur": "ساغر صدیقی",
+  "enwiki": "https://en.wikipedia.org/wiki/Saghar_Siddiqui"
+ },
+ "Q7462677": {
+  "birth": [
+   "1934-10-01"
+  ],
+  "death": [
+   "1966-11-12"
+  ],
+  "birth_place": [
+   [
+    "Q201832",
+    "Aligarh",
+    "Q668",
+    "India",
+    "Point(78.08 27.88)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q855997",
+    "Sargodha",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "shakeb-jalali"
+  ],
+  "label_en": "Shakeb Jalali",
+  "label_ur": "شکیب جلالی",
+  "enwiki": "https://en.wikipedia.org/wiki/Shakeb_Jalali"
+ },
+ "Q7502254": {
+  "birth": [
+   "1688-01-01",
+   "1689-01-01"
+  ],
+  "death": [
+   "1756-01-26"
+  ],
+  "birth_place": [
+   [
+    "Q42941",
+    "Agra",
+    "Q668",
+    "India",
+    "Point(78.02 27.18)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Siraj-ud-Din Ali Khan Arzu",
+  "label_ur": "خان آرزو",
+  "enwiki": "https://en.wikipedia.org/wiki/Siraj-ud-Din_Ali_Khan_Arzu"
+ },
+ "Q3764772": {
+  "birth": [
+   "1908-02-04"
+  ],
+  "death": [
+   "1969-02-15",
+   "1969-08-25"
+  ],
+  "birth_place": [
+   [
+    "Q2330577",
+    "Medak",
+    "Q668",
+    "India",
+    "Point(78.263 18.046)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "makhdoom-mohiuddin"
+  ],
+  "label_en": "Makhdoom Mohiuddin",
+  "label_ur": "مخدوم محی الدین",
+  "enwiki": "https://en.wikipedia.org/wiki/Makhdoom_Mohiuddin"
+ },
+ "Q3764778": {
+  "birth": [
+   "1875-01-01"
+  ],
+  "death": [
+   "1951-05-13"
+  ],
+  "birth_place": [
+   [
+    "Q1925021",
+    "Mohan",
+    "Q668",
+    "India",
+    "Point(80.67 26.78)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "hasrat-mohani"
+  ],
+  "label_en": "Hasrat Mohani",
+  "label_ur": "حسرت موہانی",
+  "enwiki": "https://en.wikipedia.org/wiki/Hasrat_Mohani"
+ },
+ "Q3846082": {
+  "birth": [
+   "1910-08-01"
+  ],
+  "death": [
+   "1975-10-09"
+  ],
+  "birth_place": [
+   [
+    "Q268353",
+    "Ali Pur Chatta",
+    "Q843",
+    "Pakistan",
+    "Point(73.8153 32.2664)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q84",
+    "London",
+    "Q145",
+    "United Kingdom",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "noon-meem-rashid"
+  ],
+  "label_en": "Noon Meem Rashid",
+  "label_ur": "ن م راشد",
+  "enwiki": "https://en.wikipedia.org/wiki/Noon_Meem_Rashid"
+ },
+ "Q4700819": {
+  "birth": [
+   "1905-05-04"
+  ],
+  "death": [
+   "1948-09-09"
+  ],
+  "birth_place": [
+   [
+    "Q914031",
+    "Tonk State",
+    "Q129286",
+    "British Raj",
+    "Point(75.783333333 26.166666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "akhtar-shirani"
+  ],
+  "label_en": "Akhtar Sheerani",
+  "label_ur": "اختر شیرانی",
+  "enwiki": "https://en.wikipedia.org/wiki/Akhtar_Sheerani"
+ },
+ "Q4700820": {
+  "birth": [
+   "1915-11-12"
+  ],
+  "death": [
+   "1996-03-09"
+  ],
+  "birth_place": [
+   [
+    "Q1460406",
+    "Garhwal division",
+    "Q668",
+    "India",
+    "Point(78.5 30.5)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Akhtar-Ul-Iman",
+  "label_ur": "اختر الایمان",
+  "enwiki": "https://en.wikipedia.org/wiki/Akhtar_ul_Iman"
+ },
+ "Q4746598": {
+  "birth": [
+   "1828-02-21"
+  ],
+  "death": [
+   "1900-10-13"
+  ],
+  "birth_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    "Point(80.947 26.847)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1240096",
+    "Hyderabad State",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "ameer-minai"
+  ],
+  "label_en": "Amir Meenai",
+  "label_ur": "امیر مینائی",
+  "enwiki": "https://en.wikipedia.org/wiki/Amir_Meenai"
+ },
+ "Q5243006": {
+  "birth": [
+   "1811-01-01"
+  ],
+  "death": [
+   "1845-01-01"
+  ],
+  "birth_place": [],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "pandit-daya-shankar-naseem-lakhnavi"
+  ],
+  "label_en": "Daya Shankar Kaul Nasim",
+  "label_ur": "دیا شنکر نسیم",
+  "enwiki": "https://en.wikipedia.org/wiki/Daya_Shankar_Kaul_Nasim"
+ },
+ "Q5429572": {
+  "birth": [
+   "1946-07-28"
+  ],
+  "death": [
+   "2018-11-21"
+  ],
+  "birth_place": [
+   [
+    "Q200237",
+    "Meerut",
+    "Q668",
+    "India",
+    "Point(77.706388888 28.98)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "fahmida-riaz"
+  ],
+  "label_en": "Fahmida Riaz",
+  "label_ur": "فہمیدہ ریاض",
+  "enwiki": "https://en.wikipedia.org/wiki/Fahmida_Riaz"
+ },
+ "Q5433865": {
+  "birth": [
+   "1879-09-13"
+  ],
+  "death": [
+   "1961-08-27"
+  ],
+  "birth_place": [
+   [
+    "Q798839",
+    "Budaun",
+    "Q668",
+    "India",
+    "Point(79.12 28.05)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Fani Badayuni",
+  "label_ur": "فانی بدایونی",
+  "enwiki": "https://en.wikipedia.org/wiki/Fani_Badayuni"
+ },
+ "Q5636783": {
+  "birth": [
+   "1928-03-24"
+  ],
+  "death": [
+   "1993-03-12",
+   "1993-03-13"
+  ],
+  "birth_place": [
+   [
+    "Q2629708",
+    "Punjab",
+    "Q129286",
+    "British Raj",
+    null
+   ],
+   [
+    "Q928349",
+    "Hoshiarpur",
+    "Q668",
+    "India",
+    "Point(75.917222222 31.532222222)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q11739",
+    "Lahore",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "habib-jalib"
+  ],
+  "label_en": "Habib Jalib",
+  "label_ur": "حبیب جالب",
+  "enwiki": "https://en.wikipedia.org/wiki/Habib_Jalib"
+ },
+ "Q6402952": {
+  "birth": [
+   "1919-09-19"
+  ],
+  "death": [
+   "1999-02-19"
+  ],
+  "birth_place": [
+   [
+    "Q633114",
+    "Barabanki district",
+    "Q668",
+    "India",
+    "Point(81.2 26.92)"
+   ],
+   [
+    "Q633114",
+    "Barabanki district",
+    "Q668",
+    "India",
+    "Point(81.3274 26.93864)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q633114",
+    "Barabanki district",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "khumar-barabankavi"
+  ],
+  "label_en": "Khumar Barabankvi",
+  "label_ur": "خمار بارہ بنکوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Khumar_Barabankvi"
+ },
+ "Q67892516": {
+  "birth": [
+   "1756-01-01"
+  ],
+  "death": [
+   "1837-11-23"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    null
+   ],
+   [
+    "Q4494730",
+    "Hyderabad State (1948-1956)",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "shah-naseer"
+  ],
+  "label_en": null,
+  "label_ur": "شاہ نصیر",
+  "enwiki": null
+ },
+ "Q6403425": {
+  "birth": [
+   "1764-01-01"
+  ],
+  "death": [
+   "1847-01-13"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Khwaja Haidar Ali Aatish",
+  "label_ur": "خواجہ حیدرعلی آتش",
+  "enwiki": "https://en.wikipedia.org/wiki/Khwaja_Haidar_Ali_Aatish"
+ },
+ "Q6416670": {
+  "birth": [
+   "1940-06-18"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q861248",
+    "Bulandshahr",
+    "Q668",
+    "India",
+    "Point(77.849722222 28.406944444)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "kishwar-naheed"
+  ],
+  "label_en": "Kishwar Naheed",
+  "label_ur": "کشور ناہید",
+  "enwiki": "https://en.wikipedia.org/wiki/Kishwar_Naheed"
+ },
+ "Q6677167": {
+  "birth": [
+   "1884-01-01"
+  ],
+  "death": [
+   "1936-01-01"
+  ],
+  "birth_place": [
+   [
+    "Q5584396",
+    "Gorakhpur",
+    "Q668",
+    "India",
+    "Point(83.366666666 26.761111111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q2428556",
+    "Gonda",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "asghar-gondvi"
+  ],
+  "label_en": "Asghar Gondvi",
+  "label_ur": "اصغر گونڈوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Asghar_Gondvi"
+ },
+ "Q6736639": {
+  "birth": [
+   "1832-01-01",
+   "1834-01-01"
+  ],
+  "death": [
+   "1909-10-20"
+  ],
+  "birth_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    "Point(80.947 26.847)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "jalal-lakhnavi"
+  ],
+  "label_en": "Jalal Lakhnavi",
+  "label_ur": "جلال لکھنوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Jalal_Lakhnavi"
+ },
+ "Q6803939": {
+  "birth": [
+   "1809-12-27"
+  ],
+  "death": [
+   "1869-07-11"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "shefta-mustafa-khan"
+  ],
+  "label_en": "Nawab Mustafa Khan Shefta",
+  "label_ur": "مصطفٰی خان شیفتہ",
+  "enwiki": "https://en.wikipedia.org/wiki/Nawab_Mustafa_Khan_Shefta"
+ },
+ "Q6807679": {
+  "birth": [
+   "1912-05-25"
+  ],
+  "death": [
+   "1949-11-03"
+  ],
+  "birth_place": [
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ],
+   [
+    "Q243322",
+    "Gujranwala",
+    "Q843",
+    "Pakistan",
+    "Point(74.183333333 32.15)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "meeraji"
+  ],
+  "label_en": "Meeraji",
+  "label_ur": "میراجی",
+  "enwiki": "https://en.wikipedia.org/wiki/Meeraji"
+ },
+ "Q6872029": {
+  "birth": [
+   "1800-01-01"
+  ],
+  "death": [
+   "1874-01-01",
+   "1874-12-10"
+  ],
+  "birth_place": [
+   [
+    "Q842411",
+    "Faizabad",
+    "Q668",
+    "India",
+    "Point(82.133333333 26.783333333)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "meer-anees"
+  ],
+  "label_en": "Mir Babar Ali Anis",
+  "label_ur": "میر انیس",
+  "enwiki": "https://en.wikipedia.org/wiki/Mir_Anees"
+ },
+ "Q6874916": {
+  "birth": [
+   "1803-01-01",
+   "1803-08-29"
+  ],
+  "death": [
+   "1875-01-01",
+   "1875-03-06"
+  ],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "mirza-salaamat-ali-dabeer"
+  ],
+  "label_en": "Mirza Salaamat Ali Dabeer",
+  "label_ur": "مرزا سلامت علی دبیر",
+  "enwiki": "https://en.wikipedia.org/wiki/Mirza_Salaamat_Ali_Dabeer"
+ },
+ "Q6894496": {
+  "birth": [
+   "1947-05-05"
+  ],
+  "death": [
+   "1996-01-15"
+  ],
+  "birth_place": [
+   [
+    "Q999076",
+    "Dera Ghazi Khan",
+    "Q843",
+    "Pakistan",
+    "Point(70.633333333 30.05)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q999076",
+    "Dera Ghazi Khan",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "mohsin-naqvi"
+  ],
+  "label_en": "Mohsin Naqvi",
+  "label_ur": "محسن نقوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Mohsin_Naqvi_(poet)"
+ },
+ "Q6935624": {
+  "birth": [
+   "1952-11-26"
+  ],
+  "death": [
+   "2024-01-14"
+  ],
+  "birth_place": [
+   [
+    "Q1000485",
+    "Raebareli",
+    "Q668",
+    "India",
+    "Point(81.233597222 26.233838888)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q47916",
+    "Lucknow",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Munawwar Rana",
+  "label_ur": "منور رانا",
+  "enwiki": "https://en.wikipedia.org/wiki/Munawwar_Rana"
+ },
+ "Q6944472": {
+  "birth": [
+   "1865-01-01"
+  ],
+  "death": [
+   "1927-03-20"
+  ],
+  "birth_place": [
+   [
+    "Q599786",
+    "Khairabad",
+    "Q668",
+    "India",
+    "Point(80.75 27.53)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q158467",
+    "Gwalior",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [
+   "Q4746598"
+  ],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Muztar Khairabadi",
+  "label_ur": "مضطر خیرآبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Muztar_Khairabadi"
+ },
+ "Q7074588": {
+  "birth": [
+   "1939-06-12"
+  ],
+  "death": [
+   "1998-05-18"
+  ],
+  "birth_place": [
+   [
+    "Q80989",
+    "Bhopal",
+    "Q668",
+    "India",
+    "Point(77.4125 23.258888888)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "obaidullah-aleem"
+  ],
+  "label_en": "Obaidullah Aleem",
+  "label_ur": "عبید اللہ علیم",
+  "enwiki": "https://en.wikipedia.org/wiki/Obaidullah_Aleem"
+ },
+ "Q7198149": {
+  "birth": [
+   "1943-02-08"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q1353",
+    "Delhi",
+    "Q668",
+    "India",
+    "Point(77.216666666 28.666666666)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "pirzada-qasim"
+  ],
+  "label_en": "Pirzada Qasim",
+  "label_ur": null,
+  "enwiki": "https://en.wikipedia.org/wiki/Pirzada_Qasim"
+ },
+ "Q7283319": {
+  "birth": [
+   "1950-01-01"
+  ],
+  "death": [
+   "2020-08-11"
+  ],
+  "birth_place": [
+   [
+    "Q66616",
+    "Indore",
+    "Q668",
+    "India",
+    "Point(75.855 22.718611111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q66616",
+    "Indore",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "rahat-indori"
+  ],
+  "label_en": "Rahat Indori",
+  "label_ur": "راحت اندوری",
+  "enwiki": "https://en.wikipedia.org/wiki/Rahat_Indori"
+ },
+ "Q8046682": {
+  "birth": [
+   "1884-10-17"
+  ],
+  "death": [
+   "1956-02-04"
+  ],
+  "birth_place": [],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "yagana-changezi"
+  ],
+  "label_en": "Yagana Changezi",
+  "label_ur": "یاس یگانہ چنگیزی",
+  "enwiki": "https://en.wikipedia.org/wiki/Yagana_Changezi"
+ },
+ "Q8068539": {
+  "birth": [
+   "1936-05-14"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q1361",
+    "Hyderabad",
+    "Q668",
+    "India",
+    "Point(78.474722222 17.361666666)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "zehra-nigaah"
+  ],
+  "label_en": "Zehra Nigah",
+  "label_ur": "زہرا نگاہ",
+  "enwiki": "https://en.wikipedia.org/wiki/Zehra_Nigah"
+ },
+ "Q99575167": {
+  "birth": [
+   "1873-02-16"
+  ],
+  "death": [
+   "1951-04-17"
+  ],
+  "birth_place": [
+   [
+    "Q138521",
+    "North-Western Provinces",
+    "Q129286",
+    "British Raj",
+    "Point(81.85 25.45)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q8660",
+    "Karachi",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "arzoo-lakhnavi"
+  ],
+  "label_en": "Arzoo Lakhnavi",
+  "label_ur": "آرزو لکهنوى، سيد انور حسين",
+  "enwiki": "https://en.wikipedia.org/wiki/Arzoo_Lakhnavi"
+ },
+ "Q94517876": {
+  "birth": [
+   "1799-01-01"
+  ],
+  "death": [
+   "1879-01-01"
+  ],
+  "birth_place": [],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [],
+  "label_en": "Munshī Hargopāl Taftah",
+  "label_ur": null,
+  "enwiki": null
+ },
+ "Q81187": {
+  "birth": [
+   "1890-04-06"
+  ],
+  "death": [
+   "1960-09-09"
+  ],
+  "birth_place": [
+   [
+    "Q330643",
+    "Moradabad",
+    "Q668",
+    "India",
+    "Point(78.728741666 28.843236111)"
+   ],
+   [
+    "Q330643",
+    "Moradabad",
+    "Q668",
+    "India",
+    "Point(78.776944444 28.838888888)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q2428556",
+    "Gonda",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "jigar-moradabadi"
+  ],
+  "label_en": "Jigar Moradabadi",
+  "label_ur": "جگر مراد آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Jigar_Moradabadi"
+ },
+ "Q82066": {
+  "birth": [
+   "1919-01-14"
+  ],
+  "death": [
+   "2002-05-10"
+  ],
+  "birth_place": [
+   [
+    "Q526757",
+    "Azamgarh",
+    "Q668",
+    "India",
+    "Point(83.19 26.06)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1156",
+    "Mumbai",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "kaifi-azmi"
+  ],
+  "label_en": "Kaifi Azmi",
+  "label_ur": "کیفی اعظمی",
+  "enwiki": "https://en.wikipedia.org/wiki/Kaifi_Azmi"
+ },
+ "Q82071": {
+  "birth": [
+   "1896-08-28"
+  ],
+  "death": [
+   "1982-03-03"
+  ],
+  "birth_place": [
+   [
+    "Q5584396",
+    "Gorakhpur",
+    "Q668",
+    "India",
+    "Point(83.366666666 26.761111111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q987",
+    "New Delhi",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q3631014",
+    "Progressive Writers' Movement"
+   ]
+  ],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "firaq-gorakhpuri"
+  ],
+  "label_en": "Firaq Gorakhpuri",
+  "label_ur": "فراق گورکھپوری",
+  "enwiki": "https://en.wikipedia.org/wiki/Firaq_Gorakhpuri"
+ },
+ "Q773259": {
+  "birth": [
+   "1857-06-03"
+  ],
+  "death": [
+   "1914-11-18"
+  ],
+  "birth_place": [
+   [
+    "Q526757",
+    "Azamgarh",
+    "Q668",
+    "India",
+    "Point(83.19 26.06)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q793553",
+    "Azamgarh district",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [
+   [
+    "Q31298718",
+    "Nadwatul Ulama"
+   ],
+   [
+    "Q4726562",
+    "Aligarh Movement"
+   ]
+  ],
+  "teacher": [
+   "Q61078566"
+  ],
+  "student": [],
+  "rekhta": [
+   "shibli-nomani"
+  ],
+  "label_en": "Muhammad Shibli Nomani",
+  "label_ur": "محمد شبلی نمانی",
+  "enwiki": "https://en.wikipedia.org/wiki/Shibli_Nomani"
+ },
+ "Q905327": {
+  "birth": [
+   "1667-01-01"
+  ],
+  "death": [
+   "1707-01-01",
+   "1707-10-31"
+  ],
+  "birth_place": [
+   [
+    "Q200713",
+    "Aurangabad",
+    "Q668",
+    "India",
+    "Point(75.32 19.88)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q1070",
+    "Ahmedabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "wali-mohammad-wali"
+  ],
+  "label_en": "Wali Mohammed Wali",
+  "label_ur": "ولی دکنی",
+  "enwiki": "https://en.wikipedia.org/wiki/Wali_Mohammed_Wali"
+ },
+ "Q7529913": {
+  "birth": [
+   "1712-03-11"
+  ],
+  "death": [
+   "1764-04-06"
+  ],
+  "birth_place": [
+   [
+    "Q200713",
+    "Aurangabad",
+    "Q668",
+    "India",
+    "Point(75.32 19.88)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q200713",
+    "Aurangabad",
+    "Q668",
+    "India",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "siraj-aurangabadi"
+  ],
+  "label_en": "Siraj Aurangabadi",
+  "label_ur": "سراج اورنگ آبادی",
+  "enwiki": "https://en.wikipedia.org/wiki/Siraj_Aurangabadi"
+ },
+ "Q7551966": {
+  "birth": [
+   "1914-06-29"
+  ],
+  "death": [
+   "1974-05-11"
+  ],
+  "birth_place": [
+   [
+    "Q1026616",
+    "Jhang",
+    "Q843",
+    "Pakistan",
+    "Point(72.318055555 31.268055555)"
+   ],
+   [
+    "Q129286",
+    "British Raj",
+    "Q8680",
+    "British Empire",
+    "Point(88.337777777 22.541111111)"
+   ]
+  ],
+  "death_place": [
+   [
+    "Q523778",
+    "Sahiwal",
+    "Q843",
+    "Pakistan",
+    null
+   ]
+  ],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "majeed-amjad"
+  ],
+  "label_en": "Majeed Amjad",
+  "label_ur": "مجید امجد",
+  "enwiki": "https://en.wikipedia.org/wiki/Majeed_Amjad"
+ },
+ "Q7972659": {
+  "birth": [
+   "1940-02-08"
+  ],
+  "death": [],
+  "birth_place": [
+   [
+    "Q213026",
+    "Bareilly",
+    "Q668",
+    "India",
+    "Point(79.415 28.364)"
+   ]
+  ],
+  "death_place": [],
+  "movement": [],
+  "teacher": [],
+  "student": [],
+  "rekhta": [
+   "waseem-barelvi"
+  ],
+  "label_en": "Wasim Barelvi",
+  "label_ur": "وسیم بریلوی",
+  "enwiki": "https://en.wikipedia.org/wiki/Wasim_Barelvi"
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "silsila-explorer", "runtimeExecutable": "python", "runtimeArgs": ["app/app.py"], "port": 5000 }
+  ]
+}

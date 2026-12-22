@@ -1,0 +1,11 @@
+# CQ7  Which poets does the reasoner classify as classical (born before 1857)?   [federated]
+# upkg:ClassicalPoet is a *defined* class (Poet and birthYear some integer[< 1857]); the reasoner
+# populates it. Wikidata's exact birth date (P569) is fetched live to cross-check the year.
+SELECT ?name ?kgBirthYear ?wikidataBirth WHERE {
+  ?p a upkg:ClassicalPoet ; foaf:name ?name ; upkg:birthYear ?kgBirthYear .
+  OPTIONAL {
+    ?p upkg:wikidataID ?qid .
+    BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+    SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P569 ?wikidataBirth . }
+  }
+} ORDER BY ?kgBirthYear

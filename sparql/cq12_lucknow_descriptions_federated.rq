@@ -1,0 +1,17 @@
+# CQ12  What is the English description of each Lucknow-school poet?   [federated: Wikidata + DBpedia]
+# DBpedia's public endpoint did not serve dbo:abstract at the time of writing (Dec 2026), so the
+# query asks DBpedia for the abstract *optionally* and falls back to the Wikidata description.
+SELECT ?name ?description ?abstract ?thumbnail WHERE {
+  ?p a upkg:LucknowSchoolPoet ; foaf:name ?name ; upkg:wikidataID ?qid .
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL { ?wd <http://schema.org/description> ?description FILTER(lang(?description) = "en") }
+  }
+  OPTIONAL {
+    ?p owl:sameAs ?db . FILTER(STRSTARTS(STR(?db), "http://dbpedia.org/resource/"))
+    SERVICE <https://dbpedia.org/sparql> {
+      OPTIONAL { ?db dbo:abstract ?abstract FILTER(lang(?abstract) = "en") }
+      OPTIONAL { ?db dbo:thumbnail ?thumbnail }
+    }
+  }
+} ORDER BY ?name

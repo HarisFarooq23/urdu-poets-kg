@@ -1,0 +1,5 @@
+# CQ13  Which ustads had shagirds who themselves became ustads?   [local, reasoner class GrandUstad]
+SELECT ?grandUstad ?viaShagird ?nextGeneration WHERE {
+  ?g a upkg:GrandUstad ; foaf:name ?grandUstad ; upkg:hasShagird ?s .
+  ?s a upkg:Ustad ; foaf:name ?viaShagird ; upkg:hasShagird/foaf:name ?nextGeneration .
+} ORDER BY ?grandUstad ?viaShagird ?nextGeneration

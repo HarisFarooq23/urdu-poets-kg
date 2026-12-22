@@ -1,0 +1,20 @@
+\subsection{What worked}
+\emph{Competency questions first.} Writing the fourteen CQs before modelling kept the ontology small but purposeful: every defined class answers a question, and no class was added only to meet the count of 20.
+\emph{Definitions instead of assertions.} Because the data asserts only \cls{Poet} and \cls{LiteraryWork}, adding a single \prop{hasUstad} edge is enough for the reasoner to reclassify the master, the disciple and the master's master. The knowledge lives in the T-Box, not in hand-maintained type labels.
+\emph{Identifier-based linking.} Wikidata's Rekhta-ID property gave 73 certain links with no string matching. Name search was needed only for the remaining fifth, and the type checks kept it from linking cricketers and films with the same names.
+
+\subsection{What was hard}
+\emph{Scalability of OWL~2~DL.} Expressive axioms (nominals, functional properties, \texttt{AllDifferent} over thousands of individuals) made full realisation intractable on 8~GB of RAM. Partitioning by engine, with DL where needed and rules where possible, is a practical pattern, but the boundary must be chosen carefully: an inference that crosses the partition (a work's genre affecting a poet's lineage class) would be lost. Our partition is safe because no lineage or time class depends on works.
+\emph{OWL subtleties.} The \texttt{rdf:langString}/\texttt{xsd:string} clash, the annotation-versus-data-property confusion in the header, the need to put asymmetry on a non-transitive sub-property, and the unique-name assumption each made the ontology inconsistent or too weak at some point. They are the kind of error that only a reasoner in the loop catches.
+\emph{Live endpoints.} Wikidata rate limits, DBpedia's missing abstracts and Virtuoso's \texttt{GROUP BY} bugs consumed a surprising share of the effort. Federated queries are elegant to write and slow to run: RDFLib calls the remote endpoint once per local solution.
+\emph{Data gaps.} The scrape has no ghazals for Ghalib, and the curated and Wikidata years disagree for 13 poets. We report these rather than hide them. They are findings of the integration, and Section~\ref{sec:owa} shows how a gap can mislead a reasoner.
+
+\subsection{Limitations}
+(i) The lineage table (33 edges) is curated from secondary literature, so it is selective, and some relations are contested in the sources. Teacher relations are binary, with no dates or kinds of islah.
+(ii) Works exist only for 43 poets, and the per-poet sample is capped (about 50 per form), so counts reflect the scrape, not the poets' output.
+(iii) Places are mapped to present-day countries, which is anachronistic for pre-1947 lives.
+(iv) The w3id.org redirect is prepared but must be registered by pull request, so IRIs currently resolve only through the local application.
+(v) Protégé and GraphDB screenshots, which the rubric asks for, must be taken on a machine with those tools installed. The procedures and all required files are provided (\texttt{docs/}), and the same reasoning and queries were run from Python.
+
+\subsection{Future work}
+Reifying discipleship (\cls{Islah} events with dates and sources) would let the graph record disagreements between sources, using PROV. Extending the corpus to the full 2{,}444-poet list, adding meter (\emph{bahr}) and rhyme (\emph{radif}, \emph{qafia}) for ghazals, and contributing the curated lineage edges back to Wikidata as P1066 statements with references are natural next steps. On the reasoning side, OWL~2~EL or materialisation inside GraphDB with custom rules could replace the Python hybrid.

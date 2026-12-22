@@ -1,0 +1,160 @@
+{
+ "seconds": 1.51,
+ "individuals": {
+  "agra": {
+   "inferred": [
+    "Place"
+   ],
+   "expected_comment": "Expected: nothing new."
+  },
+  "delhi": {
+   "inferred": [
+    "Place"
+   ],
+   "expected_comment": "Expected: nothing new; located in India."
+  },
+  "lahore": {
+   "inferred": [
+    "Place"
+   ],
+   "expected_comment": "Expected: nothing new."
+  },
+  "yangon": {
+   "inferred": [
+    "Place"
+   ],
+   "expected_comment": "Expected: nothing new."
+  },
+  "allama-iqbal": {
+   "inferred": [
+    "DeceasedPoet",
+    "ModernPoet",
+    "PakistanBornPoet",
+    "Shagird"
+   ],
+   "expected_comment": "Expected: Shagird, ModernPoet, PakistanBornPoet; hasDadaUstad Zauq (property chain); hasLineageAncestor Dagh, Zauq, Shah Naseer (transitive); bornInCountry Pakistan (chain)."
+  },
+  "bahadur-shah-zafar": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "DiedAbroadPoet",
+    "IndiaBornPoet",
+    "Shagird"
+   ],
+   "expected_comment": "Expected: Shagird, ClassicalPoet, DiedAbroadPoet (died in Myanmar = complement of {India, Pakistan}); GreatUstad is NOT expected for anyone here."
+  },
+  "dagh-dehlvi": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "DelhiSchoolPoet",
+    "LineageLink",
+    "Shagird",
+    "Ustad"
+   ],
+   "expected_comment": "Expected: Ustad, Shagird, LineageLink, ClassicalPoet (b. 1831)."
+  },
+  "faiz-ahmad-faiz": {
+   "inferred": [
+    "DeceasedPoet",
+    "GhazalGo",
+    "ModernPoet",
+    "MovementPoet",
+    "MultiFormPoet",
+    "NazmNigar",
+    "PakistanBornPoet",
+    "ProgressivePoet"
+   ],
+   "expected_comment": "Expected: ModernPoet (complement of ClassicalPoet, because birthYear is functional), ProgressivePoet, MovementPoet, NazmNigar, GhazalGo, MultiFormPoet."
+  },
+  "josh-malihabadi": {
+   "inferred": [
+    "CrossBorderPoet",
+    "DeceasedPoet",
+    "IndiaBornPoet",
+    "ModernPoet",
+    "MovementPoet",
+    "ProgressivePoet"
+   ],
+   "expected_comment": "Expected: CrossBorderPoet (born India, died Pakistan), ProgressivePoet, ModernPoet."
+  },
+  "khwaja-haidar-ali-aatish": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "LucknowSchoolPoet"
+   ],
+   "expected_comment": "Expected: LucknowSchoolPoet, ClassicalPoet. Also try asserting DelhiSchoolPoet: HermiT reports an inconsistency (belongsToSchool is functional)."
+  },
+  "mirza-ghalib": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "DelhiSchoolPoet",
+    "GhazalGo",
+    "IndiaBornPoet",
+    "Ustad"
+   ],
+   "expected_comment": "Expected: GhazalGo, ClassicalPoet, DelhiSchoolPoet, Ustad."
+  },
+  "noon-meem-rashid": {
+   "inferred": [
+    "DeceasedPoet",
+    "ModernPoet",
+    "MovementPoet",
+    "NazmNigar",
+    "NonGhazalPoet"
+   ],
+   "expected_comment": "Expected: NazmNigar and - thanks to the closure axiom 'wrote only {afsaana-e-shahr}' - NonGhazalPoet. Remove the closure axiom and NonGhazalPoet is no longer inferred (open-world assumption)."
+  },
+  "shah-naseer": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "DelhiSchoolPoet",
+    "GrandUstad",
+    "IndiaBornPoet",
+    "Ustad"
+   ],
+   "expected_comment": "Expected: Ustad, GrandUstad, ClassicalPoet, DelhiSchoolPoet."
+  },
+  "sheikh-ibrahim-zauq": {
+   "inferred": [
+    "ClassicalPoet",
+    "DeceasedPoet",
+    "DelhiSchoolPoet",
+    "GrandUstad",
+    "IndiaBornPoet",
+    "LineageLink",
+    "Shagird",
+    "Ustad"
+   ],
+   "expected_comment": "Expected: Ustad, Shagird, LineageLink, GrandUstad, ClassicalPoet; hasLineageAncestor Shah Naseer."
+  },
+  "afsaana-e-shahr-noon-meem-rashid-nazms": {
+   "inferred": [
+    "Nazm"
+   ],
+   "expected_comment": "Expected: Nazm."
+  },
+  "dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals": {
+   "inferred": [
+    "Ghazal"
+   ],
+   "expected_comment": "Expected: Ghazal (hasValue GhazalForm); makes Ghalib a GhazalGo (inverse of writtenBy)."
+  },
+  "gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals": {
+   "inferred": [
+    "Ghazal"
+   ],
+   "expected_comment": "Expected: Ghazal."
+  },
+  "mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms": {
+   "inferred": [
+    "Nazm"
+   ],
+   "expected_comment": "Expected: Nazm."
+  }
+ }
+}

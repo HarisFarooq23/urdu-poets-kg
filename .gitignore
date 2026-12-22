@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.vercel/
+.env
+.env.*
+.claude/settings.local.json
+# Overleaf copy is generated from report/; the upload zip is kept
+overleaf/UPKG_IEEE_Report/
+# LaTeX build leftovers
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
