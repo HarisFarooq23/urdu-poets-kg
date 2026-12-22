@@ -4,14 +4,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Silsila Explorer{% endblock %} · Urdu Poets KG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&family=Mrs+Saint+Delafield&family=JetBrains+Mono&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Itim&family=Lalezar&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='stringtie.css') }}">
 {% block head %}{% endblock %}
 </head>
 <body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 <header class="top">
-  <a class="brand" href="/">sil<i>sila</i><span class="ur">سلسلہ</span></a>
+  <a class="brand" href="/">Silsila<span class="ur">سلسلہ</span></a>
   <nav>
     {% for href, label in [('/', 'Home'), ('/#index', 'Poets'), ('/silsila', 'Lineage map'), ('/explore', 'Reasoner'), ('/sparql', 'SPARQL'), ('/ontology', 'Ontology')] %}
     <a href="{{ href }}" class="{{ 'on' if request.path == href }}">{{ label }}</a>
@@ -21,7 +26,6 @@
 {% block main %}<main class="page">{% block body %}{% endblock %}</main>{% endblock %}
 {% include "_footer.html" %}
 <script src="{{ url_for('static', filename='site.js') }}"></script>
-<script src="{{ url_for('static', filename='stringtie.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

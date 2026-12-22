@@ -1,52 +1,96 @@
 {% extends "base.html" %}
 {% block title %}Silsila Explorer{% endblock %}
 {% block main %}
-{% set ns = namespace(i=0) %}
 <section class="hero" aria-label="Silsila Explorer">
-  <div class="hero-meta fade-up"><span>(Urdu Poets Knowledge Graph)</span><span>(1700–2026)</span><span>(Silsila Explorer)</span></div>
-  <div class="hero-head">
-    <h1 class="hero-title rise" aria-label="Silsila">
-      <span aria-hidden="true">{% for c in "Sil" %}<span class="ch" style="--i:{{ ns.i }}">{{ c }}</span>{% set ns.i = ns.i + 1 %}{% endfor %}<em>{% for c in "sila" %}<span class="ch" style="--i:{{ ns.i }}">{{ c }}</span>{% set ns.i = ns.i + 1 %}{% endfor %}</em></span>
-    </h1>
-    <p class="hero-tapes reveal-tape">
-      <span class="tape">Masters &amp; disciples</span>
-      <span class="tape ink">of Urdu verse</span>
-    </p>
-    <span class="hero-ur fade-up">اردو شعرا کا علمی گراف</span>
-  </div>
-  <p class="hero-lede fade-up">An OWL knowledge graph of {{ stats.poets }} Urdu poets, their ghazals, nazms and shers, their dabistans and the
-    ustad–shagird lineages that run from Mir and Sauda to Iqbal and Faiz, reasoned over and linked to Wikidata.</p>
-  <div class="hero-actions fade-up">
-    <a class="btn blue" href="/silsila">Walk the lineage map</a>
-    <a class="ghost" href="#index">Browse all poets</a>
-  </div>
-  <div class="hero-prints">
-    {% for h in hero %}
-    <a class="print" href="/poet/{{ h.slug }}">
-      <img src="{{ url_for('static', filename='img/hero/' ~ h.slug ~ '.jpg') }}" alt="Portrait of {{ h.name }}">
-      <figcaption><b>{{ h.tk or h.name }}</b><span class="num">{{ h.b or '?' }}–{{ h.d or '' }}</span></figcaption>
-    </a>
-    {% endfor %}
+  <svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cloudy" x="-20%" y="-40%" width="140%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="2.5"/>
+      </filter>
+      <filter id="paint" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="3" seed="5" result="t"/>
+        <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62" result="dark"/>
+        <feComposite in="dark" in2="SourceGraphic" operator="in" result="streaks"/>
+        <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="streaks"/></feMerge>
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="w"/>
+        <feDisplacementMap in="m" in2="w" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="asph" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" result="t"/>
+        <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 6 -3.2" result="sp"/>
+        <feComposite in="sp" in2="SourceGraphic" operator="in" result="s"/>
+        <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge>
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="w"/>
+        <feDisplacementMap in="m" in2="w" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <rect width="1440" height="820" fill="#cdc6f3"/>
+    <g fill="#a197de" filter="url(#cloudy)">
+      <ellipse cx="160" cy="30" rx="300" ry="95"/><ellipse cx="560" cy="0" rx="300" ry="80"/><ellipse cx="930" cy="70" rx="230" ry="62"/>
+      <ellipse cx="1270" cy="20" rx="330" ry="110"/><ellipse cx="1400" cy="190" rx="170" ry="70"/><ellipse cx="40" cy="190" rx="140" ry="46"/>
+    </g>
+    <g fill="#b6adec" filter="url(#cloudy)">
+      <ellipse cx="760" cy="150" rx="180" ry="38"/><ellipse cx="330" cy="170" rx="150" ry="30"/><ellipse cx="1120" cy="210" rx="140" ry="34"/>
+    </g>
+    <path d="M-30 330 C 240 220 520 250 820 330 S 1260 440 1470 420 L1470 860 L-30 860Z" fill="#4f8b2c" filter="url(#paint)"/>
+    <path d="M-30 520 C 260 470 640 560 980 620 S 1340 650 1470 640 L1470 860 L-30 860Z" fill="#3f7a22" opacity=".55" filter="url(#paint)"/>
+    <path d="M-30 470 C 110 500 250 640 300 860 L-30 860Z" fill="#8d8c8a" filter="url(#asph)"/>
+    <g fill="none" filter="url(#wob)">
+      <path d="M-30 428 C 140 455 300 610 352 860" stroke="#1b1622" stroke-width="36"/>
+      <path d="M-30 428 C 140 455 300 610 352 860" stroke="#f39a1a" stroke-width="26"/>
+      <path d="M-30 428 C 140 455 300 610 352 860" stroke="#1b1622" stroke-width="26" stroke-dasharray="30 30"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="board-wrap">
+      <div class="board drop">
+        <div class="poles" aria-hidden="true"><i></i><i></i></div>
+        <p class="eyebrow">Urdu Poets Knowledge Graph</p>
+        <h1>Silsila <i>Explorer</i></h1>
+        <p class="board-ur">اردو شعرا کا علمی گراف</p>
+        <p class="lede">An OWL knowledge graph of {{ stats.poets }} Urdu poets, their ghazals, nazms and shers, their dabistans and the
+          ustad–shagird lineages from Mir and Sauda down to Iqbal and Faiz: reasoned over, and linked to Wikidata.</p>
+        <div class="actions">
+          <a class="btn" href="/silsila">Walk the lineage map →</a>
+          <a class="ghost" href="#index">Browse all poets</a>
+        </div>
+      </div>
+    </div>
+    <svg class="hero-sign drop" style="animation-delay:.25s" viewBox="-330 -30 660 900" role="img" aria-label="Road sign: سلسلہ، اُستاد سے شاگرد تک (the silsila, from ustad to shagird)">
+      <defs><pattern id="pole-h" width="60" height="64" patternUnits="userSpaceOnUse" patternTransform="skewY(-28)">
+        <rect width="60" height="64" fill="#33204e"/><rect width="60" height="26" fill="#f7c21b"/></pattern></defs>
+      <rect x="-30" y="470" width="60" height="460" fill="url(#pole-h)" stroke="#33204e" stroke-width="9"/>
+      <path d="M0 0 L300 520 L-300 520 Z" fill="#f7c21b" stroke="#33204e" stroke-width="30" stroke-linejoin="round" filter="url(#wob)"/>
+      <text x="0" y="285" text-anchor="middle" font-size="86">سلسلہ</text>
+      <text x="0" y="378" text-anchor="middle" font-size="70">اُستاد سے</text>
+      <text x="0" y="466" text-anchor="middle" font-size="70">شاگرد تک؟</text>
+    </svg>
   </div>
 </section>
 
-<section class="ink-band fade-up" aria-label="The graph in numbers">
-  <p class="eyebrow">The graph in numbers</p>
-  <div class="stats">
-    <div><b>{{ stats.poets }}</b><span>poets</span></div>
-    <div><b>{{ '{:,}'.format(stats.works|int) }}</b><span>ghazals, nazms &amp; shers</span></div>
-    <div><b>{{ stats.lineage }}</b><span>ustad → shagird links</span></div>
-    <div><b>{{ stats.cities }}</b><span>cities</span></div>
-    <div><b>{{ stats.sameas }}</b><span>links to Wikidata &amp; DBpedia</span></div>
+<section class="road-band" aria-label="The graph in numbers">
+  <div class="lane" aria-hidden="true"></div>
+  <div class="diamonds">
+    <div class="diamond fade-up"><i></i><div><b>{{ stats.poets }}</b><span>poets</span></div></div>
+    <div class="diamond fade-up"><i></i><div><b>{{ '{:,}'.format(stats.works|int) }}</b><span>works</span></div></div>
+    <div class="diamond fade-up"><i></i><div><b>{{ stats.lineage }}</b><span>ustad links</span></div></div>
+    <div class="diamond fade-up"><i></i><div><b>{{ stats.cities }}</b><span>cities</span></div></div>
+    <div class="diamond fade-up"><i></i><div><b>{{ stats.sameas }}</b><span>Wikidata links</span></div></div>
   </div>
 </section>
 
-<main class="page">
-  <section id="faces">
+<section id="faces" class="field" style="margin-top:80px">
+  <svg class="edge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 40 C 260 4 520 50 800 30 S 1250 0 1440 24 V70 H0Z" fill="#4f8b2c" filter="url(#wob)"/>
+  </svg>
+  <div class="field-inner">
     <p class="eyebrow">Faces of the silsila</p>
-    <h2>{{ faces|length }} poets, <i>in black and white</i></h2>
-    <p class="lede">Portraits linked from Wikidata and Wikimedia Commons, printed in black and white. Pick one up to open the
-      poet's profile, built live from SPARQL over the reasoned graph.</p>
+    <h2>{{ faces|length }} poets, <i>planted by the road</i></h2>
+    <p class="lede">Black-and-white portraits linked from Wikidata and Wikimedia Commons. Pick a sign to open the poet's
+      profile, built live from SPARQL over the reasoned graph.</p>
     <div class="faces">
       {% for f in faces %}
       <a class="print" href="/poet/{{ f.slug }}">
@@ -58,18 +102,18 @@
     <details class="credits"><summary>Image credits</summary>
       <ul>{% for f in faces %}<li>{{ f.name }}: <a href="{{ f.page }}" target="_blank" rel="noopener">{{ f.file }}</a>{% if f.artist %}, {{ f.artist }}{% endif %} ({{ f.license }}). Converted to black and white.</li>{% endfor %}</ul>
     </details>
-  </section>
+  </div>
+</section>
+<svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="display:block;width:100%;height:60px">
+  <path d="M0 0 H1440 V22 C 1200 56 900 20 640 40 S 200 60 0 30Z" fill="#4f8b2c" filter="url(#wob)"/>
+</svg>
 
-  <hr class="rule">
-
+<main class="page">
   <section id="index">
-    <div class="index-head">
-      <div>
-        <p class="eyebrow ink">The index</p>
-        <h2>Every poet <i>in the graph</i></h2>
-      </div>
-    </div>
-    <input id="q" type="search" placeholder="Search by name, takhallus or Urdu name: Ghalib, غالب, Dagh …">
+    <p class="eyebrow">The index</p>
+    <h2>Every poet <i>in the graph</i></h2>
+    <input id="q" type="search" placeholder="Search by name, takhallus or Urdu name: Ghalib, غالب, Dagh …" aria-label="Search poets">
+    <div class="card sign">
     <table class="list" id="poets">
       <thead><tr><th>Poet</th><th class="hide-sm">Takhallus</th><th class="ur hide-sm">نام</th><th>Life</th><th>School</th><th class="hide-sm">Era</th></tr></thead>
       <tbody>
@@ -84,6 +128,7 @@
       {% endfor %}
       </tbody>
     </table>
+    </div>
   </section>
 </main>
 {% endblock %}
