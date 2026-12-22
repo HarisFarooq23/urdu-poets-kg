@@ -52,5 +52,6 @@ The reasoners need Java; Pellet (SWRL) needs Java ≥ 25 – set `UPKG_JAVA` to 
 
 `vercel.json` deploys Silsila Explorer as a single Python function (`api/index.py` wraps `app/app.py`).
 Only the app, `kg/upkg-inferred.ttl`, the T-Box and the queries are uploaded (`.vercelignore`);
-`api/requirements.txt` lists the app's runtime dependencies. Deploy with `vercel --prod`.
+`api/requirements.txt` lists the app's runtime dependencies. The Vercel project is linked to the GitHub
+repository: every push to `main` deploys to production and other branches get preview URLs (`vercel --prod` still works by hand).
 Set `UPKG_ENDPOINT` in the Vercel project to serve from a remote SPARQL endpoint (e.g. GraphDB) instead of the bundled graph.
