@@ -53,8 +53,8 @@ and a hand-curated *silsila* (lineage) of 33 teacher→student links, all under 
 |:---:|---|---|
 | 01 | `s01_fetch_dataset.py` | Rekhta catalogue JSON from Hugging Face (`Pranjalya/ghazals-nazms-shers-rekhta`, MIT) |
 | 02 | `s02_build_ontology.py` | OWL 2 T-Box: 36 classes, 21 object + 9 datatype properties, real axioms |
-| 03 | `s03_link_wikidata.py` | 75 poets matched on Rekhta author ID (P9459), then name search: **92 / 102 linked** |
-| 04 | `s04_build_kg.py` | RDF A-Box, links and enrichment: **33,770 triples** |
+| 03 | `s03_link_wikidata.py` | 73 poets matched on Rekhta author ID (P9459), 2 by hand, 17 by name search: **92 / 102 linked** |
+| 04 | `s04_build_kg.py` | RDF A-Box, links and enrichment: **33,770 triples** (33,564 facts and axioms + 206 for the unique-name axiom over the poets) |
 | 05 | `s05_reason.py` | HermiT (DL), owlrl (OWL 2 RL), Pellet + SWRL |
 | 06 | `s06_validate_shacl.py` | SHACL on the real graph **and** on a deliberately broken copy |
 | 07 | `s07_run_queries.py` | 14 competency questions + 5 extras, local and federated |
@@ -117,7 +117,8 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 
 **SHACL:** 4 node shapes, 16 property constraints. The real graph conforms with **0 violations**; a copy with planted errors trips **8 / 8**.
 
-**HermiT:** eleven deliberately broken copies, eleven caught:
+**HermiT:** eleven test copies, all with the expected outcome: ten errors caught, and one (Ghalib born in two cities, with the
+cities not declared different) correctly left consistent, because OWL then concludes that the two cities are the same:
 
 | Planted error | Caught by |
 |---|---|
@@ -127,7 +128,7 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 | Ghalib `owl:sameAs` Mir | unique-name assumption over poets |
 | Iqbal typed as a City | `Poet` and `Place` disjoint |
 | a Ghalib sher typed as Nazm | Ghazal, Nazm, Sher pairwise disjoint |
-| … and five more | see `results/reasoning_report.md` |
+| … and four more | see `results/reasoning_report.md` |
 
 **Open world, kept on purpose.** Close Ghalib’s catalogue (our sample only has his shers) and the reasoner concludes that
 the greatest ghazal poet is a **NonGhazalPoet**: correct logic, false completeness assumption.
@@ -241,7 +242,7 @@ The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Set `UPKG_JAVA` to its
 | `figures/` | figures used in the report |
 | `app/` | Silsila Explorer (Flask; SPARQL endpoint + linked-data dereferencing) |
 | `graphdb/` | GraphDB repository config; `scripts/s09_publish_graphdb.py` loads it |
-| `publish/w3id/.htaccess` | persistent-URI redirects for w3id.org |
+| `publish/w3id/.htaccess` | persistent-URI redirects for w3id.org (**not registered yet**) |
 | `report/` | IEEE-format report (`UPKG_IEEE_Report.tex` → `.pdf`) |
 | `docs/` | step-by-step Protégé and GraphDB guides |
 | `.github/readme/` | the animated SVGs on this page (`make_svgs.py` regenerates them) |
