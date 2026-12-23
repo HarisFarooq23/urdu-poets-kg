@@ -85,11 +85,7 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 <img src=".github/readme/reasoner.svg" width="100%" alt="Bars growing in: ModernPoet 64, ClassicalPoet 38, Shagird 31, DelhiSchoolPoet 21, Ustad 17, CrossBorderPoet 15, ProgressivePoet 13, LineageLink 9, GrandUstad 7, GreatUstad 5. HermiT: consistent, 1,008 new triples.">
 </div>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**🟨 Axioms that actually reason**
+### 🟨 Axioms that actually reason
 
 | Course rule | Our axiom |
 |---|---|
@@ -101,24 +97,19 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 | Property chain | `hasUstad ∘ hasUstad ⊑ hasDadaUstad` |
 | Transitive | `hasUstad ⊑ hasLineageAncestor` |
 
-</td>
-<td width="50%" valign="top">
 
-**🟧 SWRL rules (Pellet, 599.6 s)**
+### 🟧 SWRL rules (Pellet, 599.6 s)
 
 - **R1** a shagird stands in the ustad’s school → **29 poets** placed (18 Delhi, 11 Lucknow)
 - **R2** overlapping lifespans → **2,099** contemporary pairs, 34 of them Ghalib’s
 - **R3** trained across schools → exactly one: **Tasleem Lakhnavi**
 
-**🟪 Chains in action**
+### 🟪 Property chains in action
 
 - `hasDadaUstad(Iqbal)` = **Zauq**
 - `bornInCountry(Faiz)` = **Pakistan**
 - `diedInCountry(Bahadur Shah Zafar)` = **Myanmar**
 
-</td>
-</tr>
-</table>
 
 <details>
 <summary><b>💥 We broke the graph on purpose (click)</b></summary>
