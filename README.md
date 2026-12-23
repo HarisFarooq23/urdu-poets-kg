@@ -100,8 +100,8 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 
 ### 🟧 SWRL rules (Pellet, 599.6 s)
 
-- **R1** a shagird stands in the ustad’s school → **29 poets** placed (18 Delhi, 11 Lucknow)
 - **R2** overlapping lifespans → **2,099** contemporary pairs, 34 of them Ghalib’s
+- **R1** a shagird stands in the ustad’s school → **29 poets** placed (18 Delhi, 11 Lucknow)
 - **R3** trained across schools → exactly one: **Tasleem Lakhnavi**
 
 ### 🟪 Property chains in action
