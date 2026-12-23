@@ -18,3 +18,4 @@ ontology/*.owl
 ontology/upkg-annotated-individuals.ttl
 **/__pycache__/
 .claude/
+.github/
