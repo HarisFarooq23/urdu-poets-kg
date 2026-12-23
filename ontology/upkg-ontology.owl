@@ -259,7 +259,7 @@
     <rdfs:label xml:lang="ur">اردو شعرا کا علمی گراف</rdfs:label>
     <dc:title xml:lang="en">Urdu Poets Knowledge Graph Ontology</dc:title>
     <dc:creator>Haris Farooq</dc:creator>
-    <dc:creator>Saad Hassan Ellahie</dc:creator>
+    <dc:creator>Saad Hasan Ellahie</dc:creator>
     <dc:creator>Abdul Rafay</dc:creator>
     <dc:date>2026-12</dc:date>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>

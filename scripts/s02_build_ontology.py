@@ -408,7 +408,7 @@ DC = "http://purl.org/dc/elements/1.1/"   # DC elements are annotation propertie
 for prop in ("title", "creator", "date", "rights"):
     g.add((URIRef(DC + prop), RDF.type, OWL.AnnotationProperty))
 g.add((O, URIRef(DC + "title"), Literal("Urdu Poets Knowledge Graph Ontology", lang="en")))
-for who in ("Haris Farooq", "Saad Hassan Ellahie", "Abdul Rafay"):
+for who in ("Haris Farooq", "Saad Hasan Ellahie", "Abdul Rafay"):
     g.add((O, URIRef(DC + "creator"), Literal(who)))
 g.add((O, URIRef(DC + "date"), Literal("2026-12")))
 g.add((URIRef(str(DCTERMS.license)), RDF.type, OWL.AnnotationProperty))

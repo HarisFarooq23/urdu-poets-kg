@@ -278,7 +278,7 @@ Set `UPKG_ENDPOINT` in the Vercel project to serve from a remote SPARQL endpoint
 | | Name | Reg. No. |
 |:---:|---|:---:|
 | 🟨 | **Haris Farooq** | 2024395 |
-| 🟧 | **Saad Hassan Ellahie** | 2024545 |
+| 🟧 | **Saad Hasan Ellahie** | 2024545 |
 | 🟪 | **Abdul Rafay** | 2024017 |
 
 AI311 Knowledge Representation & Reasoning · BS (AI), Section A · Fall 2026<br>

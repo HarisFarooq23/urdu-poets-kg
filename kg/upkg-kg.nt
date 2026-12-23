@@ -2599,7 +2599,7 @@ _:n940ed5bf083549e0a3bfe808b8b25025b72 <http://www.w3.org/1999/02/22-rdf-syntax-
 <https://w3id.org/upkg/work/khushii-hai-sab-ko-ki-operation-men-khuub-nishtar-ye-chal-rahaa-hai-akbar-allahabadi-ghazals> <http://purl.org/dc/terms/title> "khushii hai sab ko ki operation men khuub nishtar ye chal rahaa hai" .
 <https://w3id.org/upkg/work/kabhii-shaakh-o-sabza-o-barg-par-kabhii-guncha-o-gul-o-khaar-par-jigar-moradabadi-ghazals> <http://xmlns.com/foaf/0.1/page> <https://www.rekhta.org/ghazals/kabhii-shaakh-o-sabza-o-barg-par-kabhii-guncha-o-gul-o-khaar-par-jigar-moradabadi-ghazals> .
 <https://w3id.org/upkg/work/dekh-lo-shauq-e-naa-tamaam-miraa-momin-khan-momin-ghazals> <https://w3id.org/upkg/ontology#writtenBy> <https://w3id.org/upkg/poet/momin-khan-momin> .
-<https://w3id.org/upkg/ontology> <http://purl.org/dc/elements/1.1/creator> "Saad Hassan Ellahie" .
+<https://w3id.org/upkg/ontology> <http://purl.org/dc/elements/1.1/creator> "Saad Hasan Ellahie" .
 <https://w3id.org/upkg/work/dard-halkaa-hai-saans-bhaarii-hai-gulzar-ghazals> <https://w3id.org/upkg/ontology#firstLineUrdu> "درد ہلکا ہے سانس بھاری ہے"@ur .
 <https://w3id.org/upkg/work/ye-jahaan-baargah-e-ritl-giraan-hai-saaqii-asrar-ul-haq-majaz-ghazals> <https://w3id.org/upkg/ontology#hasGenre> <https://w3id.org/upkg/ontology#GhazalForm> .
 <https://w3id.org/upkg/sher/khumar-barabankavi-0017> <https://w3id.org/upkg/ontology#firstLineUrdu> "حیرت ہے تم کو دیکھ کے مسجد میں اے خمارؔ"@ur .

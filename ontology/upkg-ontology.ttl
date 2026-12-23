@@ -36,7 +36,7 @@ foaf:name a owl:DatatypeProperty ;
         "اردو شعرا کا علمی گراف"@ur ;
     dc:creator "Abdul Rafay",
         "Haris Farooq",
-        "Saad Hassan Ellahie" ;
+        "Saad Hasan Ellahie" ;
     dc:date "2026-12" ;
     dc:title "Urdu Poets Knowledge Graph Ontology"@en ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;

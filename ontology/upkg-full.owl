@@ -18516,7 +18516,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology">
     <dc:creator>Abdul Rafay</dc:creator>
-    <dc:creator>Saad Hassan Ellahie</dc:creator>
+    <dc:creator>Saad Hasan Ellahie</dc:creator>
     <dc:creator>Haris Farooq</dc:creator>
     <owl:versionInfo>1.0</owl:versionInfo>
     <rdfs:comment xml:lang="en">Urdu Poets Knowledge Graph (UPKG) ontology. AI311 KRR semester project, Fall 2026. Models Urdu poets, their works and forms, schools, movements, eras, places and ustad-shagird lineages.</rdfs:comment>
