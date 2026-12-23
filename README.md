@@ -17,7 +17,7 @@
 
 ### ⚠️ Caution: poets ahead. Every ustad is a road to another.
 
-*An OWL 10000 knowledge graph of Urdu poetry: who wrote what, who belonged to which school,<br>
+*An OWL 2 knowledge graph of Urdu poetry: who wrote what, who belonged to which school,<br>
 and who taught whom, three centuries back, with a reasoner filling in what nobody wrote down.*
 
 </div>
