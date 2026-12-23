@@ -83,6 +83,7 @@ COUNTRIES = {
     "united-kingdom": "UnitedKingdom", "united-states": "UnitedStates", "bangladesh": "Bangladesh",
 }
 
+APP_URL = "https://urdu-poets-kg.vercel.app"   # public deployment of Silsila Explorer
 USER_AGENT = "UrduPoetsKG/1.0 (university knowledge-graph course project; python-requests)"
 WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
 DBPEDIA_SPARQL = "https://dbpedia.org/sparql"

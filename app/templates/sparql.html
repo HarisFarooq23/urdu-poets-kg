@@ -4,7 +4,8 @@
 <p class="eyebrow">SPARQL 1.1 Protocol · local + federated</p>
 <h1>Ask <i>the graph</i></h1>
 <p class="lede">This page is also an endpoint: <code>GET /sparql?query=…</code> returns
-<code>application/sparql-results+json</code>. Federated <code>SERVICE</code> clauses to Wikidata and DBpedia are evaluated live.</p>
+<code>application/sparql-results+json</code>. Federated <code>SERVICE</code> clauses to Wikidata and DBpedia are evaluated live;
+other endpoints are refused. Queries stop after 20 seconds and return at most 10,000 rows.</p>
 <label class="field">Competency question
 <select id="ex"><option value="">Choose one…</option>
 {% for e in examples %}<option value="{{ loop.index0 }}">{{ e.title }}</option>{% endfor %}</select></label>
@@ -28,10 +29,10 @@ document.getElementById('run').onclick = async () => {
   const j = await r.json();
   if ('boolean' in j) { info.textContent = 'ASK → ' + j.boolean; return; }
   const vars = j.head.vars, rows = j.results.bindings;
-  info.textContent = rows.length + ' rows · ' + ((performance.now() - t) / 1000).toFixed(2) + ' s';
-  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  const cell = b => !b ? '' : b.type === 'uri' ? `<a href="${b.value.replace('https://w3id.org/upkg/', '/')}">${esc(b.value.replace(/^.*[\/#]/, ''))}</a>` : esc(b.value);
-  out.innerHTML = '<table class="list"><thead><tr>' + vars.map(v => `<th>${v}</th>`).join('') + '</tr></thead><tbody>' +
+  info.textContent = rows.length + (r.headers.get('X-Result-Truncated') ? ' rows (truncated)' : ' rows') + ' · ' + ((performance.now() - t) / 1000).toFixed(2) + ' s';
+  const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const cell = b => !b ? '' : b.type === 'uri' && /^https?:/.test(b.value) ? `<a href="${esc(b.value.replace('https://w3id.org/upkg/', '/'))}">${esc(b.value.replace(/^.*[\/#]/, ''))}</a>` : esc(b.value);
+  out.innerHTML = '<table class="list"><thead><tr>' + vars.map(v => `<th>${esc(v)}</th>`).join('') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + vars.map(v => `<td>${cell(r[v])}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
 };
 </script>

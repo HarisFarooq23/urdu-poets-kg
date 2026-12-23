@@ -5,27 +5,28 @@
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
    xmlns:upkg="https://w3id.org/upkg/ontology#"
 >
-  <rdf:Description rdf:about="https://w3id.org/upkg/work/gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals">
+  <rdf:Description rdf:about="https://w3id.org/upkg/city/delhi">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:label xml:lang="en">gulon mein rang bhare</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Ghazal.</rdfs:comment>
-    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
-    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdfs:label xml:lang="en">Delhi</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: nothing new; located in India.</rdfs:comment>
+    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#India"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfd578cd8bc21481097f44d1f686014ea">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/dagh-dehlvi"/>
-    <rdf:rest rdf:nodeID="Ne6653e4e326349d4b5a9c84beb6f6bbb"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/poet/noon-meem-rashid">
+  <rdf:Description rdf:about="https://w3id.org/upkg/poet/khwaja-haidar-ali-aatish">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:type rdf:nodeID="N3ebce618be694b12919b9556777a0be4"/>
-    <rdfs:label xml:lang="en">N. M. Rashid</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: NazmNigar and - thanks to the closure axiom 'wrote only {afsaana-e-shahr}' - NonGhazalPoet. Remove the closure axiom and NonGhazalPoet is no longer inferred (open-world assumption).</rdfs:comment>
-    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1910</upkg:birthYear>
-    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1975</upkg:deathYear>
-    <upkg:memberOfMovement rdf:resource="https://w3id.org/upkg/ontology#HalqaEArbabEZauq"/>
+    <rdfs:label xml:lang="en">Atish</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: LucknowSchoolPoet, ClassicalPoet. Also try asserting DelhiSchoolPoet: HermiT reports an inconsistency (belongsToSchool is functional).</rdfs:comment>
+    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1778</upkg:birthYear>
+    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1847</upkg:deathYear>
+    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/city/yangon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdfs:label xml:lang="en">Yangon (Rangoon)</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: nothing new.</rdfs:comment>
+    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Myanmar"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/poet/josh-malihabadi">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -38,31 +39,19 @@
     <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/malihabad"/>
     <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/islamabad"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd4a518f08be94593906476b31d1d40ae">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/khwaja-haidar-ali-aatish"/>
-    <rdf:rest rdf:nodeID="Nca5693d441c34583b122d5138dab4aa6"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/city/lahore">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <rdfs:label xml:lang="en">Lahore</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: nothing new.</rdfs:comment>
-    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nca5693d441c34583b122d5138dab4aa6">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/mirza-ghalib"/>
-    <rdf:rest rdf:nodeID="N60ad74a4a12a40eaaf00fe1a02707984"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/poet/mirza-ghalib">
+  <rdf:Description rdf:about="https://w3id.org/upkg/poet/noon-meem-rashid">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="en">Mirza Ghalib</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: GhazalGo, ClassicalPoet, DelhiSchoolPoet, Ustad.</rdfs:comment>
-    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1797</upkg:birthYear>
-    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1869</upkg:deathYear>
-    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
-    <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/agra"/>
-    <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
+    <rdf:type rdf:nodeID="Ne4bc0cad78ab416a95ae7645703d412b"/>
+    <rdfs:label xml:lang="en">N. M. Rashid</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: NazmNigar and - thanks to the closure axiom 'wrote only {afsaana-e-shahr}' - NonGhazalPoet. Remove the closure axiom and NonGhazalPoet is no longer inferred (open-world assumption).</rdfs:comment>
+    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1910</upkg:birthYear>
+    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1975</upkg:deathYear>
+    <upkg:memberOfMovement rdf:resource="https://w3id.org/upkg/ontology#HalqaEArbabEZauq"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4db2b07d627a4ecc8754104ba98cf08d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/noon-meem-rashid"/>
+    <rdf:rest rdf:nodeID="Nfd74f08af4ca48149bf182f3ae33552d"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/poet/allama-iqbal">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -74,26 +63,6 @@
     <upkg:hasUstad rdf:resource="https://w3id.org/upkg/poet/dagh-dehlvi"/>
     <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/sialkot"/>
     <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/lahore"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne72a84113049447187666d3826c20522">
-    <rdf:first rdf:resource="https://w3id.org/upkg/work/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals"/>
-    <rdf:rest rdf:nodeID="N75d5cad438264e89b80ab217523ecd8f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne001d44618e84050a467ca4e04ff237f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/josh-malihabadi"/>
-    <rdf:rest rdf:nodeID="Nd4a518f08be94593906476b31d1d40ae"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="en">Zauq</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Ustad, Shagird, LineageLink, GrandUstad, ClassicalPoet; hasLineageAncestor Shah Naseer.</rdfs:comment>
-    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1789</upkg:birthYear>
-    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1854</upkg:deathYear>
-    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
-    <upkg:hasUstad rdf:resource="https://w3id.org/upkg/poet/shah-naseer"/>
-    <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
-    <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/poet/bahadur-shah-zafar">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -108,31 +77,37 @@
     <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
     <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/yangon"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/city/yangon">
+  <rdf:Description rdf:about="https://w3id.org/upkg/work/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:label xml:lang="en">dil-e-nadan tujhe hua kya hai (hand-annotated)</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Ghazal (hasValue GhazalForm); makes Ghalib a GhazalGo (inverse of writtenBy).</rdfs:comment>
+    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
+    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/mirza-ghalib"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:label xml:lang="en">Afsana-e-Shahr</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Nazm.</rdfs:comment>
+    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
+    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/noon-meem-rashid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/city/sialkot">
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <rdfs:label xml:lang="en">Yangon (Rangoon)</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: nothing new.</rdfs:comment>
-    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Myanmar"/>
+    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/poet/khwaja-haidar-ali-aatish">
+  <rdf:Description rdf:about="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="en">Atish</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: LucknowSchoolPoet, ClassicalPoet. Also try asserting DelhiSchoolPoet: HermiT reports an inconsistency (belongsToSchool is functional).</rdfs:comment>
-    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1778</upkg:birthYear>
-    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1847</upkg:deathYear>
-    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/poet/dagh-dehlvi">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="en">Dagh Dehlvi</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Ustad, Shagird, LineageLink, ClassicalPoet (b. 1831).</rdfs:comment>
-    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1831</upkg:birthYear>
-    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1905</upkg:deathYear>
-    <upkg:hasUstad rdf:resource="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq"/>
+    <rdfs:label xml:lang="en">Zauq</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Ustad, Shagird, LineageLink, GrandUstad, ClassicalPoet; hasLineageAncestor Shah Naseer.</rdfs:comment>
+    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1789</upkg:birthYear>
+    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1854</upkg:deathYear>
     <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+    <upkg:hasUstad rdf:resource="https://w3id.org/upkg/poet/shah-naseer"/>
+    <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
+    <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/poet/faiz-ahmad-faiz">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -145,6 +120,61 @@
     <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/sialkot"/>
     <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/lahore"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="Na164222a6de549e1bcb82625759c5995">
+    <rdf:first rdf:resource="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c8cb51d8031429b854a0e176dce3f32">
+    <rdf:first rdf:resource="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms"/>
+    <rdf:rest rdf:nodeID="N876c9ce5329049519ca5db738aae5caa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9297cc4f6e084a3bbaf41a157cac7398">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/dagh-dehlvi"/>
+    <rdf:rest rdf:nodeID="N784980f845c44a8eaad4fcc5b897e336"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/poet/dagh-dehlvi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:label xml:lang="en">Dagh Dehlvi</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Ustad, Shagird, LineageLink, ClassicalPoet (b. 1831).</rdfs:comment>
+    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1831</upkg:birthYear>
+    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1905</upkg:deathYear>
+    <upkg:hasUstad rdf:resource="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq"/>
+    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndae941f1b7d443d5bf97471f4a1e5400">
+    <rdf:first rdf:resource="https://w3id.org/upkg/work/gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals"/>
+    <rdf:rest rdf:nodeID="N47e1f8f0ddad4b26ab244b5f7622288b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/work/mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:label xml:lang="en">mujh se pahli si mohabbat</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Nazm.</rdfs:comment>
+    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
+    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/test-individuals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://w3id.org/upkg/ontology"/>
+    <rdfs:comment xml:lang="en">Eighteen hand-annotated individuals (10 poets, 4 cities, 4 works) for testing the UPKG defined classes in Protege.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba3d961c86d945a7b7d6ed0388689661">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/mirza-ghalib"/>
+    <rdf:rest rdf:nodeID="N4db2b07d627a4ecc8754104ba98cf08d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/city/islamabad">
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/work/gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:label xml:lang="en">gulon mein rang bhare</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: Ghazal.</rdfs:comment>
+    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
+    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/poet/shah-naseer">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
@@ -155,6 +185,26 @@
     <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
     <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/poet/mirza-ghalib">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:label xml:lang="en">Mirza Ghalib</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: GhazalGo, ClassicalPoet, DelhiSchoolPoet, Ustad.</rdfs:comment>
+    <upkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1797</upkg:birthYear>
+    <upkg:deathYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1869</upkg:deathYear>
+    <upkg:belongsToSchool rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+    <upkg:bornIn rdf:resource="https://w3id.org/upkg/city/agra"/>
+    <upkg:diedIn rdf:resource="https://w3id.org/upkg/city/delhi"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne4bc0cad78ab416a95ae7645703d412b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <owl:allValuesFrom rdf:nodeID="N0bd418ecf1154f26a91a85e8f28a5305"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2169b5d201bc4de38db6b82c8160233b">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/khwaja-haidar-ali-aatish"/>
+    <rdf:rest rdf:nodeID="Nba3d961c86d945a7b7d6ed0388689661"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/city/agra">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
@@ -162,105 +212,55 @@
     <rdfs:comment xml:lang="en">Expected: nothing new.</rdfs:comment>
     <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#India"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/work/mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms">
+  <rdf:Description rdf:nodeID="N0bd418ecf1154f26a91a85e8f28a5305">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="Na164222a6de549e1bcb82625759c5995"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9dcbba94421b447a894df1c5d1c58a6d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq"/>
+    <rdf:rest rdf:nodeID="N2c8cb51d8031429b854a0e176dce3f32"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/city/lahore">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:label xml:lang="en">mujh se pahli si mohabbat</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Nazm.</rdfs:comment>
-    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
-    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb25063244e7545b999c2634ef3838794">
-    <rdf:first rdf:resource="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N178824ec68ad4ce68f1d6e0444d8ea37">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="Nab606cffdc034afe9b62620b8f30237c"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/city/islamabad">
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdfs:label xml:lang="en">Lahore</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected: nothing new.</rdfs:comment>
     <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/work/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:label xml:lang="en">dil-e-nadan tujhe hua kya hai (hand-annotated)</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Ghazal (hasValue GhazalForm); makes Ghalib a GhazalGo (inverse of writtenBy).</rdfs:comment>
-    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
-    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/mirza-ghalib"/>
+  <rdf:Description rdf:nodeID="N784980f845c44a8eaad4fcc5b897e336">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
+    <rdf:rest rdf:nodeID="N66a16bfe0780405da688f4b8f823eb02"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb1bb7b27cc9a4ee68ded88e92c966443">
+  <rdf:Description rdf:nodeID="N876c9ce5329049519ca5db738aae5caa">
+    <rdf:first rdf:resource="https://w3id.org/upkg/work/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals"/>
+    <rdf:rest rdf:nodeID="Ndae941f1b7d443d5bf97471f4a1e5400"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfee654fca16443d59bf802813023ae19">
     <rdf:first rdf:resource="https://w3id.org/upkg/poet/bahadur-shah-zafar"/>
-    <rdf:rest rdf:nodeID="Nfd578cd8bc21481097f44d1f686014ea"/>
+    <rdf:rest rdf:nodeID="N9297cc4f6e084a3bbaf41a157cac7398"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:label xml:lang="en">Afsana-e-Shahr</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: Nazm.</rdfs:comment>
-    <upkg:hasGenre rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
-    <upkg:writtenBy rdf:resource="https://w3id.org/upkg/poet/noon-meem-rashid"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/city/delhi">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <rdfs:label xml:lang="en">Delhi</rdfs:label>
-    <rdfs:comment xml:lang="en">Expected: nothing new; located in India.</rdfs:comment>
-    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#India"/>
+  <rdf:Description rdf:nodeID="N0114a0def6d648a48b5722e3bfae1668">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="Nf0f19cfb53bc4ee8b2da968e655ef31a"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/city/malihabad">
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
     <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#India"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd8c6f63a30df4e6d8129e67c05186512">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/shah-naseer"/>
-    <rdf:rest rdf:nodeID="Nc0730261fd26474fb39616c8f68bb39a"/>
+  <rdf:Description rdf:nodeID="N66a16bfe0780405da688f4b8f823eb02">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/josh-malihabadi"/>
+    <rdf:rest rdf:nodeID="N2169b5d201bc4de38db6b82c8160233b"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N2cbb476b9a7f46d5baa0afe8f5915c90">
+  <rdf:Description rdf:nodeID="N47e1f8f0ddad4b26ab244b5f7622288b">
     <rdf:first rdf:resource="https://w3id.org/upkg/work/mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-mujh-se-pahlii-sii-mohabbat-mirii-mahbuub-na-maang-faiz-ahmad-faiz-nazms"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nab606cffdc034afe9b62620b8f30237c">
+  <rdf:Description rdf:nodeID="Nfd74f08af4ca48149bf182f3ae33552d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/poet/shah-naseer"/>
+    <rdf:rest rdf:nodeID="N9dcbba94421b447a894df1c5d1c58a6d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf0f19cfb53bc4ee8b2da968e655ef31a">
     <rdf:first rdf:resource="https://w3id.org/upkg/poet/allama-iqbal"/>
-    <rdf:rest rdf:nodeID="Nb1bb7b27cc9a4ee68ded88e92c966443"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc0730261fd26474fb39616c8f68bb39a">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/sheikh-ibrahim-zauq"/>
-    <rdf:rest rdf:nodeID="Nba04ea68a8564c04b780cb79598c554d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfb99654db7c9486aa47cc0357b67dce8">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="Nb25063244e7545b999c2634ef3838794"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N75d5cad438264e89b80ab217523ecd8f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/work/gulon-men-rang-bhare-baad-e-nau-bahaar-chale-faiz-ahmad-faiz-ghazals"/>
-    <rdf:rest rdf:nodeID="N2cbb476b9a7f46d5baa0afe8f5915c90"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne6653e4e326349d4b5a9c84beb6f6bbb">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/faiz-ahmad-faiz"/>
-    <rdf:rest rdf:nodeID="Ne001d44618e84050a467ca4e04ff237f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3ebce618be694b12919b9556777a0be4">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <owl:allValuesFrom rdf:nodeID="Nfb99654db7c9486aa47cc0357b67dce8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N60ad74a4a12a40eaaf00fe1a02707984">
-    <rdf:first rdf:resource="https://w3id.org/upkg/poet/noon-meem-rashid"/>
-    <rdf:rest rdf:nodeID="Nd8c6f63a30df4e6d8129e67c05186512"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nba04ea68a8564c04b780cb79598c554d">
-    <rdf:first rdf:resource="https://w3id.org/upkg/work/afsaana-e-shahr-noon-meem-rashid-nazms"/>
-    <rdf:rest rdf:nodeID="Ne72a84113049447187666d3826c20522"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/city/sialkot">
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <upkg:locatedIn rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/test-individuals">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="https://w3id.org/upkg/ontology"/>
-    <rdfs:comment xml:lang="en">Eighteen hand-annotated individuals (10 poets, 4 cities, 4 works) for testing the UPKG defined classes in Protege.</rdfs:comment>
+    <rdf:rest rdf:nodeID="Nfee654fca16443d59bf802813023ae19"/>
   </rdf:Description>
 </rdf:RDF>

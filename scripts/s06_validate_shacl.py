@@ -30,20 +30,37 @@ def main():
         g.parse(C.KG_DIR / f, format="turtle")
     conforms, n, text = run(g, "real KG")
 
-    # negative test: inject three known errors and make sure SHACL catches them
+    # negative tests: every known error is injected into its own copy, so that one error with many
+    # violations cannot hide another that slips through; then all of them together
+    P, year = C.POET, lambda v: Literal(v, datatype=XSD.integer)
+    errors = {
+        "Ghalib given a second death year, 1700": [(P["mirza-ghalib"], C.UPKG.deathYear, year(1700))],
+        "poet with no name and no slug": [(P["test-poet"], RDF.type, C.UPKG.Poet)],
+        "Faiz (b. 1911) made ustad of Iqbal (b. 1877)": [(P["allama-iqbal"], C.UPKG.hasUstad, P["faiz-ahmad-faiz"])],
+    }
+    injected = {}
+    for title, triples in errors.items():
+        bad = Graph()
+        bad += g
+        for t in triples:
+            bad.add(t)
+        c, k, _ = run(bad, title)
+        injected[title] = {"caught": not c, "violations": k}
     bad = Graph()
     bad += g
-    P = C.POET
-    bad.add((P["mirza-ghalib"], C.UPKG.deathYear, Literal(1700, datatype=XSD.integer)))     # death < birth, 2nd value
-    bad.add((P["test-poet"], RDF.type, C.UPKG.Poet))                                         # no name, no slug
-    bad.add((P["allama-iqbal"], C.UPKG.hasUstad, P["faiz-ahmad-faiz"]))                      # anachronistic ustad
-    bconf, bn, btext = run(bad, "with 3 injected errors")
+    for triples in errors.values():
+        for t in triples:
+            bad.add(t)
+    bconf, bn, btext = run(bad, f"all {len(errors)} injected errors")
 
     (C.RESULTS / "shacl_report.txt").write_text(
         "=== Real KG ===\n" + text + "\n\n=== KG with injected errors ===\n" + btext, encoding="utf8")
     summary = {"real": {"conforms": conforms, "violations": n},
-               "injected": {"conforms": bconf, "violations": bn}}
+               "injected": {"conforms": bconf, "violations": bn}, "injected_separately": injected}
     (C.RESULTS / "shacl_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf8")
+    missed = [t for t, r in injected.items() if not r["caught"]]
+    if not conforms or missed:
+        raise SystemExit(f"SHACL check failed: real KG conforms={conforms}, injected errors missed={missed}")
 
 
 if __name__ == "__main__":

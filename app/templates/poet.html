@@ -21,8 +21,8 @@
   <section class="card">
     <h2>Facts</h2>
     <dl>
-      {% if i.bornL %}<dt>Born</dt><dd><a href="/city/{{ i.bornL|lower|replace(' ', '-') }}">{{ i.bornL }}</a>{% if i.bornC %}, {{ i.bornC }}{% endif %}</dd>{% endif %}
-      {% if i.diedL %}<dt>Died</dt><dd>{{ i.diedL }}{% if i.diedC %}, {{ i.diedC }}{% endif %}</dd>{% endif %}
+      {% if i.bornL %}<dt>Born</dt><dd><a href="{{ i.bc|internal }}">{{ i.bornL }}</a>{% if i.bornC %}, {{ i.bornC }}{% endif %}</dd>{% endif %}
+      {% if i.diedL %}<dt>Died</dt><dd><a href="{{ i.dc|internal }}">{{ i.diedL }}</a>{% if i.diedC %}, {{ i.diedC }}{% endif %}</dd>{% endif %}
       {% if i.school %}<dt>School</dt><dd>{{ i.school }}</dd>{% endif %}
       {% if tradition %}<dt>In tradition of</dt><dd>{% for t in tradition %}{{ t.label }} {% endfor %}<small class="muted">(SWRL R1)</small></dd>{% endif %}
       {% if movements %}<dt>Movement</dt><dd>{% for m in movements %}{{ m.label }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
@@ -71,7 +71,7 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
-<script>const GRAPH = {{ graph|safe }};</script>
+<script>const GRAPH = {{ graph|tojson }};</script>
 <script src="{{ url_for('static', filename='graph.js') }}"></script>
 <script>
 drawLineage('net', GRAPH);
@@ -86,12 +86,14 @@ if (btn) btn.onclick = async () => {
     try { j = await wikidataFromBrowser('{{ i.qid }}'); via = 'queried query.wikidata.org directly from the browser (server request was rate-limited)'; }
     catch (e) { out.textContent = 'Wikidata unavailable: ' + e; return; }
   }
-  const R = j.result, f = k => (R[k] || []).map(v => v.slice(0, 10)).join(' / ');
+  // Wikidata is publicly editable: escape everything that comes from it
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const R = j.result, f = k => (R[k] || []).map(v => esc(v.slice(0, 10))).join(' / '), t = (k, sep) => (R[k] || []).map(esc).join(sep);
   out.innerHTML = `<dl>
-    <dt>Born</dt><dd>${f('birth')} ${R.birthPlace ? '· ' + R.birthPlace.join(' / ') : ''}</dd>
-    <dt>Died</dt><dd>${f('death')} ${R.deathPlace ? '· ' + R.deathPlace.join(' / ') : ''}</dd>
-    <dt>Occupation</dt><dd>${(R.occupation || []).join(', ')}</dd>
-    <dt>Description</dt><dd>${(R.description || []).join('; ')}</dd></dl>
+    <dt>Born</dt><dd>${f('birth')} ${R.birthPlace ? '· ' + t('birthPlace', ' / ') : ''}</dd>
+    <dt>Died</dt><dd>${f('death')} ${R.deathPlace ? '· ' + t('deathPlace', ' / ') : ''}</dd>
+    <dt>Occupation</dt><dd>${t('occupation', ', ')}</dd>
+    <dt>Description</dt><dd>${t('description', '; ')}</dd></dl>
     <small class="muted">${j.seconds}s · ${via}</small>`;
 };
 async function wikidataFromBrowser(qid) {

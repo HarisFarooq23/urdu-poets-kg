@@ -1,9 +1,7 @@
 name,birthDate,birthPlaceLabel
 Hasrat Mohani,1875-01-01T00:00:00+00:00,Mohan
 Firaq Gorakhpuri,1896-08-28T00:00:00+00:00,Gorakhpur
-Josh Malihabadi,1898-12-05T00:00:00+00:00,Uttar Pradesh
-Josh Malihabadi,1898-12-05T00:00:00+00:00,British Raj
-Josh Malihabadi,1898-12-05T00:00:00+00:00,Malihabad
+Josh Malihabadi,1898-12-05T00:00:00+00:00,Uttar Pradesh | Malihabad | British Raj
 Makhdoom Mohiuddin,1908-02-04T00:00:00+00:00,Medak
 Faiz Ahmad Faiz,1911-02-13T00:00:00+00:00,Sialkot
 Asrarul Haq Majaz,1911-10-19T00:00:00+00:00,Barabanki district

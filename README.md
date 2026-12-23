@@ -56,7 +56,7 @@ and a hand-curated *silsila* (lineage) of 33 teacher→student links, all under 
 | 03 | `s03_link_wikidata.py` | 73 poets matched on Rekhta author ID (P9459), 2 by hand, 17 by name search: **92 / 102 linked** |
 | 04 | `s04_build_kg.py` | RDF A-Box, links and enrichment: **33,770 triples** (33,564 facts and axioms + 206 for the unique-name axiom over the poets) |
 | 05 | `s05_reason.py` | HermiT (DL), owlrl (OWL 2 RL), Pellet + SWRL |
-| 06 | `s06_validate_shacl.py` | SHACL on the real graph **and** on a deliberately broken copy |
+| 06 | `s06_validate_shacl.py` | SHACL on the real graph **and** on deliberately broken copies |
 | 07 | `s07_run_queries.py` | 14 competency questions + 5 extras, local and federated |
 | 08 | `s08_visualize.py` | Figures for the report |
 | 09 | `s09_publish_graphdb.py` | GraphDB repository, w3id.org URIs, Silsila Explorer |
@@ -115,7 +115,7 @@ Not a single poet is *typed* as an Ustad, a Shagird or a ClassicalPoet. The clas
 <summary><b>💥 We broke the graph on purpose (click)</b></summary>
 <br>
 
-**SHACL:** 4 node shapes, 16 property constraints. The real graph conforms with **0 violations**; a copy with planted errors trips **8 / 8**.
+**SHACL:** 4 node shapes, 16 property constraints. The real graph conforms with **0 violations**; each of the **3 planted errors is caught** in its own copy (9 violations when combined).
 
 **HermiT:** eleven test copies, all with the expected outcome: ten errors caught, and one (Ghalib born in two cities, with the
 cities not declared different) correctly left consistent, because OWL then concludes that the two cities are the same:
@@ -151,11 +151,11 @@ the greatest ghazal poet is a **NonGhazalPoet**: correct logic, false completene
 | CQ4 | Poets who were both ustad and shagird | 9 | 🧠 |
 | CQ5 | Wrote in two or more forms | 42 | 🏠 |
 | CQ6 | Ghazal / nazm / sher counts per poet | 43 | 🏠 |
-| CQ7 | Classical poets (pre-1857) | 42 | 🌐 |
-| CQ8 | Progressive Writers’ Movement members | 15 | 🌐 |
-| CQ9 | Born in one city, died in another | 87 | 🌐 |
-| CQ10 | Born in Pakistan vs India | 5 | 🌐 |
-| CQ11 | Ghalib’s contemporaries | 34 | 🌐 |
+| CQ7 | Classical poets (born before 1857) | 38 | 🌐 |
+| CQ8 | Progressive Writers’ Movement members | 13 | 🌐 |
+| CQ9 | Born in one city, died in another | 65 | 🌐 |
+| CQ10 | Born in present-day Pakistan (12) vs India (85); 5 unknown | 3 | 🧠 |
+| CQ11 | Ghalib’s contemporaries | 27 | 🌐 |
 | CQ12 | Lucknow poets, described by Wikidata | 14 | 🌐 |
 | CQ13 | Ustads whose shagirds became ustads | 18 | 🧠 |
 | CQ14 | Poets with no Wikidata match yet | 10 | 🏠 |
@@ -218,7 +218,8 @@ python app\app.py                # Silsila Explorer on http://127.0.0.1:5000
 ```
 
 `python run_all.py` (without `--offline`) also re-downloads the dataset and re-runs Wikidata/DBpedia linking.
-The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Set `UPKG_JAVA` to its `java.exe`
+The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Without it, `python scripts/s05_reason.py --reuse-swrl` keeps the
+existing SWRL results and re-runs the rest. Set `UPKG_JAVA` to its `java.exe`
 (a portable Temurin JRE in `~/tools/jre25` is picked up automatically).
 
 <details>
@@ -228,7 +229,7 @@ The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Set `UPKG_JAVA` to its
 | Path | What |
 |---|---|
 | `data/raw/` | source JSON from Hugging Face `Pranjalya/ghazals-nazms-shers-rekhta` (MIT) |
-| `data/curated/` | hand-curated poets (schools, movements, eras, cities), 33 ustad→shagird edges, cities, Wikidata overrides |
+| `data/curated/` | hand-curated poets (schools, movements, eras, cities), 33 ustad→shagird edges (`source` column: 3 confirmed by Wikidata, **30 still need a citation**), cities, Wikidata overrides |
 | `data/processed/` | Wikidata links, cached Wikidata/DBpedia facts |
 | `ontology/upkg-ontology.owl/.ttl` | **T-Box** (ontology without individuals) |
 | `ontology/upkg-full.owl` | **T-Box + A-Box** (ontology with individuals) |
@@ -236,8 +237,9 @@ The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Set `UPKG_JAVA` to its
 | `ontology/upkg-rules.owl` | SWRL rules |
 | `kg/` | `upkg-data.ttl`, `upkg-links.ttl`, `upkg-enrichment.ttl`, merged `upkg-kg.ttl/.nt`, reasoned `upkg-inferred.ttl`, `void.ttl` |
 | `shapes/upkg-shapes.ttl` | SHACL shapes |
-| `sparql/` | 14 competency questions + 5 extra queries (`graphdb/` = ready-to-paste versions with prefixes) |
+| `sparql/` | 14 competency questions + 6 extra queries (`graphdb/` = ready-to-paste versions with prefixes) |
 | `scripts/` | pipeline `s01`…`s09` |
+| `tests/` | app, graph and README-number checks (`python -m pytest tests`), run by GitHub Actions |
 | `results/` | reasoning, SHACL, query and data-quality reports |
 | `figures/` | figures used in the report |
 | `app/` | Silsila Explorer (Flask; SPARQL endpoint + linked-data dereferencing) |

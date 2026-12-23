@@ -10,10 +10,10 @@
 \emph{Data gaps.} The scrape has no ghazals for Ghalib, and the curated and Wikidata years disagree for 13 poets. We report these rather than hide them. They are findings of the integration, and Section~\ref{sec:owa} shows how a gap can mislead a reasoner.
 
 \subsection{Limitations}
-(i) The lineage table (33 edges) is curated from secondary literature, so it is selective, and some relations are contested in the sources. Teacher relations are binary, with no dates or kinds of islah.
+(i) The lineage table (33 edges) is curated from secondary literature, so it is selective, and some relations are contested in the sources. Edge-level citations are still missing: only 3 of the 33 edges are confirmed by Wikidata, and the \texttt{source} column marks the other 30 as open. Teacher relations are binary, with no dates or kinds of islah.
 (ii) Works exist only for 43 poets, and the per-poet sample is capped (about 50 per form), so counts reflect the scrape, not the poets' output.
 (iii) Places are mapped to present-day countries, which is anachronistic for pre-1947 lives.
-(iv) The w3id.org redirect is prepared but must be registered by pull request, so IRIs currently resolve only through the local application.
+(iv) The w3id.org redirect is prepared but must be registered by pull request, so the \texttt{w3id.org} IRIs do not resolve yet; the same paths work on the deployed application.
 (v) Protégé and GraphDB screenshots, which the rubric asks for, must be taken on a machine with those tools installed. The procedures and all required files are provided (\texttt{docs/}), and the same reasoning and queries were run from Python.
 
 \subsection{Future work}

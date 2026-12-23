@@ -16,7 +16,7 @@
     dct:source <https://huggingface.co/datasets/Pranjalya/ghazals-nazms-shers-rekhta> ;
     dct:title "Urdu Poets Knowledge Graph"@en ;
     void:exampleResource poet:mirza-ghalib ;
-    void:sparqlEndpoint <http://localhost:7200/repositories/upkg> ;
+    void:sparqlEndpoint <https://urdu-poets-kg.vercel.app/sparql> ;
     void:subset <https://w3id.org/upkg/graph/data>,
         <https://w3id.org/upkg/graph/enrichment>,
         <https://w3id.org/upkg/graph/links>,

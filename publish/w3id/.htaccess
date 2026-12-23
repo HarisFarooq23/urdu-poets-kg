@@ -6,11 +6,11 @@ RewriteEngine on
 
 # ontology document
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^ontology$ https://upkg.example.org/ontology [R=303,L]
-RewriteRule ^ontology$ https://upkg.example.org/ontology [R=303,L]
+RewriteRule ^ontology$ https://urdu-poets-kg.vercel.app/ontology [R=303,L]
+RewriteRule ^ontology$ https://urdu-poets-kg.vercel.app/ontology [R=303,L]
 
 # resources: poet/, work/, sher/, city/
-RewriteRule ^(poet|work|sher|city)/(.+)$ https://upkg.example.org/$1/$2 [R=303,L]
+RewriteRule ^(poet|work|sher|city)/(.+)$ https://urdu-poets-kg.vercel.app/$1/$2 [R=303,L]
 
 # SPARQL endpoint
-RewriteRule ^sparql$ https://upkg.example.org/sparql [R=307,L]
+RewriteRule ^sparql$ https://urdu-poets-kg.vercel.app/sparql [R=307,L]

@@ -1,4 +1,5 @@
-# CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]
+# X6  Country of birth according to Wikidata (P19 -> P17), for comparison with CQ10.   [federated]
+# P17 is time-dependent, so historical states (British Empire, British Raj) appear next to present-day ones.
 SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
   ?p a upkg:Poet ; owl:sameAs ?wd .
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
