@@ -255,6 +255,9 @@ The reasoners need Java; Pellet (SWRL) needs Java ≥ 25. Set `UPKG_JAVA` to its
 `https://w3id.org/upkg/poet/{rekhta-slug}` · `…/work/{rekhta-work-slug}` · `…/sher/{poet}-{nnnn}` ·
 `…/city/{slug}` · ontology terms `https://w3id.org/upkg/ontology#Term`.
 
+These IRIs do not resolve yet: the redirects in `publish/w3id/.htaccess` must first be accepted by
+[perma-id/w3id.org](https://github.com/perma-id/w3id.org). Until then use the same paths on `https://urdu-poets-kg.vercel.app`.
+
 </details>
 
 <details>
