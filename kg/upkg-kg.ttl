@@ -177,7 +177,7 @@ upkg:MovementPoet a owl:Class ;
 
 upkg:MultiFormPoet a owl:Class ;
     rdfs:label "Multi-form poet"@en ;
-    rdfs:comment "Wrote both ghazals and nazms (CQ5)."@en ;
+    rdfs:comment "Wrote both ghazals and nazms. Narrower than CQ5, which also counts standalone shers as a form."@en ;
     rdfs:subClassOf upkg:Poet ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( upkg:GhazalGo upkg:NazmNigar ) ] .
@@ -35352,7 +35352,7 @@ upkg:Bangladesh a owl:NamedIndividual,
 upkg:ClassicalPoet a owl:Class ;
     rdfs:label "Classical poet"@en,
         "کلاسیکی شاعر"@ur ;
-    rdfs:comment "Born before 1857 (datatype facet restriction)."@en ;
+    rdfs:comment "Born before 1857 (datatype facet restriction). A birth-year cut-off, not a judgement of style or career."@en ;
     rdfs:subClassOf upkg:Poet ;
     owl:disjointWith upkg:ModernPoet ;
     owl:equivalentClass [ a owl:Class ;
@@ -36726,7 +36726,7 @@ upkg:memberOfMovement a owl:ObjectProperty ;
         "تحریک"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:LiteraryMovement ;
-    owl:equivalentProperty wdt:P135 .
+    rdfs:subPropertyOf wdt:P135 .
 
 poet:jalal-lakhnavi a upkg:Poet ;
     rdfs:label "Jalal Lakhnavi"@en ;
@@ -36972,7 +36972,7 @@ upkg:diedIn a owl:FunctionalProperty,
         "جائے وفات"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:City ;
-    owl:equivalentProperty wdt:P20 .
+    rdfs:subPropertyOf wdt:P20 .
 
 upkg:hasGenre a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -36986,8 +36986,8 @@ upkg:hasShagird a owl:ObjectProperty ;
         "شاگرد"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:Poet ;
-    rdfs:subPropertyOf upkg:hasLineageDescendant ;
-    owl:equivalentProperty wdt:P802 ;
+    rdfs:subPropertyOf wdt:P802,
+        upkg:hasLineageDescendant ;
     owl:inverseOf upkg:hasUstad .
 
 upkg:hasUstad a owl:AsymmetricProperty,
@@ -36998,8 +36998,8 @@ upkg:hasUstad a owl:AsymmetricProperty,
     rdfs:comment "The master who corrected (gave islah to) the poet's verse."@en ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:Poet ;
-    rdfs:subPropertyOf upkg:hasLineageAncestor ;
-    owl:equivalentProperty wdt:P1066 ;
+    rdfs:subPropertyOf wdt:P1066,
+        upkg:hasLineageAncestor ;
     owl:inverseOf upkg:hasShagird .
 
 poet:mushafi-ghulam-hamdani a upkg:Poet ;
@@ -37050,7 +37050,7 @@ upkg:bornIn a owl:FunctionalProperty,
         "جائے پیدائش"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:City ;
-    owl:equivalentProperty wdt:P19 .
+    rdfs:subPropertyOf wdt:P19 .
 
 poet:sheikh-ibrahim-zauq a upkg:Poet ;
     rdfs:label "Sheikh Ibrahim Zauq"@en ;
@@ -38218,24 +38218,24 @@ upkg:LiteraryWork a owl:Class ;
 [] a owl:AllDifferent ;
     owl:distinctMembers ( poet:adil-mansuri poet:ahmad-faraz poet:ahmad-mushtaq poet:ahmad-nadeem-qasmi poet:aitbar-sajid poet:akbar-allahabadi poet:akhtarul-iman poet:ali-sardar-jafri poet:allama-iqbal poet:ameer-minai poet:asrarul-haq-majaz poet:bahadur-shah-zafar poet:bashar-nawaz poet:faiz-ahmad-faiz poet:firaq-gorakhpuri poet:gulzar poet:hasrat-mohani poet:jaun-eliya poet:jigar-moradabadi poet:kaifi-azmi poet:khumar-barabankavi poet:majrooh-sultanpuri poet:meer-taqi-meer poet:mirza-ghalib poet:mohammad-rafi-sauda poet:momin-khan-momin poet:munawwar-rana poet:muneer-niyazi poet:nasir-kazmi poet:nida-fazli poet:noon-meem-rashid poet:parveen-shakir poet:pirzada-qasim poet:qateel-shifai poet:rahat-indori poet:sahir-ludhianvi poet:saleem-kausar poet:shad-azimabadi poet:shahryar poet:shakeel-badayuni-3 poet:tahzeeb-hafi poet:waseem-barelvi poet:zafar-iqbal poet:khan-e-arzu poet:shaikh-zahooruddin-hatim poet:wali-mohammad-wali poet:siraj-aurangabadi poet:khwaja-meer-dard poet:nazeer-akbarabadi poet:meer-hasan poet:shah-naseer poet:sheikh-ibrahim-zauq poet:shefta-mustafa-khan poet:naseem-dehlvi poet:zaheer-dehlvi poet:hargopal-tafta poet:mir-mehdi-majrooh poet:dagh-dehlvi poet:altaf-hussain-hali poet:mohammad-husain-azad poet:bekhud-dehlvi poet:nooh-narvi poet:seemab-akbarabadi poet:mushafi-ghulam-hamdani poet:insha-allah-khan-insha poet:jurat-qalandar-bakhsh poet:imam-bakhsh-nasikh poet:khwaja-haidar-ali-aatish poet:pandit-daya-shankar-naseem-lakhnawi poet:meer-khaleeq poet:meer-anees poet:mirza-salaamat-ali-dabeer poet:muzaffar-ali-aseer poet:jalal-lakhnavi poet:arzoo-lakhnavi poet:riyaz-khairabadi poet:iftikhar-husain-muztar-khairabadi poet:jaleel-manikpuri poet:tasleem-lakhnavi poet:chakbast-brij-narayan poet:yagana-changezi poet:fani-badayuni poet:asghar-gondvi poet:shibli-nomani poet:josh-malihabadi poet:akhtar-shirani poet:hafeez-jalandhari poet:meeraji poet:majeed-amjad poet:makhdoom-mohiuddin poet:jan-nisar-akhtar poet:moin-ahsan-jazbi poet:habib-jalib poet:ibn-e-insha poet:ada-jafarey poet:fahmida-riaz poet:kishwar-naheed poet:mohsin-naqvi poet:obaidullah-aleem poet:saghar-siddiqui poet:shakeb-jalali poet:zehra-nigaah ) .
 
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:DelhiSchool upkg:LucknowSchool ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:India upkg:Pakistan upkg:Myanmar upkg:UnitedKingdom upkg:UnitedStates upkg:Bangladesh ) .
-
 [] a owl:AllDisjointClasses ;
     owl:members ( upkg:Ghazal upkg:Nazm upkg:Sher ) .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( upkg:Poet upkg:LiteraryWork upkg:Genre upkg:LiteraryCollective upkg:Era upkg:Place upkg:RekhtaProfilePage ) .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:DelhiSchool upkg:LucknowSchool ) .
 
 [] a owl:AllDifferent ;
     owl:distinctMembers ( upkg:DeccaniEra upkg:MughalEra upkg:ColonialEra upkg:PostIndependenceEra ) .
 
 [] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:India upkg:Pakistan upkg:Myanmar upkg:UnitedKingdom upkg:UnitedStates upkg:Bangladesh ) .
+
+[] a owl:AllDifferent ;
     owl:distinctMembers ( upkg:ProgressiveWritersMovement upkg:HalqaEArbabEZauq upkg:AligarhMovement upkg:Jadeediyat ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( upkg:Poet upkg:LiteraryWork upkg:Genre upkg:LiteraryCollective upkg:Era upkg:Place upkg:RekhtaProfilePage ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) .
 

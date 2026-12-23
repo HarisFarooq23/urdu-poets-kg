@@ -1,6 +1,6 @@
 # Competency questions answered with SPARQL (RDFLib)
 
-Graph: kg/upkg-inferred.ttl (68792 triples). Federated queries call query.wikidata.org and dbpedia.org at run time.
+Graph: kg/upkg-inferred.ttl (68787 triples). Federated queries call query.wikidata.org and dbpedia.org at run time.
 
 ## CQ1  Which poets belong to the Delhi school, and which to the Lucknow school?   [local]
 
@@ -121,7 +121,7 @@ SELECT ?name (GROUP_CONCAT(DISTINCT ?uName; separator=", ") AS ?ustads)
 
 ## CQ5  Which poets wrote in two or more forms?   [local]
 
-`sparql/cq05_multiform.rq` - 42 rows in 1.0s (ok)
+`sparql/cq05_multiform.rq` - 42 rows in 0.7s (ok)
 
 ```sparql
 # CQ5  Which poets wrote in two or more forms?   [local]
@@ -210,103 +210,104 @@ SELECT ?name (SUM(IF(?g = upkg:GhazalForm, 1, 0)) AS ?ghazals)
 
 ## CQ7  Which poets does the reasoner classify as classical (born before 1857)?   [federated]
 
-`sparql/cq07_classical_federated.rq` - 42 rows in 142.9s (ok)
+`sparql/cq07_classical_federated.rq` - 38 rows in 59.1s (ok)
 
 ```sparql
 # CQ7  Which poets does the reasoner classify as classical (born before 1857)?   [federated]
 # upkg:ClassicalPoet is a *defined* class (Poet and birthYear some integer[< 1857]); the reasoner
-# populates it. Wikidata's exact birth date (P569) is fetched live to cross-check the year.
-SELECT ?name ?kgBirthYear ?wikidataBirth WHERE {
+# populates it. One row per poet: several Wikidata dates are joined with " | ".
+# Wikidata's exact birth date (P569) is fetched live to cross-check the year.
+SELECT ?name ?kgBirthYear (GROUP_CONCAT(DISTINCT STR(?wdBirth); separator=" | ") AS ?wikidataBirth) WHERE {
   ?p a upkg:ClassicalPoet ; foaf:name ?name ; upkg:birthYear ?kgBirthYear .
   OPTIONAL {
     ?p upkg:wikidataID ?qid .
     BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
-    SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P569 ?wikidataBirth . }
+    SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P569 ?wdBirth . }
   }
-} ORDER BY ?kgBirthYear
+} GROUP BY ?p ?name ?kgBirthYear ORDER BY ?kgBirthYear
 ```
 
-| name                          |   kgBirthYear | wikidataBirth             |
-|:------------------------------|--------------:|:--------------------------|
-| Wali Dakhani                  |          1667 | 1667-01-01T00:00:00+00:00 |
-| Siraj-ud-Din Ali Khan Arzu    |          1687 | 1688-01-01T00:00:00+00:00 |
-| Siraj-ud-Din Ali Khan Arzu    |          1687 | 1689-01-01T00:00:00+00:00 |
-| Shah Hatim                    |          1699 |                           |
-| Siraj Aurangabadi             |          1712 | 1712-03-11T00:00:00+00:00 |
-| Mohammad Rafi Sauda           |          1713 | 1713-01-01T00:00:00+00:00 |
-| Khwaja Mir Dard               |          1721 | 1721-01-01T00:00:00+00:00 |
-| Meer Taqi Meer                |          1723 | 1723-05-28T00:00:00+00:00 |
-| Mir Hasan                     |          1727 | 1727-01-01T00:00:00+00:00 |
-| Nazeer Akbarabadi             |          1735 | 1735-01-01T00:00:00+00:00 |
-| Qalandar Bakhsh Jurat         |          1748 | 1748-01-01T00:00:00+00:00 |
-| Ghulam Hamdani Mushafi        |          1750 | 1748-01-01T00:00:00+00:00 |
-| Insha Allah Khan Insha        |          1752 | 1752-01-01T00:00:00+00:00 |
-| Insha Allah Khan Insha        |          1752 | 1756-01-01T00:00:00+00:00 |
-| Shah Naseer                   |          1756 | 1756-01-01T00:00:00+00:00 |
-| Mir Mustahsan Khaleeq         |          1766 |                           |
-| Imam Bakhsh Nasikh            |          1772 |                           |
-| Bahadur Shah Zafar            |          1775 | 1775-10-24T00:00:00+00:00 |
-| Khwaja Haidar Ali Atish       |          1778 | 1764-01-01T00:00:00+00:00 |
-| Sheikh Ibrahim Zauq           |          1789 | 1790-08-22T00:00:00+00:00 |
-| Asghar Ali Khan Naseem Dehlvi |          1794 |                           |
-| Mirza Ghalib                  |          1797 | 1797-12-27T00:00:00+00:00 |
-| Munshi Hargopal Tafta         |          1799 | 1799-01-01T00:00:00+00:00 |
-| Muzaffar Ali Khan Aseer       |          1800 |                           |
-| Momin Khan Momin              |          1800 | 1801-01-01T00:00:00+00:00 |
+| name                          |   kgBirthYear | wikidataBirth                                         |
+|:------------------------------|--------------:|:------------------------------------------------------|
+| Wali Dakhani                  |          1667 | 1667-01-01T00:00:00+00:00                             |
+| Siraj-ud-Din Ali Khan Arzu    |          1687 | 1688-01-01T00:00:00+00:00 | 1689-01-01T00:00:00+00:00 |
+| Shah Hatim                    |          1699 |                                                       |
+| Siraj Aurangabadi             |          1712 | 1712-03-11T00:00:00+00:00                             |
+| Mohammad Rafi Sauda           |          1713 | 1713-01-01T00:00:00+00:00                             |
+| Khwaja Mir Dard               |          1721 | 1721-01-01T00:00:00+00:00                             |
+| Meer Taqi Meer                |          1723 | 1723-05-28T00:00:00+00:00                             |
+| Mir Hasan                     |          1727 | 1727-01-01T00:00:00+00:00                             |
+| Nazeer Akbarabadi             |          1735 | 1735-01-01T00:00:00+00:00                             |
+| Qalandar Bakhsh Jurat         |          1748 | 1748-01-01T00:00:00+00:00                             |
+| Ghulam Hamdani Mushafi        |          1750 | 1748-01-01T00:00:00+00:00                             |
+| Insha Allah Khan Insha        |          1752 | 1752-01-01T00:00:00+00:00 | 1756-01-01T00:00:00+00:00 |
+| Shah Naseer                   |          1756 | 1756-01-01T00:00:00+00:00                             |
+| Mir Mustahsan Khaleeq         |          1766 |                                                       |
+| Imam Bakhsh Nasikh            |          1772 |                                                       |
+| Bahadur Shah Zafar            |          1775 | 1775-10-24T00:00:00+00:00                             |
+| Khwaja Haidar Ali Atish       |          1778 | 1764-01-01T00:00:00+00:00                             |
+| Sheikh Ibrahim Zauq           |          1789 | 1790-08-22T00:00:00+00:00                             |
+| Asghar Ali Khan Naseem Dehlvi |          1794 |                                                       |
+| Mirza Ghalib                  |          1797 | 1797-12-27T00:00:00+00:00                             |
+| Munshi Hargopal Tafta         |          1799 | 1799-01-01T00:00:00+00:00                             |
+| Muzaffar Ali Khan Aseer       |          1800 |                                                       |
+| Momin Khan Momin              |          1800 | 1801-01-01T00:00:00+00:00                             |
+| Mirza Salaamat Ali Dabeer     |          1803 | 1803-08-29T00:00:00+00:00 | 1803-01-01T00:00:00+00:00 |
+| Mir Babar Ali Anees           |          1803 | 1800-01-01T00:00:00+00:00                             |
 
-... 17 more rows in results/queries/cq07_classical_federated.csv
+... 13 more rows in results/queries/cq07_classical_federated.csv
 
 
 ## CQ8  Which Progressive Writers' Movement members are in the graph, and when were they born?   [federated]
 
-`sparql/cq08_progressives_federated.rq` - 15 rows in 45.4s (ok)
+`sparql/cq08_progressives_federated.rq` - 13 rows in 39.3s (ok)
 
 ```sparql
 # CQ8  Which Progressive Writers' Movement members are in the graph, and when were they born?   [federated]
-SELECT ?name ?birthDate ?birthPlaceLabel WHERE {
+SELECT ?name (GROUP_CONCAT(DISTINCT STR(?birth); separator=" | ") AS ?birthDate)
+             (GROUP_CONCAT(DISTINCT STR(?place); separator=" | ") AS ?birthPlaceLabel) WHERE {
   ?p a upkg:ProgressivePoet ; foaf:name ?name ; owl:sameAs ?wd .
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
   SERVICE <https://query.wikidata.org/sparql> {
-    ?wd wdt:P569 ?birthDate .
-    OPTIONAL { ?wd wdt:P19 ?bp . ?bp rdfs:label ?birthPlaceLabel FILTER(lang(?birthPlaceLabel) = "en") }
+    ?wd wdt:P569 ?birth .
+    OPTIONAL { ?wd wdt:P19 ?bp . ?bp rdfs:label ?place FILTER(lang(?place) = "en") }
   }
-} ORDER BY ?birthDate
+} GROUP BY ?p ?name ORDER BY MIN(?birth)
 ```
 
-| name               | birthDate                 | birthPlaceLabel    |
-|:-------------------|:--------------------------|:-------------------|
-| Hasrat Mohani      | 1875-01-01T00:00:00+00:00 | Mohan              |
-| Firaq Gorakhpuri   | 1896-08-28T00:00:00+00:00 | Gorakhpur          |
-| Josh Malihabadi    | 1898-12-05T00:00:00+00:00 | Uttar Pradesh      |
-| Josh Malihabadi    | 1898-12-05T00:00:00+00:00 | British Raj        |
-| Josh Malihabadi    | 1898-12-05T00:00:00+00:00 | Malihabad          |
-| Makhdoom Mohiuddin | 1908-02-04T00:00:00+00:00 | Medak              |
-| Faiz Ahmad Faiz    | 1911-02-13T00:00:00+00:00 | Sialkot            |
-| Asrarul Haq Majaz  | 1911-10-19T00:00:00+00:00 | Barabanki district |
-| Moin Ahsan Jazbi   | 1912-08-21T00:00:00+00:00 | Mubarakpur         |
-| Ali Sardar Jafri   | 1913-11-29T00:00:00+00:00 | Balrampur          |
-| Jan Nisar Akhtar   | 1914-02-14T00:00:00+00:00 | Gwalior            |
-| Ahmad Nadeem Qasmi | 1916-11-20T00:00:00+00:00 | Angah              |
-| Kaifi Azmi         | 1919-01-14T00:00:00+00:00 | Azamgarh           |
-| Majrooh Sultanpuri | 1919-10-01T00:00:00+00:00 | Sultanpur          |
-| Sahir Ludhianvi    | 1921-03-08T00:00:00+00:00 | Ludhiana           |
+| name               | birthDate                 | birthPlaceLabel                         |
+|:-------------------|:--------------------------|:----------------------------------------|
+| Hasrat Mohani      | 1875-01-01T00:00:00+00:00 | Mohan                                   |
+| Firaq Gorakhpuri   | 1896-08-28T00:00:00+00:00 | Gorakhpur                               |
+| Josh Malihabadi    | 1898-12-05T00:00:00+00:00 | Uttar Pradesh | Malihabad | British Raj |
+| Makhdoom Mohiuddin | 1908-02-04T00:00:00+00:00 | Medak                                   |
+| Faiz Ahmad Faiz    | 1911-02-13T00:00:00+00:00 | Sialkot                                 |
+| Asrarul Haq Majaz  | 1911-10-19T00:00:00+00:00 | Barabanki district                      |
+| Moin Ahsan Jazbi   | 1912-08-21T00:00:00+00:00 | Mubarakpur                              |
+| Ali Sardar Jafri   | 1913-11-29T00:00:00+00:00 | Balrampur                               |
+| Jan Nisar Akhtar   | 1914-02-14T00:00:00+00:00 | Gwalior                                 |
+| Ahmad Nadeem Qasmi | 1916-11-20T00:00:00+00:00 | Angah                                   |
+| Kaifi Azmi         | 1919-01-14T00:00:00+00:00 | Azamgarh                                |
+| Majrooh Sultanpuri | 1919-10-01T00:00:00+00:00 | Sultanpur                               |
+| Sahir Ludhianvi    | 1921-03-08T00:00:00+00:00 | Ludhiana                                |
 
 
 ## CQ9  Which poets were born in one city and died in another?   [federated: places from Wikidata]
 
-`sparql/cq09_born_died_federated.rq` - 87 rows in 575.7s (ok)
+`sparql/cq09_born_died_federated.rq` - 65 rows in 334.2s (ok)
 
 ```sparql
 # CQ9  Which poets were born in one city and died in another?   [federated: places from Wikidata]
-SELECT ?name ?bornIn ?diedIn WHERE {
+SELECT ?name (GROUP_CONCAT(DISTINCT STR(?born); separator=" | ") AS ?bornIn)
+             (GROUP_CONCAT(DISTINCT STR(?died); separator=" | ") AS ?diedIn) WHERE {
   ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd .
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
   SERVICE <https://query.wikidata.org/sparql> {
     ?wd wdt:P19 ?b ; wdt:P20 ?d . FILTER(?b != ?d)
-    ?b rdfs:label ?bornIn FILTER(lang(?bornIn) = "en")
-    ?d rdfs:label ?diedIn FILTER(lang(?diedIn) = "en")
+    ?b rdfs:label ?born FILTER(lang(?born) = "en")
+    ?d rdfs:label ?died FILTER(lang(?died) = "en")
   }
-} ORDER BY ?name
+} GROUP BY ?p ?name ORDER BY ?name
 ```
 
 | name                   | bornIn                  | diedIn          |
@@ -324,93 +325,90 @@ SELECT ?name ?bornIn ?diedIn WHERE {
 | Asghar Gondvi          | Gorakhpur               | Gonda           |
 | Asrarul Haq Majaz      | Barabanki district      | Lucknow         |
 | Bahadur Shah Zafar     | Delhi                   | Yangon          |
-| Bekhud Dehlvi          | Bharatpur               | Delhi           |
-| Bekhud Dehlvi          | British Raj             | Delhi           |
-| Dagh Dehlvi            | Delhi                   | Hyderabad       |
-| Dagh Dehlvi            | British Raj             | Hyderabad       |
+| Bekhud Dehlvi          | British Raj | Bharatpur | Delhi           |
+| Dagh Dehlvi            | Delhi | British Raj     | Hyderabad       |
 | Fahmida Riaz           | Meerut                  | Lahore          |
 | Faiz Ahmad Faiz        | Sialkot                 | Lahore          |
 | Fani Badayuni          | Budaun                  | Hyderabad       |
 | Firaq Gorakhpuri       | Gorakhpur               | New Delhi       |
 | Ghulam Hamdani Mushafi | Amroha                  | Lucknow         |
-| Habib Jalib            | Hoshiarpur              | Lahore          |
-| Habib Jalib            | Punjab                  | Lahore          |
+| Habib Jalib            | Hoshiarpur | Punjab     | Lahore          |
 | Hafeez Jalandhari      | Jalandhar               | Lahore          |
+| Hasrat Mohani          | Mohan                   | Lucknow         |
+| Ibn-e-Insha            | Phillaur                | London          |
+| Insha Allah Khan Insha | Murshidabad             | Lucknow         |
 
-... 62 more rows in results/queries/cq09_born_died_federated.csv
+... 40 more rows in results/queries/cq09_born_died_federated.csv
 
 
-## CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]
+## CQ10  How many poets were born in places now in Pakistan vs India?   [local, property chain bornInCountry]
 
-`sparql/cq10_country_federated.rq` - 5 rows in 433.5s (ok)
+`sparql/cq10_country.rq` - 3 rows in 0.0s (ok)
 
 ```sparql
-# CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]
+# CQ10  How many poets were born in places now in Pakistan vs India?   [local, property chain bornInCountry]
 SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
-  ?p a upkg:Poet ; owl:sameAs ?wd .
-  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
-  SERVICE <https://query.wikidata.org/sparql> {
-    ?wd wdt:P19/wdt:P17 ?c . ?c rdfs:label ?country FILTER(lang(?country) = "en")
-  }
+  ?p a upkg:Poet .
+  OPTIONAL { ?p upkg:bornInCountry ?c . ?c rdfs:label ?label FILTER(lang(?label) = "en") }
+  BIND(COALESCE(STR(?label), "(birthplace unknown)") AS ?country)
 } GROUP BY ?country ORDER BY DESC(?poets)
 ```
 
-| country        |   poets |
-|:---------------|--------:|
-| India          |      72 |
-| Pakistan       |      11 |
-| British Empire |       8 |
-| British Raj    |       4 |
-| United Kingdom |       1 |
+| country              |   poets |
+|:---------------------|--------:|
+| India                |      85 |
+| Pakistan             |      12 |
+| (birthplace unknown) |       5 |
 
 
 ## CQ11  Which poets were alive at the same time as Ghalib?   [federated: dates from Wikidata]
 
-`sparql/cq11_ghalib_contemporaries_federated.rq` - 34 rows in 747.5s (ok)
+`sparql/cq11_ghalib_contemporaries_federated.rq` - 27 rows in 759.5s (ok)
 
 ```sparql
 # CQ11  Which poets were alive at the same time as Ghalib?   [federated: dates from Wikidata]
-SELECT ?name ?birth ?death WHERE {
+SELECT ?name (GROUP_CONCAT(DISTINCT STR(?b); separator=" | ") AS ?birth)
+             (GROUP_CONCAT(DISTINCT STR(?d); separator=" | ") AS ?death) WHERE {
   poet:mirza-ghalib owl:sameAs ?gwd . FILTER(STRSTARTS(STR(?gwd), "http://www.wikidata.org/entity/"))
   ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd . FILTER(?p != poet:mirza-ghalib)
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
   SERVICE <https://query.wikidata.org/sparql> {
     ?gwd wdt:P569 ?gb ; wdt:P570 ?gd .
-    ?wd  wdt:P569 ?birth ; wdt:P570 ?death .
-    FILTER(?birth < ?gd && ?death > ?gb)
+    ?wd  wdt:P569 ?b ; wdt:P570 ?d .
+    FILTER(?b < ?gd && ?d > ?gb)
   }
-} ORDER BY ?birth
+} GROUP BY ?p ?name ORDER BY MIN(?b)
 ```
 
-| name                       | birth                     | death                     |
-|:---------------------------|:--------------------------|:--------------------------|
-| Meer Taqi Meer             | 1723-05-28T00:00:00+00:00 | 1810-09-20T00:00:00+00:00 |
-| Nazeer Akbarabadi          | 1735-01-01T00:00:00+00:00 | 1830-08-16T00:00:00+00:00 |
-| Qalandar Bakhsh Jurat      | 1748-01-01T00:00:00+00:00 | 1810-01-01T00:00:00+00:00 |
-| Qalandar Bakhsh Jurat      | 1748-01-01T00:00:00+00:00 | 1809-01-01T00:00:00+00:00 |
-| Ghulam Hamdani Mushafi     | 1748-01-01T00:00:00+00:00 | 1824-01-01T00:00:00+00:00 |
-| Insha Allah Khan Insha     | 1752-01-01T00:00:00+00:00 | 1817-05-19T00:00:00+00:00 |
-| Insha Allah Khan Insha     | 1756-01-01T00:00:00+00:00 | 1817-05-19T00:00:00+00:00 |
-| Shah Naseer                | 1756-01-01T00:00:00+00:00 | 1837-11-23T00:00:00+00:00 |
-| Khwaja Haidar Ali Atish    | 1764-01-01T00:00:00+00:00 | 1847-01-13T00:00:00+00:00 |
-| Bahadur Shah Zafar         | 1775-10-24T00:00:00+00:00 | 1862-11-07T00:00:00+00:00 |
-| Sheikh Ibrahim Zauq        | 1790-08-22T00:00:00+00:00 | 1854-11-16T00:00:00+00:00 |
-| Munshi Hargopal Tafta      | 1799-01-01T00:00:00+00:00 | 1879-01-01T00:00:00+00:00 |
-| Mir Babar Ali Anees        | 1800-01-01T00:00:00+00:00 | 1874-01-01T00:00:00+00:00 |
-| Mir Babar Ali Anees        | 1800-01-01T00:00:00+00:00 | 1874-12-10T00:00:00+00:00 |
-| Momin Khan Momin           | 1801-01-01T00:00:00+00:00 | 1852-05-14T00:00:00+00:00 |
-| Mirza Salaamat Ali Dabeer  | 1803-01-01T00:00:00+00:00 | 1875-03-06T00:00:00+00:00 |
-| Mirza Salaamat Ali Dabeer  | 1803-01-01T00:00:00+00:00 | 1875-01-01T00:00:00+00:00 |
-| Mirza Salaamat Ali Dabeer  | 1803-08-29T00:00:00+00:00 | 1875-03-06T00:00:00+00:00 |
-| Mirza Salaamat Ali Dabeer  | 1803-08-29T00:00:00+00:00 | 1875-01-01T00:00:00+00:00 |
-| Nawab Mustafa Khan Shefta  | 1809-12-27T00:00:00+00:00 | 1869-07-11T00:00:00+00:00 |
-| Pandit Daya Shankar Naseem | 1811-01-01T00:00:00+00:00 | 1845-01-01T00:00:00+00:00 |
-| Ameer Minai                | 1828-02-21T00:00:00+00:00 | 1900-10-13T00:00:00+00:00 |
-| Muhammad Husain Azad       | 1830-06-10T00:00:00+00:00 | 1910-01-22T00:00:00+00:00 |
-| Dagh Dehlvi                | 1831-05-25T00:00:00+00:00 | 1905-03-17T00:00:00+00:00 |
-| Jalal Lakhnavi             | 1832-01-01T00:00:00+00:00 | 1909-10-20T00:00:00+00:00 |
+| name                       | birth                                                 | death                                                 |
+|:---------------------------|:------------------------------------------------------|:------------------------------------------------------|
+| Meer Taqi Meer             | 1723-05-28T00:00:00+00:00                             | 1810-09-20T00:00:00+00:00                             |
+| Nazeer Akbarabadi          | 1735-01-01T00:00:00+00:00                             | 1830-08-16T00:00:00+00:00                             |
+| Qalandar Bakhsh Jurat      | 1748-01-01T00:00:00+00:00                             | 1810-01-01T00:00:00+00:00 | 1809-01-01T00:00:00+00:00 |
+| Ghulam Hamdani Mushafi     | 1748-01-01T00:00:00+00:00                             | 1824-01-01T00:00:00+00:00                             |
+| Insha Allah Khan Insha     | 1752-01-01T00:00:00+00:00 | 1756-01-01T00:00:00+00:00 | 1817-05-19T00:00:00+00:00                             |
+| Shah Naseer                | 1756-01-01T00:00:00+00:00                             | 1837-11-23T00:00:00+00:00                             |
+| Khwaja Haidar Ali Atish    | 1764-01-01T00:00:00+00:00                             | 1847-01-13T00:00:00+00:00                             |
+| Bahadur Shah Zafar         | 1775-10-24T00:00:00+00:00                             | 1862-11-07T00:00:00+00:00                             |
+| Sheikh Ibrahim Zauq        | 1790-08-22T00:00:00+00:00                             | 1854-11-16T00:00:00+00:00                             |
+| Munshi Hargopal Tafta      | 1799-01-01T00:00:00+00:00                             | 1879-01-01T00:00:00+00:00                             |
+| Mir Babar Ali Anees        | 1800-01-01T00:00:00+00:00                             | 1874-01-01T00:00:00+00:00 | 1874-12-10T00:00:00+00:00 |
+| Momin Khan Momin           | 1801-01-01T00:00:00+00:00                             | 1852-05-14T00:00:00+00:00                             |
+| Mirza Salaamat Ali Dabeer  | 1803-01-01T00:00:00+00:00 | 1803-08-29T00:00:00+00:00 | 1875-03-06T00:00:00+00:00 | 1875-01-01T00:00:00+00:00 |
+| Nawab Mustafa Khan Shefta  | 1809-12-27T00:00:00+00:00                             | 1869-07-11T00:00:00+00:00                             |
+| Pandit Daya Shankar Naseem | 1811-01-01T00:00:00+00:00                             | 1845-01-01T00:00:00+00:00                             |
+| Ameer Minai                | 1828-02-21T00:00:00+00:00                             | 1900-10-13T00:00:00+00:00                             |
+| Muhammad Husain Azad       | 1830-06-10T00:00:00+00:00                             | 1910-01-22T00:00:00+00:00                             |
+| Dagh Dehlvi                | 1831-05-25T00:00:00+00:00                             | 1905-03-17T00:00:00+00:00                             |
+| Jalal Lakhnavi             | 1834-01-01T00:00:00+00:00 | 1832-01-01T00:00:00+00:00 | 1909-10-20T00:00:00+00:00                             |
+| Zaheer Dehlvi              | 1835-01-01T00:00:00+00:00                             | 1911-03-18T00:00:00+00:00                             |
+| Altaf Hussain Hali         | 1837-01-01T00:00:00+00:00                             | 1914-12-31T00:00:00+00:00                             |
+| Shad Azimabadi             | 1846-01-17T00:00:00+00:00                             | 1927-01-07T00:00:00+00:00                             |
+| Akbar Allahabadi           | 1846-11-16T00:00:00+00:00                             | 1921-09-09T00:00:00+00:00                             |
+| Riyaz Khairabadi           | 1853-01-01T00:00:00+00:00                             | 1934-01-01T00:00:00+00:00                             |
+| Shibli Nomani              | 1857-06-03T00:00:00+00:00                             | 1914-11-18T00:00:00+00:00                             |
 
-... 9 more rows in results/queries/cq11_ghalib_contemporaries_federated.csv
+... 2 more rows in results/queries/cq11_ghalib_contemporaries_federated.csv
 
 
 ## CQ12  What is the English description of each Lucknow-school poet?   [federated: Wikidata + DBpedia]
@@ -672,4 +670,29 @@ SELECT ?name ?ourSlug ?wikidataSlug WHERE {
 | Pandit Daya Shankar Naseem | pandit-daya-shankar-naseem-lakhnawi | pandit-daya-shankar-naseem-lakhnavi |
 | Hafeez Jalandhari          | hafeez-jalandhari                   | hafeez-jalandhari-1                 |
 | Mohammad Rafi Sauda        | mohammad-rafi-sauda                 | sauda-mohammad-rafi                 |
+
+
+## X6  Country of birth according to Wikidata (P19 -> P17), for comparison with CQ10.   [federated]
+
+`sparql/x06_country_wikidata_federated.rq` - 5 rows in 433.5s (ok)
+
+```sparql
+# X6  Country of birth according to Wikidata (P19 -> P17), for comparison with CQ10.   [federated]
+# P17 is time-dependent, so historical states (British Empire, British Raj) appear next to present-day ones.
+SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
+  ?p a upkg:Poet ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P19/wdt:P17 ?c . ?c rdfs:label ?country FILTER(lang(?country) = "en")
+  }
+} GROUP BY ?country ORDER BY DESC(?poets)
+```
+
+| country        |   poets |
+|:---------------|--------:|
+| India          |      72 |
+| Pakistan       |      11 |
+| British Empire |       8 |
+| British Raj    |       4 |
+| United Kingdom |       1 |
 

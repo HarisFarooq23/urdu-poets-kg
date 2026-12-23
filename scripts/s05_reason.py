@@ -18,9 +18,13 @@ Two complementary reasoners are used, mirroring the expressivity / scalability t
 The union of asserted + A + B + C inferences is written to kg/upkg-inferred.ttl, which the SPARQL
 scripts and the web application query.
 Outputs: kg/upkg-inferred.ttl, results/reasoning_report.md, results/reasoning_summary.json
+
+Pellet needs a recent JVM (Java 25). With `--reuse-swrl` step C is not run: the SWRL inferences are taken
+from the existing outputs. Only valid if the data and properties used by rules R1-R3 are unchanged.
 """
 import json
 import os
+import sys
 import tempfile
 import time
 from collections import defaultdict
@@ -245,6 +249,25 @@ def part_c(tb, data, links, enr):
     return res, inf
 
 
+def part_c_reused():
+    """SWRL results of the previous full run (see --reuse-swrl in the module docstring)."""
+    old = Graph().parse(C.KG_DIR / "upkg-inferred.ttl")
+    inf = Graph()
+    for p in (C.UPKG.inTraditionOf, C.UPKG.contemporaryOf):
+        for t in old.triples((None, p, None)):
+            inf.add(t)
+    for t in old.triples((None, RDF.type, C.UPKG.CrossSchoolShagird)):
+        inf.add(t)
+    if not len(inf):
+        sys.exit("--reuse-swrl: no SWRL inferences in kg/upkg-inferred.ttl; run without the flag")
+    text = (C.RESULTS / "reasoning_report.md").read_text(encoding="utf8")
+    note = "_Pellet was not re-run for this report: the results below are reused from the previous full run._"
+    section = text[text.index("## C. SWRL"):text.index("## D. Consistency")].replace(note + "\n\n", "").rstrip()
+    head, body = section.split("\n\n", 1)
+    log(f"{head}\n\n{note}\n\n{body}\n")
+    return json.loads((C.RESULTS / "reasoning_summary.json").read_text(encoding="utf8"))["C"], inf
+
+
 # ------------------------------------------------------------------ D. inconsistency scenarios
 def part_d(tb, data, links, enr):
     log("## D. Consistency-checking scenarios (deliberately broken copies, HermiT)\n")
@@ -355,7 +378,7 @@ def main():
     summary = {}
     summary["A"], inf_a = part_a(tb, data, links, enr)
     summary["B"], closure = part_b(tb, data, links, enr)
-    summary["C"], inf_c = part_c(tb, data, links, enr)
+    summary["C"], inf_c = part_c_reused() if "--reuse-swrl" in sys.argv else part_c(tb, data, links, enr)
     summary["D"] = part_d(tb, data, links, enr)
     summary["E"] = part_e(tb, data, links, enr)
 

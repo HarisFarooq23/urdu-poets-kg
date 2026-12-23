@@ -5,6 +5,20 @@
  },
  "injected": {
   "conforms": false,
-  "violations": 8
+  "violations": 9
+ },
+ "injected_separately": {
+  "Ghalib given a second death year, 1700": {
+   "caught": true,
+   "violations": 6
+  },
+  "poet with no name and no slug": {
+   "caught": true,
+   "violations": 2
+  },
+  "Faiz (b. 1911) made ustad of Iqbal (b. 1877)": {
+   "caught": true,
+   "violations": 1
+  }
  }
 }

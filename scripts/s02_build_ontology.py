@@ -96,6 +96,8 @@ with onto:
         DctCreator = creator
     with dbo:
         class abstract(DataProperty): pass
+    # Our properties are *narrower* than Wikidata's (P1066 is any "student of", P19 any place, not only a City),
+    # so they are declared sub-properties of the wdt: ones, not equivalents.
     with wdt:
         class P1066(ObjectProperty): pass   # student of  (= has ustad)
         class P802(ObjectProperty): pass    # student     (= has shagird)
@@ -124,12 +126,12 @@ with onto:
 
     class hasUstad(hasLineageAncestor, AsymmetricProperty, IrreflexiveProperty):
         domain = [Poet]; range = [Poet]
-    hasUstad.equivalent_to.append(wdt.P1066)
+    hasUstad.is_a.append(wdt.P1066)
     lab(hasUstad, "has ustad", "استاد", "The master who corrected (gave islah to) the poet's verse.")
     class hasShagird(hasLineageDescendant):
         domain = [Poet]; range = [Poet]
         inverse_property = hasUstad
-    hasShagird.equivalent_to.append(wdt.P802)
+    hasShagird.is_a.append(wdt.P802)
     lab(hasShagird, "has shagird", "شاگرد")
 
     class hasDadaUstad(ObjectProperty):
@@ -144,11 +146,11 @@ with onto:
 
     class bornIn(ObjectProperty, FunctionalProperty):
         domain = [Poet]; range = [City]
-    bornIn.equivalent_to.append(wdt.P19)
+    bornIn.is_a.append(wdt.P19)
     lab(bornIn, "born in", "جائے پیدائش")
     class diedIn(ObjectProperty, FunctionalProperty):
         domain = [Poet]; range = [City]
-    diedIn.equivalent_to.append(wdt.P20)
+    diedIn.is_a.append(wdt.P20)
     lab(diedIn, "died in", "جائے وفات")
     class basedIn(ObjectProperty):
         domain = [Poet]; range = [Place]
@@ -178,7 +180,7 @@ with onto:
     lab(belongsToSchool, "belongs to school", "دبستان")
     class memberOfMovement(ObjectProperty):
         domain = [Poet]; range = [LiteraryMovement]
-    memberOfMovement.equivalent_to.append(wdt.P135)
+    memberOfMovement.is_a.append(wdt.P135)
     lab(memberOfMovement, "member of movement", "تحریک")
     class flourishedIn(ObjectProperty):
         domain = [Poet]; range = [Era]
@@ -300,7 +302,7 @@ with onto:
     # ------------------------------------------------ defined classes (time)
     class ClassicalPoet(Poet):
         equivalent_to = [Poet & birthYear.some(ConstrainedDatatype(int, max_exclusive=1857))]
-    lab(ClassicalPoet, "Classical poet", "کلاسیکی شاعر", "Born before 1857 (datatype facet restriction).")
+    lab(ClassicalPoet, "Classical poet", "کلاسیکی شاعر", "Born before 1857 (datatype facet restriction). A birth-year cut-off, not a judgement of style or career.")
     class ModernPoet(Poet):
         equivalent_to = [Poet & Not(ClassicalPoet) & birthYear.some(int)]   # complement
     lab(ModernPoet, "Modern poet", "جدید شاعر",
@@ -318,7 +320,7 @@ with onto:
     lab(NazmNigar, "Nazm-nigar (nazm poet)", "نظم نگار")
     class MultiFormPoet(Poet):
         equivalent_to = [GhazalGo & NazmNigar]
-    lab(MultiFormPoet, "Multi-form poet", None, "Wrote both ghazals and nazms (CQ5).")
+    lab(MultiFormPoet, "Multi-form poet", None, "Wrote both ghazals and nazms. Narrower than CQ5, which also counts standalone shers as a form.")
     class NonGhazalPoet(Poet):
         equivalent_to = [Poet & Not(GhazalGo)]                     # complement (open-world)
     lab(NonGhazalPoet, "Non-ghazal poet", None,

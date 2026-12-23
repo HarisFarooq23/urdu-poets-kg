@@ -1,6 +1,6 @@
 # Annotated individuals - HermiT check
 
-Owlready2 0.51; HermiT consistent; reasoning took 1.5s.
+Owlready2 0.51; HermiT consistent; reasoning took 1.1s.
 
 | Individual | Inferred classes | Expectation (rdfs:comment) |
 |---|---|---|

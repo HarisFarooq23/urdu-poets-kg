@@ -31,10 +31,10 @@ shp:PoetShape a sh:NodeShape ;
         sh:select """PREFIX upkg: <https://w3id.org/upkg/ontology#>
             SELECT $this WHERE { $this upkg:birthYear ?b ; upkg:deathYear ?d . FILTER(?d < ?b) }""" ] ;
     sh:sparql [
-        sh:message "An ustad should be born before (or within 40 years after) the shagird." ;
+        sh:message "An ustad should not be more than 25 years younger than the shagird." ;
         sh:select """PREFIX upkg: <https://w3id.org/upkg/ontology#>
             SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
-              $this upkg:birthYear ?bs . ?value upkg:birthYear ?bu . FILTER(?bu > ?bs + 40) }""" ] ;
+              $this upkg:birthYear ?bs . ?value upkg:birthYear ?bu . FILTER(?bu > ?bs + 25) }""" ] ;
     sh:sparql [
         sh:message "Ustad must have been alive when the shagird was at least 10 years old." ;
         sh:select """PREFIX upkg: <https://w3id.org/upkg/ontology#>

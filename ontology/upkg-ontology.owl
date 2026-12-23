@@ -8,59 +8,9 @@
    xmlns:vann="http://purl.org/vocab/vann/"
    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
 >
-  <rdf:Description rdf:nodeID="N83bfa7fbdbc840328c159181b35193ee">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <owl:allValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N807ec7de36d44776a52d1164d4b04c76">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="Ne98c8af3ebe442f0b5e754bf3039ea8e"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#belongsToSchool">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
-    <rdfs:label xml:lang="ur">دبستان</rdfs:label>
-    <rdfs:label xml:lang="en">belongs to school</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nde1fec3df3c94662bf5ed83321d6c33b">
-    <rdf:first rdf:nodeID="N6811f71bcc03416a9541e0804553b6ba"/>
+  <rdf:Description rdf:nodeID="Nff0bc78b3d234eada1fdcb906068d6e6">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#PureGhazalGo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N96cb3881c29c49a797a9d4d6b50bcc3b"/>
-    <rdfs:label xml:lang="en">Pure ghazal-go</rdfs:label>
-    <rdfs:comment xml:lang="en">Wrote ghazals and only ghazals (allValuesFrom).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#bornInCountry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <owl:propertyChainAxiom rdf:nodeID="Nc76bd9949738456c9d414fce44498cff"/>
-    <rdfs:label xml:lang="en">born in country</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#practisesForm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <owl:propertyChainAxiom rdf:nodeID="Nbc940e3035614558b2add52f232542e6"/>
-    <rdfs:label xml:lang="en">practises form</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryCollective">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <owl:equivalentClass rdf:nodeID="Nbf826423da514e7394ad6b370d84a838"/>
-    <rdfs:label xml:lang="en">Literary collective</rdfs:label>
-    <rdfs:label xml:lang="ur">ادبی حلقہ</rdfs:label>
-    <rdfs:comment xml:lang="en">A school (dabistan) or a movement (tehreek).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5c3d3a881aba428787e6c0af003a22c3">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#MughalEra"/>
-    <rdf:rest rdf:nodeID="N10e7c49fb6254121a8c1ebc687ff560d"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#locatedIn">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -70,187 +20,187 @@
     <rdfs:label xml:lang="en">located in (present-day country)</rdfs:label>
     <rdfs:label xml:lang="ur">واقع</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N94028372922f4e3ea09ee6eee8d7f51c">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N0c28dd00c11f4b0f91ab542e1eef383d"/>
+  <rdf:Description rdf:nodeID="Nbbd4fe8f9efd4df3ad556207e8689d65">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Nf7b5cccd34114d3499573ca9fd6e2657"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N026399ac0c6c4191b50b6842afd18d8c">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#MughalEra"/>
-    <rdf:rest rdf:nodeID="Na8dac57e95be41b1b373ef8929ef48c1"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasShagird">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:subPropertyOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageDescendant"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
-    <owl:equivalentProperty rdf:resource="http://www.wikidata.org/prop/direct/P802"/>
-    <rdfs:label xml:lang="ur">شاگرد</rdfs:label>
-    <rdfs:label xml:lang="en">has shagird</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NazmForm">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#India">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <rdfs:label xml:lang="ur">نظم</rdfs:label>
-    <rdfs:label xml:lang="en">nazm</rdfs:label>
-    <rdfs:comment xml:lang="en">A poem developed around a single theme.</rdfs:comment>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="en">India</rdfs:label>
+    <rdfs:label xml:lang="ur">بھارت</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Place">
+  <rdf:Description rdf:nodeID="N2b17d9ad985b4a9b82c3890b78fd703d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
+    <owl:someValuesFrom rdf:nodeID="N776027e2b90e46158865fff3c5af8dd2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d63ede327b148c09ba4de33f33a8331">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N58d9ba0bba2b4733a1136a0fc3e73219"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3735f04a0bcb49c792d597773a4a69cd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:nodeID="Nf6be0ee157354658b8b52c73bd71c49b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na554131a40414f479d3f99ab94473b16">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#HalqaEArbabEZauq"/>
+    <rdf:rest rdf:nodeID="N695962d410304072ac4338ae1d9e28ea"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nddb801e8f6aa40179f52a961b91d76b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
+    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#PureGhazalGo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N7030ee6bd2334f29b3d806638fcd9378"/>
+    <rdfs:label xml:lang="en">Pure ghazal-go</rdfs:label>
+    <rdfs:comment xml:lang="en">Wrote ghazals and only ghazals (allValuesFrom).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N58b77281a3bf40d8891a225556282570">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N973d9c55c2794b00bba234b374dd0ec3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Poet">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:subClassOf rdf:resource="https://schema.org/Place"/>
-    <rdfs:label xml:lang="ur">مقام</rdfs:label>
-    <rdfs:label xml:lang="en">Place</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Person"/>
+    <rdfs:label xml:lang="ur">شاعر</rdfs:label>
+    <rdfs:label xml:lang="en">Poet</rdfs:label>
+    <rdfs:comment xml:lang="en">A person who composed Urdu poetry (sha'ir).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N20b56a0d52d646709549cc26dac1b4cf">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DeccaniEra"/>
+    <rdf:rest rdf:nodeID="Nbdd483e406b7478ebc8e5d297011e88d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4e501b4b2c764854847f9f7ddc84efeb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://w3id.org/upkg/ontology#ClassicalPoet"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc66a98c08f57410c8a387525a90b01b6">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#India"/>
+    <rdf:rest rdf:nodeID="Nbd8aea5281c74168813dffd10cab8f2f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbdec6b8d463343449241d49455d8fdf5">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Ne21c2d55d33a4de79aee56f5aed228a2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N257890a84b564e949890f459f153ad80">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Place"/>
+    <rdf:rest rdf:nodeID="Na1f11fa8e15145f2a49a0b02b3de71a1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N58d9ba0bba2b4733a1136a0fc3e73219">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+    <rdf:rest rdf:nodeID="N6e6006a5cecb4ccab429da5794717688"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ModernPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nbe6280d81bf6428f9e78bdbf92fd7914"/>
+    <rdfs:label xml:lang="en">Modern poet</rdfs:label>
+    <rdfs:label xml:lang="ur">جدید شاعر</rdfs:label>
+    <rdfs:comment xml:lang="en">A poet with a known birth year who is not classical. Inferable because birthYear is functional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GrandUstad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nfb840955f9f74c4db02dea2427f11f9b"/>
+    <rdfs:label xml:lang="ur">استاد الاساتذہ</rdfs:label>
+    <rdfs:label xml:lang="en">Grand ustad</rdfs:label>
+    <rdfs:comment xml:lang="en">An ustad whose shagird became an ustad (CQ13).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N20e30c73c46d405394f61c297a301fb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N1722b3a6b36949148f84cebd89fb1277"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N651fa31f791d4628b87adb1848acdcec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N5d6cd105edf6469497675e873edf2600"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Myanmar">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="ur">میانمار</rdfs:label>
     <rdfs:label xml:lang="en">Myanmar</rdfs:label>
+    <rdfs:label xml:lang="ur">میانمار</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#wrote">
+  <rdf:Description rdf:nodeID="Nb6f7b8748eaa4c739ce22619d95807e5">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdf:rest rdf:nodeID="Nbb0efefd21234fa39a9d1a06fedd3592"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8e09491b99974672ae1dd52758d8c3b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="N671587ecc6024d9a994d69a0917850fe"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd18373278daa461c896fe55a8a0323fa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="N180649e69bda4b149f867e5e1a8fc28f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#practisesForm">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
     <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#writtenBy"/>
-    <rdfs:label xml:lang="en">wrote</rdfs:label>
-    <rdfs:label xml:lang="ur">لکھا</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2df86f8b93254e999e0ac731d856dbe5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ProgressiveWritersMovement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdfs:label xml:lang="ur">ترقی پسند تحریک</rdfs:label>
-    <rdfs:label xml:lang="en">Progressive Writers' Movement</rdfs:label>
-    <rdfs:comment xml:lang="en">Founded 1936; literature for social change.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Genre">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <owl:equivalentClass rdf:nodeID="Ncd250281cdf44643a78a6f33fb0bf53a"/>
-    <rdfs:label xml:lang="en">Poetic form</rdfs:label>
-    <rdfs:label xml:lang="ur">صنفِ سخن</rdfs:label>
-    <rdfs:comment xml:lang="en">Closed set of Urdu poetic forms handled by the KG.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N8bbebe14e3ba413c946222e80f2d43a7">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:complementOf rdf:resource="https://w3id.org/upkg/ontology#GhazalGo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#bornIn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <owl:equivalentProperty rdf:resource="http://www.wikidata.org/prop/direct/P19"/>
-    <rdfs:label xml:lang="ur">جائے پیدائش</rdfs:label>
-    <rdfs:label xml:lang="en">born in</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne975dab0c2434d288e6392db39ed0734">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N122049b8b7e44ae4b59f4f8dfad67c70"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NazmNigar">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N270c82c4189146f7a88eb1b3fb70f22b"/>
-    <rdfs:label xml:lang="en">Nazm-nigar (nazm poet)</rdfs:label>
-    <rdfs:label xml:lang="ur">نظم نگار</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#UnitedKingdom">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="en">United Kingdom</rdfs:label>
-    <rdfs:label xml:lang="ur">برطانیہ</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasGenre">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
     <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <rdfs:label xml:lang="en">has form</rdfs:label>
-    <rdfs:label xml:lang="ur">صنف</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="N2640d0cc9f304e88b6e219051d87a751"/>
+    <rdfs:label xml:lang="en">practises form</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/page">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N744df223a9024cfda9aaf9df82192e0a">
+  <rdf:Description rdf:nodeID="N69ce66163f9147ffb60f9b2840475a73">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#birthYear"/>
-    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:someValuesFrom rdf:nodeID="Ne0cd16d3b2c845538fc3b6505a3c1299"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#writtenBy">
+  <rdf:Description rdf:nodeID="Nf41902e3c0e7484cb555816d00b3c789">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ne00188770fa749fda85319c901e14126"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na96b718da1464b8b8cf9c02d923be2c0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N1eae05175a6b46ac927c7000e3f069e5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N72d344a76bff46f0b4aa8377c283a82b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#belongsToSchool"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N608dc8c991a24d6882fa2a5c00263059">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#memberOfMovement"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Place"/>
+    <rdfs:label xml:lang="ur">ملک</rdfs:label>
+    <rdfs:label xml:lang="en">Country</rdfs:label>
+    <rdfs:comment xml:lang="en">A present-day country; used to group birth/death places.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#memberOfMovement">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/prop/direct/P135"/>
+    <rdfs:label xml:lang="ur">تحریک</rdfs:label>
+    <rdfs:label xml:lang="en">member of movement</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd15324af078245e5b2b6f0454dbf91f9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ustad"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasUstad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageAncestor"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/prop/direct/P1066"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
     <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/creator"/>
-    <rdfs:label xml:lang="ur">از</rdfs:label>
-    <rdfs:label xml:lang="en">written by</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#diedIn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <owl:equivalentProperty rdf:resource="http://www.wikidata.org/prop/direct/P20"/>
-    <rdfs:label xml:lang="en">died in</rdfs:label>
-    <rdfs:label xml:lang="ur">جائے وفات</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N6dcfdbe5b5954e318a0f552d249c9e30">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#UnitedKingdom"/>
-    <rdf:rest rdf:nodeID="N4efd0a21d1a94684afdb64a18a94f172"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DeccaniEra">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Era"/>
-    <rdfs:label xml:lang="en">Deccani era (c. 1600-1720)</rdfs:label>
-    <rdfs:label xml:lang="ur">دکنی دور</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N7622f2b59fa141f69815a456a75703b5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
-    <owl:someValuesFrom rdf:nodeID="N8d18ce7561d54dbdae5747daf58af1cc"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#AligarhMovement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdfs:label xml:lang="ur">علی گڑھ تحریک</rdfs:label>
-    <rdfs:label xml:lang="en">Aligarh Movement</rdfs:label>
-    <rdfs:comment xml:lang="en">Sir Syed's reformist movement; Hali and Shibli.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#rekhtaLocation">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">location as given by Rekhta</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd2405db85e584a70b5295277a8b3b1e2">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Neaa503399485477a88fb6f08f97c8bf3">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="N6381b4579246403f982f8f07376962f0"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N44a7466694214e889a624e9eab0703cc">
-    <rdf:first rdf:nodeID="N7622f2b59fa141f69815a456a75703b5"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb8e052eaabf448569f79b38628e4543e">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="N8cec3d75107d4bcfae5228d35436fecd"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3163e7a41e5d47c29b10c2c23ef29af9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:complementOf rdf:resource="https://w3id.org/upkg/ontology#ClassicalPoet"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
+    <rdfs:label xml:lang="en">has ustad</rdfs:label>
+    <rdfs:label xml:lang="ur">استاد</rdfs:label>
+    <rdfs:comment xml:lang="en">The master who corrected (gave islah to) the poet's verse.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
@@ -266,269 +216,84 @@
     <owl:versionInfo>1.0</owl:versionInfo>
     <vann:preferredNamespacePrefix>upkg</vann:preferredNamespacePrefix>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Bangladesh">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="ur">بنگلہ دیش</rdfs:label>
-    <rdfs:label xml:lang="en">Bangladesh</rdfs:label>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasDadaUstad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:propertyChainAxiom rdf:nodeID="N880431dffad84a76aaed836cc34836c2"/>
+    <rdfs:label xml:lang="en">has dada-ustad (teacher's teacher)</rdfs:label>
+    <rdfs:label xml:lang="ur">دادا استاد</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#deathYear">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiterarySchool">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
+    <owl:equivalentClass rdf:nodeID="Nd18373278daa461c896fe55a8a0323fa"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:label xml:lang="en">Literary school (dabistan)</rdfs:label>
+    <rdfs:label xml:lang="ur">دبستان</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#bornIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    <rdfs:label xml:lang="ur">سنِ وفات</rdfs:label>
-    <rdfs:label xml:lang="en">death year</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/prop/direct/P19"/>
+    <rdfs:label xml:lang="en">born in</rdfs:label>
+    <rdfs:label xml:lang="ur">جائے پیدائش</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/date">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DiedAbroadPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Nd5335a0cad4a406381837e5ca96cd258"/>
-    <rdfs:label xml:lang="ur">دیارِ غیر میں وفات</rdfs:label>
-    <rdfs:label xml:lang="en">Poet who died outside the subcontinent</rdfs:label>
-    <rdfs:comment xml:lang="en">Complement of an enumeration: died in a country other than India and Pakistan.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4bbafdcb911141808569c0bb5ae48dba">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#RekhtaProfilePage"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1a01cda938dd465cb442e0f490ac105f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-    <rdf:rest rdf:nodeID="Nb87e41a026fe47359a18479a1bfef06b"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N66cc07742b6b417a85209da58687dcee">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N2eec0b3179f740478b433cedb56c67c4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N387bae3d3e324329bc0f9d1e963b2cdc">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nf1776219196343e8a851e2699af90a85"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne8b07b443e0a4a95bfa389ad8b4d0acb">
+  <rdf:Description rdf:nodeID="N368d187b235d4ff789e00b2bb5505ba9">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#belongsToSchool"/>
     <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N3695c57bfa434ee0b18d6facdb020a4f">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N865224e0be0040dabe91caec64077d3f">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#memberOfMovement"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nbf6cab4a146d40fd97f55a22f73c3465">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ustad"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#birthYear">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    <rdfs:label xml:lang="en">birth year</rdfs:label>
-    <rdfs:label xml:lang="ur">سنِ پیدائش</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N08021cb31bba4ae89dd36b21e230a376">
-    <rdf:first rdf:nodeID="N5089691d061c4ed4a72ca065b2c6b013"/>
-    <rdf:rest rdf:nodeID="N03e84d954c9d4651b39dbdf3f744b89d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf85da04824aa48f891b44f8c83a82c6a">
-    <rdf:first rdf:nodeID="Ne8b07b443e0a4a95bfa389ad8b4d0acb"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3b6da1933e0f4fe9b1a6a08b3e8c0590">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#India"/>
-    <rdf:rest rdf:nodeID="N1a01cda938dd465cb442e0f490ac105f"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#City">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Place"/>
-    <owl:disjointWith rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="en">City</rdfs:label>
-    <rdfs:label xml:lang="ur">شہر</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DelhiSchool">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
-    <rdfs:label xml:lang="ur">دبستانِ دہلی</rdfs:label>
-    <rdfs:label xml:lang="en">Delhi school</rdfs:label>
-    <rdfs:comment xml:lang="en">Inward, spare, Sufi-inflected diction.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Country">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Place"/>
-    <rdfs:label xml:lang="ur">ملک</rdfs:label>
-    <rdfs:label xml:lang="en">Country</rdfs:label>
-    <rdfs:comment xml:lang="en">A present-day country; used to group birth/death places.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4dcdb7565ddf4b629de12704c0c6da15">
-    <rdf:first rdf:nodeID="N29396f1ae88d4cdfa81b49dfced65c47"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#SherForm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <rdfs:label xml:lang="en">sher</rdfs:label>
-    <rdfs:label xml:lang="ur">شعر</rdfs:label>
-    <rdfs:comment xml:lang="en">A standalone couplet.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nbf826423da514e7394ad6b370d84a838">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="N11d9a8bf80664f2790b67697ce75d8cb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N293e73f65a9a4db1b870a051060a37a7">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#birthYear"/>
-    <owl:someValuesFrom rdf:nodeID="N224d05132b7041eca99d689418c9a24f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf40badf543384140b7b5749d42282881">
-    <rdf:first rdf:nodeID="N9de4db74aac2475db79662329d2ddd33"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb65203b5d6cc422896cbaa1e67799850">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
-    <rdf:rest rdf:nodeID="N3eccb7310faf44fab6f4dbec40f890d0"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ModernPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Ncfaed3e2934b4c799151d937d644b45d"/>
-    <rdfs:label xml:lang="ur">جدید شاعر</rdfs:label>
-    <rdfs:label xml:lang="en">Modern poet</rdfs:label>
-    <rdfs:comment xml:lang="en">A poet with a known birth year who is not classical. Inferable because birthYear is functional.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4f5e4731003a42bb91edd362ce3fce53">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
-    <rdf:rest rdf:nodeID="N1798b506c37d4c59b75d0de630dccec2"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DeceasedPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N67f12514c8e74e73b50cb5863823715c"/>
-    <rdfs:label xml:lang="en">Deceased poet</rdfs:label>
-    <rdfs:label xml:lang="ur">مرحوم شاعر</rdfs:label>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Era">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <owl:equivalentClass rdf:nodeID="N1cbad3c0584c41ad9cf34f64c5e502c5"/>
-    <rdfs:label xml:lang="ur">دور</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="Nceac2ed215974961bccc51704a825c98"/>
     <rdfs:label xml:lang="en">Era</rdfs:label>
+    <rdfs:label xml:lang="ur">دور</rdfs:label>
     <rdfs:comment xml:lang="en">Historical period in which a poet flourished.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N6feddb7d330a4ddba77a7803730be2b8">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Ustad">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Ne877662d839a4a1aa0f6c1c70f29217c"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nb8ab6b091faf4a06b9a563021f90fe4d"/>
+    <rdfs:label xml:lang="en">Ustad (master)</rdfs:label>
+    <rdfs:label xml:lang="ur">استاد</rdfs:label>
+    <rdfs:comment xml:lang="en">A poet with at least one shagird.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc88970763ba3484395d10ff9d8380a0a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N5ac9bf7c7c4c411e952fe6b616e5004c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12406831f8884ca086568e97dad6539e">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
+    <rdf:rest rdf:nodeID="N9b5bb767b6f34560ba613b49b3b54807"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbb0efefd21234fa39a9d1a06fedd3592">
+    <rdf:first rdf:nodeID="N377cfbb656324dbd826614541469e0bb"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#contemporaryOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:label xml:lang="en">contemporary of</rdfs:label>
+    <rdfs:label xml:lang="ur">ہم عصر</rdfs:label>
+    <rdfs:comment xml:lang="en">Lifespans overlap (inferred by SWRL rule R2).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf28b0047f1814f43935da82cb83d027f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Ghazal">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <owl:equivalentClass rdf:nodeID="Necc2af647b084d139a1b55d312a38ae2"/>
+    <owl:equivalentClass rdf:nodeID="N663dc2e7e8aa4e78b33f69fec0957a88"/>
     <rdfs:label xml:lang="en">Ghazal</rdfs:label>
     <rdfs:label xml:lang="ur">غزل</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#rekhtaSlug">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">Rekhta slug</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryWork">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:subClassOf rdf:resource="https://schema.org/CreativeWork"/>
-    <rdfs:label xml:lang="en">Literary work</rdfs:label>
-    <rdfs:label xml:lang="ur">تخلیق</rdfs:label>
-    <rdfs:comment xml:lang="en">A poem catalogued by Rekhta: a ghazal, nazm or standalone sher.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf3534dbbcbd340869e8b1e26061f8a46">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N81b1ee11151b4600a0ec61e1692dcb16"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LineageLink">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Nd5f38906ce1a4530bfeb4cb3109a1f67"/>
-    <rdfs:label xml:lang="en">Lineage link</rdfs:label>
-    <rdfs:label xml:lang="ur">کڑی</rdfs:label>
-    <rdfs:comment xml:lang="en">Both a shagird and an ustad: a middle link of a silsila.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N92c41aaadaa14436a194381bf7efe49f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://schema.org/Person">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N95439d13e05b4e79b171a3c8cbcf0c3b">
-    <rdf:first rdf:nodeID="N744df223a9024cfda9aaf9df82192e0a"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://schema.org/CreativeWork">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MovementPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N1282891f81ac47818e453ca44a3bae5d"/>
-    <rdfs:label xml:lang="en">Movement poet</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N24f93a64b16b46c8823299f962aa02de">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
-    <rdf:rest rdf:nodeID="Ndc5f43046aa74484934821d12fb3419a"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Pakistan">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="en">Pakistan</rdfs:label>
-    <rdfs:label xml:lang="ur">پاکستان</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GhazalForm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <rdfs:label xml:lang="ur">غزل</rdfs:label>
-    <rdfs:label xml:lang="en">ghazal</rdfs:label>
-    <rdfs:comment xml:lang="en">Chain of couplets sharing qafiya and radif.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N51969868cda44ed1acadc1823e28a580">
-    <rdf:first rdf:nodeID="Nfeaf94458d884cdeae1025c196914ae0"/>
-    <rdf:rest rdf:nodeID="N92cf806bd02242dfbd36655e79d46023"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Poet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <rdfs:subClassOf rdf:resource="https://schema.org/Person"/>
-    <rdfs:label xml:lang="en">Poet</rdfs:label>
-    <rdfs:label xml:lang="ur">شاعر</rdfs:label>
-    <rdfs:comment xml:lang="en">A person who composed Urdu poetry (sha'ir).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#CrossBorderPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N807ec7de36d44776a52d1164d4b04c76"/>
-    <rdfs:label xml:lang="en">Cross-border poet</rdfs:label>
-    <rdfs:label xml:lang="ur">سرحد پار شاعر</rdfs:label>
-    <rdfs:comment xml:lang="en">Born in one of India/Pakistan, died in the other (union of two intersections).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne91e10fb98da44349769a4b330f5b6d1">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmNigar"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd5edf869fec149f88faeb04d995509d5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:someValuesFrom rdf:nodeID="N1ad5e411ace14b2fa5c173707fe398b6"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#inTraditionOf">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -537,504 +302,22 @@
     <rdfs:label xml:lang="en">in tradition of</rdfs:label>
     <rdfs:comment xml:lang="en">Poet trained by an ustad of that school (SWRL rule R1).</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N03e84d954c9d4651b39dbdf3f744b89d">
-    <rdf:first rdf:nodeID="N83bfa7fbdbc840328c159181b35193ee"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfd92c46611e54d21a5cef0dd41e69cb6">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Person">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#memberOfMovement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <owl:equivalentProperty rdf:resource="http://www.wikidata.org/prop/direct/P135"/>
-    <rdfs:label xml:lang="ur">تحریک</rdfs:label>
-    <rdfs:label xml:lang="en">member of movement</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#basedIn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Place"/>
-    <rdfs:label xml:lang="en">based in (Rekhta location)</rdfs:label>
-    <rdfs:label xml:lang="ur">مقیم</rdfs:label>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GreatUstad">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N94028372922f4e3ea09ee6eee8d7f51c"/>
+    <owl:equivalentClass rdf:nodeID="N8b0c5390efdf44328300a72cddfb09ad"/>
     <rdfs:label xml:lang="en">Great ustad</rdfs:label>
     <rdfs:comment xml:lang="en">Has at least three distinct shagirds.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NonGhazalPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N27787ce583ea49d195fd23e5c562038b"/>
-    <rdfs:label xml:lang="en">Non-ghazal poet</rdfs:label>
-    <rdfs:comment xml:lang="en">Complement of GhazalGo. Under the open-world assumption only inferable with a closure axiom.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#IndiaBornPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Ne990ce40f2534033ae31d0ee621dba54"/>
-    <rdfs:label xml:lang="en">Poet born in present-day India</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N7697d707adf0446a8199df622b772059">
-    <rdf:first rdf:nodeID="N3695c57bfa434ee0b18d6facdb020a4f"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4d665b24fe7d4dc6881070b11babffcb">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="Ncb224d5c382342f89081480ae923b608"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://schema.org/Place">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasDadaUstad">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:propertyChainAxiom rdf:nodeID="N4f5e4731003a42bb91edd362ce3fce53"/>
-    <rdfs:label xml:lang="en">has dada-ustad (teacher's teacher)</rdfs:label>
-    <rdfs:label xml:lang="ur">دادا استاد</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#PakistanBornPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N39294063e31449d6a2cb8ca0fd405d3a"/>
-    <rdfs:label xml:lang="en">Poet born in present-day Pakistan</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N7be70df3628340fb84934b093b71a52c">
-    <rdf:first rdf:nodeID="Nbf6cab4a146d40fd97f55a22f73c3465"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasUstad">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
-    <rdfs:subPropertyOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageAncestor"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentProperty rdf:resource="http://www.wikidata.org/prop/direct/P1066"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
-    <rdfs:label xml:lang="ur">استاد</rdfs:label>
-    <rdfs:label xml:lang="en">has ustad</rdfs:label>
-    <rdfs:comment xml:lang="en">The master who corrected (gave islah to) the poet's verse.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N29b8401464514557be75fd06e05da40d">
-    <rdf:first rdf:nodeID="N88c69523c6334572bed466b8bc292ea6"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncb48bc0e138a4480b9c42bbb03dc8330">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
-    <owl:someValuesFrom rdf:nodeID="N2df86f8b93254e999e0ac731d856dbe5"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na8dac57e95be41b1b373ef8929ef48c1">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ColonialEra"/>
-    <rdf:rest rdf:nodeID="N2929f6191c944bab899e9840d6360a94"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N270c82c4189146f7a88eb1b3fb70f22b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N14166812da7d40b79138a49a4993abae"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5089691d061c4ed4a72ca065b2c6b013">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc30f7792459f4a169143a5f4cf46428d">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdf:rest rdf:nodeID="N5d1fc37251e144e6aed374c277c3aebc"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Sher">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <owl:equivalentClass rdf:nodeID="Nf3534dbbcbd340869e8b1e26061f8a46"/>
-    <rdfs:label xml:lang="ur">شعر</rdfs:label>
-    <rdfs:label xml:lang="en">Sher (standalone couplet)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1280b6c4763b494981f7bd19c339c962">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
-    <rdf:rest rdf:nodeID="Nd2fb5fc660bf4bc1be7fa9015ead508c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N818a9cfae6fc4c4b8740a2458867ec2d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#belongsToSchool"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2eec0b3179f740478b433cedb56c67c4">
-    <rdf:first rdf:nodeID="N8bbebe14e3ba413c946222e80f2d43a7"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N35f72924c0dd428a968c225e57694fba">
-    <rdf:first rdf:nodeID="Nd2405db85e584a70b5295277a8b3b1e2"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N37bd68f55589439894ef203f00ad6850">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4b35a6af44b64e4790483b473f5feec0">
-    <rdf:first rdf:nodeID="N79d15d161ecf4fa79e907e7910d38505"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ProgressivePoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N63e6eab2d16147c99749313aec704b93"/>
-    <rdfs:label xml:lang="ur">ترقی پسند شاعر</rdfs:label>
-    <rdfs:label xml:lang="en">Progressive poet</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Necc2af647b084d139a1b55d312a38ae2">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nb5c08297154c4c5698fef6bce5093b76"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N7d40919ffd344bd9a5ef9ca1cdeeb90a">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="N558c0939d0d84cc19fe545c722ce1c1a"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N27787ce583ea49d195fd23e5c562038b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N66cc07742b6b417a85209da58687dcee"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc76bd9949738456c9d414fce44498cff">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
-    <rdf:rest rdf:nodeID="N92c41aaadaa14436a194381bf7efe49f"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#firstLineUrdu">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:label xml:lang="en">first line (Urdu script)</rdfs:label>
-    <rdfs:label xml:lang="ur">مصرعِ اول</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N83eaa2aac408496195a4fb4728d12509">
-    <rdf:first rdf:nodeID="N818a9cfae6fc4c4b8740a2458867ec2d"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncfaed3e2934b4c799151d937d644b45d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N90963ce3ef7c4dab9ad0b3c5089c0f2c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N889a552352a6493abc2e289ea192cbdf">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
-    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N61f92eec0ad34f8b8f273e55ecbe3ed7">
-    <rdf:first rdf:nodeID="N2735283b55d34311856eeb95ed48dd51"/>
-    <rdf:rest rdf:nodeID="N427aa1b5647549089c516c2a1000ce36"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N122049b8b7e44ae4b59f4f8dfad67c70">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdf:rest rdf:nodeID="N5dd70c96c4fa478bbfb81b0d815852eb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N427aa1b5647549089c516c2a1000ce36">
-    <rdf:first rdf:nodeID="Ncb48bc0e138a4480b9c42bbb03dc8330"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasLineageAncestor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageDescendant"/>
-    <rdfs:label xml:lang="ur">سلسلۂ اساتذہ</rdfs:label>
-    <rdfs:label xml:lang="en">has lineage ancestor</rdfs:label>
-    <rdfs:comment xml:lang="en">Transitive closure of hasUstad: every ustad above a poet in the silsila.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4ff7aafde60846a590617cef04497bb7">
-    <rdf:first rdf:nodeID="Nfd92c46611e54d21a5cef0dd41e69cb6"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncb224d5c382342f89081480ae923b608">
-    <rdf:first rdf:nodeID="N865224e0be0040dabe91caec64077d3f"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2a40f491311142eb8fa81d77c547fdc4">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N505661bc214148e791aba1b7d75002e8">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
-    <owl:someValuesFrom rdf:nodeID="N387bae3d3e324329bc0f9d1e963b2cdc"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf268cf5c79744a3fb71c222f42bcacfe">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#HalqaEArbabEZauq"/>
-    <rdf:rest rdf:nodeID="Nb7dfb8a053244f2a9d09f7f3f7b44460"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GrandUstad">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Nb27dc66a6b384374ad66c5d373968de0"/>
-    <rdfs:label xml:lang="ur">استاد الاساتذہ</rdfs:label>
-    <rdfs:label xml:lang="en">Grand ustad</rdfs:label>
-    <rdfs:comment xml:lang="en">An ustad whose shagird became an ustad (CQ13).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na0c632f2c07c448191afe2e4853d2397">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nc30f7792459f4a169143a5f4cf46428d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N7f06a6b7012f450089455fa92f31d23f">
-    <rdf:first rdf:nodeID="N293e73f65a9a4db1b870a051060a37a7"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DelhiSchoolPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N60ce96901517484c9e3cd3b1295e4996"/>
-    <rdfs:label xml:lang="ur">دبستانِ دہلی کا شاعر</rdfs:label>
-    <rdfs:label xml:lang="en">Delhi-school poet</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N9fc8301d91ed4ce08e6d3bb04d7153b9">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Ustad"/>
-    <rdf:rest rdf:nodeID="N9632010d5f0a48d3b6814ddd6fb03073"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb7dfb8a053244f2a9d09f7f3f7b44460">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#AligarhMovement"/>
-    <rdf:rest rdf:nodeID="Na95eaeb2a01b48588ce909c63f5914f6"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#firstLineRoman">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">first line (Roman transliteration)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na35cbad6ccda4710bed638038c854784">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
-    <rdf:rest rdf:nodeID="Neb837073d4e84c2fbeb26f75d00e61fe"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne990ce40f2534033ae31d0ee621dba54">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N8163f6e5d160463197de05ecec3ba510"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LucknowSchoolPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N18eaa8ae9cb046cdafbef56406280a3a"/>
-    <rdfs:label xml:lang="ur">دبستانِ لکھنؤ کا شاعر</rdfs:label>
-    <rdfs:label xml:lang="en">Lucknow-school poet</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P1066">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#flourishedIn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Era"/>
-    <rdfs:label xml:lang="ur">دور</rdfs:label>
-    <rdfs:label xml:lang="en">flourished in</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#RekhtaProfilePage">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
-    <rdfs:label xml:lang="en">Rekhta profile page</rdfs:label>
-    <rdfs:comment xml:lang="en">A poet's page on rekhta.org.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Shagird">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N26f5dee6dc5a493abdcb98252b0bd4b9"/>
-    <rdfs:label xml:lang="ur">شاگرد</rdfs:label>
-    <rdfs:label xml:lang="en">Shagird (disciple)</rdfs:label>
-    <rdfs:comment xml:lang="en">A poet with at least one ustad.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na95eaeb2a01b48588ce909c63f5914f6">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Jadeediyat"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N558c0939d0d84cc19fe545c722ce1c1a">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
-    <rdf:rest rdf:nodeID="Nb8ab48c58755460abb420f0a172178af"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#HalqaEArbabEZauq">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdfs:label xml:lang="en">Halqa-e-Arbab-e-Zauq</rdfs:label>
-    <rdfs:label xml:lang="ur">حلقۂ اربابِ ذوق</rdfs:label>
-    <rdfs:comment xml:lang="en">Lahore circle (1939) of modernist nazm.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc8f64fc8146544bd87355fb42b5e6b60">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="N3b6da1933e0f4fe9b1a6a08b3e8c0590"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N67f12514c8e74e73b50cb5863823715c">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Na77f6f12d72d4f0cbdaaeaf9f7cd92ac"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Ustad">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N20b777c41d634bf0b4815d21cb290191"/>
-    <rdfs:label xml:lang="en">Ustad (master)</rdfs:label>
-    <rdfs:label xml:lang="ur">استاد</rdfs:label>
-    <rdfs:comment xml:lang="en">A poet with at least one shagird.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf1776219196343e8a851e2699af90a85">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <rdf:rest rdf:nodeID="N35f72924c0dd428a968c225e57694fba"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N39294063e31449d6a2cb8ca0fd405d3a">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nd23ab0071b4e4f18925ab072bbcfcd48"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1d3b4979bed1479dbd946ed01a22ccbc">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
-    <rdf:rest rdf:nodeID="Nd643532af8e640e391b66eac402386c8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd23ab0071b4e4f18925ab072bbcfcd48">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N7ff2bb7cb98e4006ad5f8336c940aefb"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Jadeediyat">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdfs:label xml:lang="ur">جدیدیت</rdfs:label>
-    <rdfs:label xml:lang="en">Jadeediyat (Urdu modernism)</rdfs:label>
-    <rdfs:comment xml:lang="en">1960s-70s modernist turn away from the progressives.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Document">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/rights">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N63e6eab2d16147c99749313aec704b93">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N3c819827ad4a4bed99434216984bd45d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N20b777c41d634bf0b4815d21cb290191">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nd7bfd14879164ea2a00699ebdcc5212f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Neb837073d4e84c2fbeb26f75d00e61fe">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Era"/>
-    <rdf:rest rdf:nodeID="Ne3c44beeee1f47e18420b23c94e7851a"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2929f6191c944bab899e9840d6360a94">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#PostIndependenceEra"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N584bd445821541c2a141f0a998f94859">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
-    <rdf:rest rdf:nodeID="N52444e7b7a2d4b8f9bd61c0db27985b0"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N8d18ce7561d54dbdae5747daf58af1cc">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Ne429fb1daece49a6bf4b546c949d6594"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiterarySchool">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
-    <owl:equivalentClass rdf:nodeID="N7d40919ffd344bd9a5ef9ca1cdeeb90a"/>
-    <owl:disjointWith rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdfs:label xml:lang="ur">دبستان</rdfs:label>
-    <rdfs:label xml:lang="en">Literary school (dabistan)</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#PostIndependenceEra">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Era"/>
-    <rdfs:label xml:lang="ur">آزادی کے بعد</rdfs:label>
     <rdfs:label xml:lang="en">Post-independence era (1947-)</rdfs:label>
+    <rdfs:label xml:lang="ur">آزادی کے بعد</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryMovement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
-    <rdfs:label xml:lang="ur">ادبی تحریک</rdfs:label>
-    <rdfs:label xml:lang="en">Literary movement (tehreek)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasLineageDescendant">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageAncestor"/>
-    <rdfs:label xml:lang="ur">سلسلۂ تلامذہ</rdfs:label>
-    <rdfs:label xml:lang="en">has lineage descendant</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#contemporaryOf">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="ur">ہم عصر</rdfs:label>
-    <rdfs:label xml:lang="en">contemporary of</rdfs:label>
-    <rdfs:comment xml:lang="en">Lifespans overlap (inferred by SWRL rule R2).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N224d05132b7041eca99d689418c9a24f">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    <owl:withRestrictions rdf:nodeID="N29b8401464514557be75fd06e05da40d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd2fb5fc660bf4bc1be7fa9015ead508c">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#UnitedStates">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="en">United States</rdfs:label>
-    <rdfs:label xml:lang="ur">امریکہ</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5d1fc37251e144e6aed374c277c3aebc">
-    <rdf:first rdf:nodeID="N1a77d74e7edb4ba7827c1a97b473a8e1"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2a4ea920dab34b52a3ec2d156ceac7be">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5dd70c96c4fa478bbfb81b0d815852eb">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
-    <rdf:rest rdf:nodeID="Na35cbad6ccda4710bed638038c854784"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N82a42c2efb9547e3bb774c28ae775d74">
+  <rdf:Description rdf:nodeID="N33540269cbf74c82b623ec7c7a583ab7">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
-    <rdf:rest rdf:nodeID="N584bd445821541c2a141f0a998f94859"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3616e20c107049adb2e09fea5d7b8596">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
-    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N24410febad124dcdabdf2f21adebcdab">
-    <rdf:first rdf:nodeID="N3163e7a41e5d47c29b10c2c23ef29af9"/>
-    <rdf:rest rdf:nodeID="N95439d13e05b4e79b171a3c8cbcf0c3b"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#nameUrdu">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="ur">اردو نام</rdfs:label>
-    <rdfs:label xml:lang="en">name in Urdu script</rdfs:label>
-    <rdfs:comment xml:lang="en">Values are rdf:langString literals tagged @ur.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#diedInCountry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <owl:propertyChainAxiom rdf:nodeID="N1d3b4979bed1479dbd946ed01a22ccbc"/>
-    <rdfs:label xml:lang="en">died in country</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#wikidataID">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">Wikidata ID</rdfs:label>
+    <rdf:rest rdf:nodeID="N9b6cd48b19744c7aaef5da8de3edd081"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#takhallus">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -1043,113 +326,9 @@
     <rdfs:label xml:lang="ur">تخلص</rdfs:label>
     <rdfs:label xml:lang="en">takhallus (pen name)</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#CrossSchoolShagird">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdfs:label xml:lang="en">Cross-school shagird</rdfs:label>
-    <rdfs:comment xml:lang="en">Populated by SWRL rule R3.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GhazalGo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="Nb940b3c7980e4e19aa66494ba2776e81"/>
-    <rdfs:label xml:lang="en">Ghazal-go (ghazal poet)</rdfs:label>
-    <rdfs:label xml:lang="ur">غزل گو</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncd250281cdf44643a78a6f33fb0bf53a">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="N82a42c2efb9547e3bb774c28ae775d74"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N29396f1ae88d4cdfa81b49dfced65c47">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1e366d759573440db95fd1c53f615bca">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nea5e70681a454494bacd71297a0250b3">
-    <rdf:first rdf:nodeID="N7b0bba82d1ec4c649bd21a250e803aae"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1ad5e411ace14b2fa5c173707fe398b6">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N2d7239f0f7e0486fb7fab4ca51ae8e80"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#India">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdfs:label xml:lang="ur">بھارت</rdfs:label>
-    <rdfs:label xml:lang="en">India</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfc2d64ae05bf443892e5964b84dcbc0f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#PostIndependenceEra"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LucknowSchool">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
-    <rdfs:label xml:lang="en">Lucknow school</rdfs:label>
-    <rdfs:label xml:lang="ur">دبستانِ لکھنؤ</rdfs:label>
-    <rdfs:comment xml:lang="en">Ornate diction, wordplay and outward description.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N11d9a8bf80664f2790b67697ce75d8cb">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
-    <rdf:rest rdf:nodeID="Nd477293cbe9442f8bec37631cd2edbae"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nbc940e3035614558b2add52f232542e6">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <rdf:rest rdf:nodeID="N37bd68f55589439894ef203f00ad6850"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4ca52af51b35435cb173ce6005640742">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#GhazalGo"/>
-    <rdf:rest rdf:nodeID="Ne91e10fb98da44349769a4b330f5b6d1"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://dbpedia.org/ontology/abstract">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/creator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N26f5dee6dc5a493abdcb98252b0bd4b9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N65f22eeafe724fee8e6a13fedcc4c61b"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N225f026e4e9c446ebed166648e7c8fa7">
-    <rdf:first rdf:nodeID="N6c8450398ba845a89907b9d3c5e9a04d"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N6c8450398ba845a89907b9d3c5e9a04d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#deathYear"/>
-    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N81b1ee11151b4600a0ec61e1692dcb16">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdf:rest rdf:nodeID="Na8e7e27ef27d4ca48675894129169538"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne1ae736d8bfe4fda8a29f3830e6de86a">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N84f4180d9c8847b3be394f675c402958"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N60ce96901517484c9e3cd3b1295e4996">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N95d5f3565e2540da8817d9db43f25bfb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne659b6234b6c4462a1fb05a79773dd4b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="N4caabc50e5924cfc80c4d7ac20c4011e"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P19">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N79d15d161ecf4fa79e907e7910d38505">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
-    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+  <rdf:Description rdf:nodeID="N1722b3a6b36949148f84cebd89fb1277">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N91834b35185f40c89846773caa534e45"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasRekhtaProfile">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -1159,131 +338,671 @@
     <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/page"/>
     <rdfs:label xml:lang="en">has Rekhta profile</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N7b0bba82d1ec4c649bd21a250e803aae">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MovementPoet">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:complementOf rdf:nodeID="Nb8e052eaabf448569f79b38628e4543e"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N9762f9686633492c9f677d6680ace7ad"/>
+    <rdfs:label xml:lang="en">Movement poet</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N8cec3d75107d4bcfae5228d35436fecd">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#India"/>
-    <rdf:rest rdf:nodeID="N2deb4731520a4041bf9ee9312f05bb71"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1282891f81ac47818e453ca44a3bae5d">
+  <rdf:Description rdf:about="https://schema.org/CreativeWork">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N4d665b24fe7d4dc6881070b11babffcb"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N1cbad3c0584c41ad9cf34f64c5e502c5">
+  <rdf:Description rdf:nodeID="Nbe6280d81bf6428f9e78bdbf92fd7914">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="Na5843f222f81421785781a27cf096eda"/>
+    <owl:intersectionOf rdf:nodeID="Ncc57f20fef384f828bf9e43d0cc59158"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N6381b4579246403f982f8f07376962f0">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ProgressiveWritersMovement"/>
-    <rdf:rest rdf:nodeID="Nf268cf5c79744a3fb71c222f42bcacfe"/>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DelhiSchoolPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N4a92fa4e0fd349a4a4f57ba0fb0a1e29"/>
+    <rdfs:label xml:lang="en">Delhi-school poet</rdfs:label>
+    <rdfs:label xml:lang="ur">دبستانِ دہلی کا شاعر</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd651a3c33ac34b529cbc20753f03d96b">
+  <rdf:Description rdf:nodeID="Nae4ee8d1452641bc82495551c508fe33">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
+    <rdf:rest rdf:nodeID="Ncb0707acabc940c58bed72c07e974a12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P1066">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N53c26d5ef8c44e7b8b4bea5a50d922aa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasShagird">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageDescendant"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/prop/direct/P802"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
+    <rdfs:label xml:lang="ur">شاگرد</rdfs:label>
+    <rdfs:label xml:lang="en">has shagird</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#basedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Place"/>
+    <rdfs:label xml:lang="en">based in (Rekhta location)</rdfs:label>
+    <rdfs:label xml:lang="ur">مقیم</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8ab6b091faf4a06b9a563021f90fe4d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nbdec6b8d463343449241d49455d8fdf5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N60a28e0c17ec426b9c42a79955d48b34">
+    <rdf:first rdf:nodeID="Nd15324af078245e5b2b6f0454dbf91f9"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0a18f1ac575a4ceb9b931d6a4f1746ad">
+    <rdf:first rdf:nodeID="Na21e51ee10c84cfb8b52f33c0bea933c"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne505811d12e7414a97cc6dc37ad02ab7">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdf:rest rdf:nodeID="N8e4f4ead80834932b22d78918f9b3e30"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Sher">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <owl:equivalentClass rdf:nodeID="Na29dd70f07b94306b2ebb72d4f80d34a"/>
+    <rdfs:label xml:lang="ur">شعر</rdfs:label>
+    <rdfs:label xml:lang="en">Sher (standalone couplet)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N15191e9c8b564d6fa982cfa32f46b839">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:someValuesFrom rdf:nodeID="Ndcf2ae9dd8064fb2acbc368e686b5ece"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#firstLineRoman">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">first line (Roman transliteration)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryCollective">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <owl:equivalentClass rdf:nodeID="N84f4b69252c449ae86a450d0bbe555df"/>
+    <rdfs:label xml:lang="en">Literary collective</rdfs:label>
+    <rdfs:label xml:lang="ur">ادبی حلقہ</rdfs:label>
+    <rdfs:comment xml:lang="en">A school (dabistan) or a movement (tehreek).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned3d8b621a694bd0ab2141cbc70361c3">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N7697d707adf0446a8199df622b772059"/>
+    <rdf:rest rdf:nodeID="N2c8f2b81b2114e8b9311ab627a37e739"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N7ff2bb7cb98e4006ad5f8336c940aefb">
-    <rdf:first rdf:nodeID="N505661bc214148e791aba1b7d75002e8"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd643532af8e640e391b66eac402386c8">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GhazalForm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
+    <rdfs:label xml:lang="ur">غزل</rdfs:label>
+    <rdfs:label xml:lang="en">ghazal</rdfs:label>
+    <rdfs:comment xml:lang="en">Chain of couplets sharing qafiya and radif.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nbb1c4d42ea634cba917f34302ae84369">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Sher"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NazmForm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
+    <rdfs:label xml:lang="ur">نظم</rdfs:label>
+    <rdfs:label xml:lang="en">nazm</rdfs:label>
+    <rdfs:comment xml:lang="en">A poem developed around a single theme.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8525431f5d0341c4a2ce15a727b67f5f">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Nb153c5844c434463820071d0932e8906"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#wrote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#writtenBy"/>
+    <rdfs:label xml:lang="en">wrote</rdfs:label>
+    <rdfs:label xml:lang="ur">لکھا</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Nazm">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <owl:equivalentClass rdf:nodeID="Na0c632f2c07c448191afe2e4853d2397"/>
+    <owl:equivalentClass rdf:nodeID="N40766d2f5f3c4e29b2174b4b1369094f"/>
     <rdfs:label xml:lang="ur">نظم</rdfs:label>
     <rdfs:label xml:lang="en">Nazm</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+  <rdf:Description rdf:nodeID="N789ca90e99dd4795b09c1e81f4f157e0">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N4a06bf31f43a4721aa2c8267fe9f361f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd2592281f47e438291f43bfac5a48967">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
+    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasGenre">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
+    <rdfs:label xml:lang="en">has form</rdfs:label>
+    <rdfs:label xml:lang="ur">صنف</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd5f38906ce1a4530bfeb4cb3109a1f67">
+  <rdf:Description rdf:nodeID="Ndb62811fa452460297bf29961c2925be">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Ndac22e8691044fd78a9668c0b37a42e9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#City">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N9fc8301d91ed4ce08e6d3bb04d7153b9"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Place"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="ur">شہر</rdfs:label>
+    <rdfs:label xml:lang="en">City</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Na8e7e27ef27d4ca48675894129169538">
-    <rdf:first rdf:nodeID="Nb5c5e5b6cd6449ecbe910e890c0be34a"/>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LineageLink">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Na07575ce3c3f46679d234508688d3c09"/>
+    <rdfs:label xml:lang="ur">کڑی</rdfs:label>
+    <rdfs:label xml:lang="en">Lineage link</rdfs:label>
+    <rdfs:comment xml:lang="en">Both a shagird and an ustad: a middle link of a silsila.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#rekhtaLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">location as given by Rekhta</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dbpedia.org/ontology/abstract">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LucknowSchoolPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Ncc853357ad6f49e3b75249ece4351ca8"/>
+    <rdfs:label xml:lang="ur">دبستانِ لکھنؤ کا شاعر</rdfs:label>
+    <rdfs:label xml:lang="en">Lucknow-school poet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd36b24de120744ef9aa4d103d1beb296">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ndb62811fa452460297bf29961c2925be"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N324dfab485144eee9e9080546fdd4889">
+    <rdf:first rdf:nodeID="N6dcc33f636ca4964aced77d2f2db2eb8"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N06d000854905427f8c9601e88e9c2544">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N08021cb31bba4ae89dd36b21e230a376"/>
+  <rdf:Description rdf:nodeID="N84ae0047588d47c1b1600616789443a9">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Shagird"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfeaf94458d884cdeae1025c196914ae0">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
-    <owl:someValuesFrom rdf:nodeID="N2a40f491311142eb8fa81d77c547fdc4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne3c44beeee1f47e18420b23c94e7851a">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Place"/>
-    <rdf:rest rdf:nodeID="N4bbafdcb911141808569c0bb5ae48dba"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#nameUrdu">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:label xml:lang="ur">اردو نام</rdfs:label>
+    <rdfs:label xml:lang="en">name in Urdu script</rdfs:label>
+    <rdfs:comment xml:lang="en">Values are rdf:langString literals tagged @ur.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N14166812da7d40b79138a49a4993abae">
+  <rdf:Description rdf:nodeID="N2e035f751d76469bac0e5c49887616c1">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="Nde1fec3df3c94662bf5ed83321d6c33b"/>
+    <rdf:rest rdf:nodeID="N2fb6149e20d6495f9f82a613cb1f3f54"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N7529a53875b84f58b202ff5737c6205b">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N61f92eec0ad34f8b8f273e55ecbe3ed7"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne98c8af3ebe442f0b5e754bf3039ea8e">
-    <rdf:first rdf:nodeID="Ne9d12d16edc34b71973a3f28f41ff0fc"/>
-    <rdf:rest rdf:nodeID="Ncf77b003690643349cd57594dd417b77"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MughalEra">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DeccaniEra">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Era"/>
-    <rdfs:label xml:lang="en">Late Mughal era (1720-1857)</rdfs:label>
-    <rdfs:label xml:lang="ur">مغلیہ دور</rdfs:label>
+    <rdfs:label xml:lang="en">Deccani era (c. 1600-1720)</rdfs:label>
+    <rdfs:label xml:lang="ur">دکنی دور</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb8ab48c58755460abb420f0a172178af">
+  <rdf:Description rdf:nodeID="N1db605a38c89480fbe395e169d0cdef2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasShagird"/>
+    <owl:onClass rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N45a11f76ecbc4b4d9e26c8a7bd393579">
+    <rdf:first rdf:nodeID="N4e501b4b2c764854847f9f7ddc84efeb"/>
+    <rdf:rest rdf:nodeID="N615cd0b882914b43af02b20e5d8b01e4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DiedAbroadPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nd36b24de120744ef9aa4d103d1beb296"/>
+    <rdfs:label xml:lang="ur">دیارِ غیر میں وفات</rdfs:label>
+    <rdfs:label xml:lang="en">Poet who died outside the subcontinent</rdfs:label>
+    <rdfs:comment xml:lang="en">Complement of an enumeration: died in a country other than India and Pakistan.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#flourishedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Era"/>
+    <rdfs:label xml:lang="en">flourished in</rdfs:label>
+    <rdfs:label xml:lang="ur">دور</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N000afadf77884a27b04c8ff767c558f8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb2688f97a858425daff3d8af0f9944a2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nbbd4fe8f9efd4df3ad556207e8689d65"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasLineageAncestor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageDescendant"/>
+    <rdfs:label xml:lang="en">has lineage ancestor</rdfs:label>
+    <rdfs:label xml:lang="ur">سلسلۂ اساتذہ</rdfs:label>
+    <rdfs:comment xml:lang="en">Transitive closure of hasUstad: every ustad above a poet in the silsila.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a7d68c679104780a6a4744a81bc61e8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="Ndc1811c3b90e4735a76d697a0d829e6e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N05b37a0ee23145d7b6d74878e9486167">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N5573de2289fa420fa3f2135ae28a554e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#diedInCountry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <owl:propertyChainAxiom rdf:nodeID="N8879651f7fae4b9bb16bfa84ee1362b3"/>
+    <rdfs:label xml:lang="en">died in country</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nab9358c45ba648eb8bc3980e3cc3cd10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N7295c5dca49c43d1b2178ec95f65aadc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb3a5c865e14c4035bd76b34a14bf5665">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N076e0e3bdd194b99a8b3b748abe87913">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Era"/>
+    <rdf:rest rdf:nodeID="N257890a84b564e949890f459f153ad80"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#belongsToSchool">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
+    <rdfs:label xml:lang="en">belongs to school</rdfs:label>
+    <rdfs:label xml:lang="ur">دبستان</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#UnitedStates">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="ur">امریکہ</rdfs:label>
+    <rdfs:label xml:lang="en">United States</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ddfff4da56a4a0dae4966f521a8c2ec">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmNigar"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1cf4403b92d4cabb3882734f6b3c517">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N7ec98c817860400fb9e9c5df67739e7e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na179d2036d5f48a18c13e88e4280002c">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdf:rest rdf:nodeID="N83b9b6e9084c4b7fb1f09cab86401934"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#HalqaEArbabEZauq">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:label xml:lang="en">Halqa-e-Arbab-e-Zauq</rdfs:label>
+    <rdfs:label xml:lang="ur">حلقۂ اربابِ ذوق</rdfs:label>
+    <rdfs:comment xml:lang="en">Lahore circle (1939) of modernist nazm.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ProgressivePoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nc88970763ba3484395d10ff9d8380a0a"/>
+    <rdfs:label xml:lang="ur">ترقی پسند شاعر</rdfs:label>
+    <rdfs:label xml:lang="en">Progressive poet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8e4f4ead80834932b22d78918f9b3e30">
+    <rdf:first rdf:nodeID="N000afadf77884a27b04c8ff767c558f8"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6e6006a5cecb4ccab429da5794717688">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#CrossSchoolShagird">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:label xml:lang="en">Cross-school shagird</rdfs:label>
+    <rdfs:comment xml:lang="en">Populated by SWRL rule R3.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#writtenBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/creator"/>
+    <rdfs:label xml:lang="en">written by</rdfs:label>
+    <rdfs:label xml:lang="ur">از</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#bornInCountry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <owl:propertyChainAxiom rdf:nodeID="N1e53746741b5463ca25392bbf8729001"/>
+    <rdfs:label xml:lang="en">born in country</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ac9bf7c7c4c411e952fe6b616e5004c">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N18576b4f8d2d4d8195df7d611a923fb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NazmNigar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N0af794c7b7bc4ab18c866a0dc48bd7ed"/>
+    <rdfs:label xml:lang="ur">نظم نگار</rdfs:label>
+    <rdfs:label xml:lang="en">Nazm-nigar (nazm poet)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#deathYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">death year</rdfs:label>
+    <rdfs:label xml:lang="ur">سنِ وفات</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N40766d2f5f3c4e29b2174b4b1369094f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N95cbbb06b04f46ae9e5b046a68ca6d2e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncb0707acabc940c58bed72c07e974a12">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#birthYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="ur">سنِ پیدائش</rdfs:label>
+    <rdfs:label xml:lang="en">birth year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nee1d6aa9342c4e2093f7a817bb80407e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#GhazalGo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nf41902e3c0e7484cb555816d00b3c789"/>
+    <rdfs:label xml:lang="en">Ghazal-go (ghazal poet)</rdfs:label>
+    <rdfs:label xml:lang="ur">غزل گو</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Place">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Place"/>
+    <rdfs:label xml:lang="ur">مقام</rdfs:label>
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#IndiaBornPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N82e5cdb66a7e49cfb6d962e6798d40b5"/>
+    <rdfs:label xml:lang="en">Poet born in present-day India</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N71c2b28180a348708c4e0b03e46b9e36">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9fdcc576560d4a8c9cc6c1db07dc4e46">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N60a28e0c17ec426b9c42a79955d48b34"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neb2ca1d40fb141629f7f4e96b6fe2d64">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdf:rest rdf:nodeID="N9526dbaffb4947a3abcdedc016720588"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc3cfc9e8e8504ce8a864e1c6c14e0270">
+    <rdf:first rdf:nodeID="Nd2592281f47e438291f43bfac5a48967"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N857abb6b98704ec3ba6820f680441ee2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ne505811d12e7414a97cc6dc37ad02ab7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://schema.org/Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2fb6149e20d6495f9f82a613cb1f3f54">
+    <rdf:first rdf:nodeID="N14dd6ec9de51417aa12e1199c6dbe625"/>
+    <rdf:rest rdf:nodeID="N40402a62bbb04757b32bf35f43569709"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb73698aa2e9d4bb3be498f6c459fe787">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#memberOfMovement"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#ProgressiveWritersMovement"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9b6cd48b19744c7aaef5da8de3edd081">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
+    <rdf:rest rdf:nodeID="Nfd22160ee9b6400cb2f4cb2c30cb12a1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N45a7e00fd717496fb9cb97d03c06e894">
+    <rdf:first rdf:nodeID="Nf3c62942243a4d0f9ec2dbc43e1ee90a"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63380de3e4064afc8244971bc4dd5abf">
+    <rdf:first rdf:nodeID="N868854e33561407a8e2331ff8ca705cc"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbdd483e406b7478ebc8e5d297011e88d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#MughalEra"/>
+    <rdf:rest rdf:nodeID="N43bf536dd2434a61bdef61907f1d7a4d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1f11fa8e15145f2a49a0b02b3de71a1">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#RekhtaProfilePage"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfafa8b5a0a214e25b51d6bc330b6bb49">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Ustad"/>
+    <rdf:rest rdf:nodeID="N84ae0047588d47c1b1600616789443a9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#AligarhMovement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:label xml:lang="ur">علی گڑھ تحریک</rdfs:label>
+    <rdfs:label xml:lang="en">Aligarh Movement</rdfs:label>
+    <rdfs:comment xml:lang="en">Sir Syed's reformist movement; Hali and Shibli.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N16419eac0fcc4d00bfdf87949485d4c7">
+    <rdf:first rdf:nodeID="N25c69527e21c47d2ac374f6828740899"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N76af3ef560f1419d935a01c54fe565f7">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#PostIndependenceEra"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#RekhtaProfilePage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <rdfs:label xml:lang="en">Rekhta profile page</rdfs:label>
+    <rdfs:comment xml:lang="en">A poet's page on rekhta.org.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N50dad470d84543a9b1dfd790b408b985">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdf:rest rdf:nodeID="N36ba13dc6fcf4a589986b96a209bf879"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1eae05175a6b46ac927c7000e3f069e5">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N7849b7e3a97c44c69b1e31a9cead9a79"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryWork">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/CreativeWork"/>
+    <rdfs:label xml:lang="ur">تخلیق</rdfs:label>
+    <rdfs:label xml:lang="en">Literary work</rdfs:label>
+    <rdfs:comment xml:lang="en">A poem catalogued by Rekhta: a ghazal, nazm or standalone sher.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Shagird">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N20e30c73c46d405394f61c297a301fb1"/>
+    <rdfs:label xml:lang="en">Shagird (disciple)</rdfs:label>
+    <rdfs:label xml:lang="ur">شاگرد</rdfs:label>
+    <rdfs:comment xml:lang="en">A poet with at least one ustad.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne0cd16d3b2c845538fc3b6505a3c1299">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:withRestrictions rdf:nodeID="N0a18f1ac575a4ceb9b931d6a4f1746ad"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na29dd70f07b94306b2ebb72d4f80d34a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nb6f7b8748eaa4c739ce22619d95807e5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#SherForm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Genre"/>
+    <rdfs:label xml:lang="ur">شعر</rdfs:label>
+    <rdfs:label xml:lang="en">sher</rdfs:label>
+    <rdfs:comment xml:lang="en">A standalone couplet.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ClassicalPoet">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N6feddb7d330a4ddba77a7803730be2b8"/>
+    <owl:equivalentClass rdf:nodeID="N84677a736edc475fade700c6e5688e00"/>
     <owl:disjointWith rdf:resource="https://w3id.org/upkg/ontology#ModernPoet"/>
-    <rdfs:label xml:lang="en">Classical poet</rdfs:label>
     <rdfs:label xml:lang="ur">کلاسیکی شاعر</rdfs:label>
-    <rdfs:comment xml:lang="en">Born before 1857 (datatype facet restriction).</rdfs:comment>
+    <rdfs:label xml:lang="en">Classical poet</rdfs:label>
+    <rdfs:comment xml:lang="en">Born before 1857 (datatype facet restriction). A birth-year cut-off, not a judgement of style or career.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb940b3c7980e4e19aa66494ba2776e81">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nd651a3c33ac34b529cbc20753f03d96b"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P135">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N90963ce3ef7c4dab9ad0b3c5089c0f2c">
+  <rdf:Description rdf:nodeID="Ne00188770fa749fda85319c901e14126">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N24410febad124dcdabdf2f21adebcdab"/>
+    <rdf:rest rdf:nodeID="N7089f2991be945488700e91f6111ec61"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N3eccb7310faf44fab6f4dbec40f890d0">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Nazm"/>
-    <rdf:rest rdf:nodeID="Nbb1c4d42ea634cba917f34302ae84369"/>
+  <rdf:Description rdf:nodeID="N1e53746741b5463ca25392bbf8729001">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
+    <rdf:rest rdf:nodeID="Nd1e5c89cb6d54c23a10df570bd8b0dee"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd412ce88be674a5c945fa04acc54a0d9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="Nb65203b5d6cc422896cbaa1e67799850"/>
+  <rdf:Description rdf:nodeID="N6dcc33f636ca4964aced77d2f2db2eb8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Nazm"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf3d4c0e45b284798b15451197ba3443a">
+  <rdf:Description rdf:nodeID="N01bf0a81ca624913868e544c56425680">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#PostIndependenceEra"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5208c6e0d9ef410cb4773a1cac0d5cec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N671587ecc6024d9a994d69a0917850fe">
     <rdf:first rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
-    <rdf:rest rdf:nodeID="N1280b6c4763b494981f7bd19c339c962"/>
+    <rdf:rest rdf:nodeID="Nae4ee8d1452641bc82495551c508fe33"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N526a097922d5494fac47dae8a800d38c">
+    <rdf:first rdf:nodeID="N3027aa404cfd49d6a1526e5c6c766c7a"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf2a2bf87341a427493d95ca9b30146fd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N33540269cbf74c82b623ec7c7a583ab7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b0c5390efdf44328300a72cddfb09ad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N9e9e1ca67ce74e2e95c307ddaafea3cb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N18576b4f8d2d4d8195df7d611a923fb3">
+    <rdf:first rdf:nodeID="Nb73698aa2e9d4bb3be498f6c459fe787"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/date">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N84f4b69252c449ae86a450d0bbe555df">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="Nb7706a8a4ed94156b7b1ef900783a0c8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb7706a8a4ed94156b7b1ef900783a0c8">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
+    <rdf:rest rdf:nodeID="Nb3a5c865e14c4035bd76b34a14bf5665"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndc5972e8830a48ceb886bac3ac39d5e3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2f33046fca1445bfb2cdbe5064702536"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Genre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <owl:equivalentClass rdf:nodeID="N8e09491b99974672ae1dd52758d8c3b2"/>
+    <rdfs:label xml:lang="en">Poetic form</rdfs:label>
+    <rdfs:label xml:lang="ur">صنفِ سخن</rdfs:label>
+    <rdfs:comment xml:lang="en">Closed set of Urdu poetic forms handled by the KG.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#hasLineageDescendant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/upkg/ontology#hasLineageAncestor"/>
+    <rdfs:label xml:lang="en">has lineage descendant</rdfs:label>
+    <rdfs:label xml:lang="ur">سلسلۂ تلامذہ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne21c2d55d33a4de79aee56f5aed228a2">
+    <rdf:first rdf:nodeID="N1db605a38c89480fbe395e169d0cdef2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e9e1ca67ce74e2e95c307ddaafea3cb">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Nc3cfc9e8e8504ce8a864e1c6c14e0270"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#diedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="https://w3id.org/upkg/ontology#City"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/prop/direct/P20"/>
+    <rdfs:label xml:lang="ur">جائے وفات</rdfs:label>
+    <rdfs:label xml:lang="en">died in</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N36ba13dc6fcf4a589986b96a209bf879">
+    <rdf:first rdf:nodeID="N2d5d8281db394349a8052c06dfe7bfb2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4a92fa4e0fd349a4a4f57ba0fb0a1e29">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N8525431f5d0341c4a2ce15a727b67f5f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ProgressiveWritersMovement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:label xml:lang="en">Progressive Writers' Movement</rdfs:label>
+    <rdfs:label xml:lang="ur">ترقی پسند تحریک</rdfs:label>
+    <rdfs:comment xml:lang="en">Founded 1936; literature for social change.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9526dbaffb4947a3abcdedc016720588">
+    <rdf:first rdf:nodeID="N3735f04a0bcb49c792d597773a4a69cd"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d5d8281db394349a8052c06dfe7bfb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/upkg/ontology#ColonialEra">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -1291,233 +1010,514 @@
     <rdfs:label xml:lang="en">Colonial era (1857-1947)</rdfs:label>
     <rdfs:label xml:lang="ur">نوآبادیاتی دور</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne9d12d16edc34b71973a3f28f41ff0fc">
+  <rdf:Description rdf:nodeID="Na971793168b14da497df57c364e86cef">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N7529a53875b84f58b202ff5737c6205b"/>
+    <owl:intersectionOf rdf:nodeID="N50dad470d84543a9b1dfd790b408b985"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N2735283b55d34311856eeb95ed48dd51">
+  <rdf:Description rdf:nodeID="Nf6be0ee157354658b8b52c73bd71c49b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="Nc66a98c08f57410c8a387525a90b01b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N973d9c55c2794b00bba234b374dd0ec3">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DeccaniEra"/>
+    <rdf:rest rdf:nodeID="Ncff5ee054a8b488988bc8bec410266fb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N84677a736edc475fade700c6e5688e00">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ned3d8b621a694bd0ab2141cbc70361c3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf4781e7ab55041eebb8a3822682640ae">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
-    <owl:someValuesFrom rdf:nodeID="N2a4ea920dab34b52a3ec2d156ceac7be"/>
+    <owl:someValuesFrom rdf:nodeID="Na971793168b14da497df57c364e86cef"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb5c08297154c4c5698fef6bce5093b76">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
-    <rdf:rest rdf:nodeID="N4ff7aafde60846a590617cef04497bb7"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N18eaa8ae9cb046cdafbef56406280a3a">
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#CrossBorderPoet">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nc2966c0549df4bda9c2bb014322dc16f"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N05b37a0ee23145d7b6d74878e9486167"/>
+    <rdfs:label xml:lang="en">Cross-border poet</rdfs:label>
+    <rdfs:label xml:lang="ur">سرحد پار شاعر</rdfs:label>
+    <rdfs:comment xml:lang="en">Born in one of India/Pakistan, died in the other (union of two intersections).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#PakistanBornPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nc7cf5d1c003d4ddd8777f9310b691b04"/>
+    <rdfs:label xml:lang="en">Poet born in present-day Pakistan</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N91834b35185f40c89846773caa534e45">
+    <rdf:first rdf:nodeID="Nddb801e8f6aa40179f52a961b91d76b4"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#UnitedKingdom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="ur">برطانیہ</rdfs:label>
+    <rdfs:label xml:lang="en">United Kingdom</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncb8954be67354992b30700e4ef0a88b0">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Nazm"/>
+    <rdf:rest rdf:nodeID="N9fa22fae1a5c42feb79eed43f0a68cd0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N82e5cdb66a7e49cfb6d962e6798d40b5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N789ca90e99dd4795b09c1e81f4f157e0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf7b5cccd34114d3499573ca9fd6e2657">
+    <rdf:first rdf:nodeID="N2b17d9ad985b4a9b82c3890b78fd703d"/>
+    <rdf:rest rdf:nodeID="N63380de3e4064afc8244971bc4dd5abf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfb840955f9f74c4db02dea2427f11f9b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N9fdcc576560d4a8c9cc6c1db07dc4e46"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N615cd0b882914b43af02b20e5d8b01e4">
+    <rdf:first rdf:nodeID="Nbe15970d4cc44e5dba8b44d8604a408b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12fa0a3e5fa2498299bc50a214258aec">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N324dfab485144eee9e9080546fdd4889"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N40402a62bbb04757b32bf35f43569709">
+    <rdf:first rdf:nodeID="N0c3006c5ace740c1ad9a43a9fed2b341"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0c3006c5ace740c1ad9a43a9fed2b341">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
+    <owl:someValuesFrom rdf:nodeID="N53c26d5ef8c44e7b8b4bea5a50d922aa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb21339a83417475893ee5b6d540d6e48">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
+    <rdf:rest rdf:nodeID="N918b76a84b314e97a77e23b25a91177b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf3dd1801b374241a849d414c198d05a">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Bangladesh"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N43bf536dd2434a61bdef61907f1d7a4d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ColonialEra"/>
+    <rdf:rest rdf:nodeID="N76af3ef560f1419d935a01c54fe565f7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Pakistan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="ur">پاکستان</rdfs:label>
+    <rdfs:label xml:lang="en">Pakistan</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd1e5c89cb6d54c23a10df570bd8b0dee">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9762f9686633492c9f677d6680ace7ad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nd443109bacd7441f89a59a3bc9350a5d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N377cfbb656324dbd826614541469e0bb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7815be1b83c04f4fa5b67d1d65c3018d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ProgressiveWritersMovement"/>
+    <rdf:rest rdf:nodeID="Na554131a40414f479d3f99ab94473b16"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MultiFormPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Ndc5972e8830a48ceb886bac3ac39d5e3"/>
+    <rdfs:label xml:lang="en">Multi-form poet</rdfs:label>
+    <rdfs:comment xml:lang="en">Wrote both ghazals and nazms. Narrower than CQ5, which also counts standalone shers as a form.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Document">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc262a065d93c4d3ba2c4b689e301f00f">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na07575ce3c3f46679d234508688d3c09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nfafa8b5a0a214e25b51d6bc330b6bb49"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N06b074e7f44f414182322178ee6e8ec5">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Jadeediyat"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/rights">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na63766a3643a41f0b4cf44a9ca5b16a9">
+    <rdf:first rdf:nodeID="N5208c6e0d9ef410cb4773a1cac0d5cec"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2f33046fca1445bfb2cdbe5064702536">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#GhazalGo"/>
+    <rdf:rest rdf:nodeID="N4ddfff4da56a4a0dae4966f521a8c2ec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LiteraryMovement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
+    <rdfs:label xml:lang="en">Literary movement (tehreek)</rdfs:label>
+    <rdfs:label xml:lang="ur">ادبی تحریک</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MughalEra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Era"/>
+    <rdfs:label xml:lang="ur">مغلیہ دور</rdfs:label>
+    <rdfs:label xml:lang="en">Late Mughal era (1720-1857)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N25c69527e21c47d2ac374f6828740899">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2e035f751d76469bac0e5c49887616c1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#rekhtaSlug">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Rekhta slug</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N37c42c6ebef94b468f0359d9f9537c80">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#India"/>
+    <rdf:rest rdf:nodeID="Nb21339a83417475893ee5b6d540d6e48"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbe15970d4cc44e5dba8b44d8604a408b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#birthYear"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N918b76a84b314e97a77e23b25a91177b">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Myanmar"/>
+    <rdf:rest rdf:nodeID="N5f657674339546f8bc150ce430fee571"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DelhiSchool">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
+    <rdfs:label xml:lang="en">Delhi school</rdfs:label>
+    <rdfs:label xml:lang="ur">دبستانِ دہلی</rdfs:label>
+    <rdfs:comment xml:lang="en">Inward, spare, Sufi-inflected diction.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Jadeediyat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
+    <rdfs:label xml:lang="ur">جدیدیت</rdfs:label>
+    <rdfs:label xml:lang="en">Jadeediyat (Urdu modernism)</rdfs:label>
+    <rdfs:comment xml:lang="en">1960s-70s modernist turn away from the progressives.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c8f2b81b2114e8b9311ab627a37e739">
+    <rdf:first rdf:nodeID="N69ce66163f9147ffb60f9b2840475a73"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N776027e2b90e46158865fff3c5af8dd2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#locatedIn"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#India"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#firstLineUrdu">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdfs:label xml:lang="en">first line (Urdu script)</rdfs:label>
+    <rdfs:label xml:lang="ur">مصرعِ اول</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N76fa8003545643fd9e86f6798487f352">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#UnitedStates"/>
+    <rdf:rest rdf:nodeID="Ndf3dd1801b374241a849d414c198d05a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#wikidataID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Wikidata ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbd8aea5281c74168813dffd10cab8f2f">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N880431dffad84a76aaed836cc34836c2">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
+    <rdf:rest rdf:nodeID="Nc262a065d93c4d3ba2c4b689e301f00f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4a06bf31f43a4721aa2c8267fe9f361f">
+    <rdf:first rdf:nodeID="Nf4781e7ab55041eebb8a3822682640ae"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#Bangladesh">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#Country"/>
+    <rdfs:label xml:lang="ur">بنگلہ دیش</rdfs:label>
+    <rdfs:label xml:lang="en">Bangladesh</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc9a2cfe181504357879e17edc0e36405">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#deathYear"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nca935489032e4e3cbcf44b05a8ede50f">
+    <rdf:first rdf:nodeID="N45f0cf0679494390b0d0bdd2be512a84"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N95cbbb06b04f46ae9e5b046a68ca6d2e">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdf:rest rdf:nodeID="N45a7e00fd717496fb9cb97d03c06e894"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8879651f7fae4b9bb16bfa84ee1362b3">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
+    <rdf:rest rdf:nodeID="Nff0bc78b3d234eada1fdcb906068d6e6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N45f0cf0679494390b0d0bdd2be512a84">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://w3id.org/upkg/ontology#GhazalGo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P802">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N83f16be738fb4f40ae56fd6d7867c970">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N7815be1b83c04f4fa5b67d1d65c3018d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9940f162909d48308487bd1e3cbd1b88">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ColonialEra"/>
+    <rdf:rest rdf:nodeID="N01bf0a81ca624913868e544c56425680"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#NonGhazalPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="Nab9358c45ba648eb8bc3980e3cc3cd10"/>
+    <rdfs:label xml:lang="en">Non-ghazal poet</rdfs:label>
+    <rdfs:comment xml:lang="en">Complement of GhazalGo. Under the open-world assumption only inferable with a closure axiom.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb153c5844c434463820071d0932e8906">
+    <rdf:first rdf:nodeID="N72d344a76bff46f0b4aa8377c283a82b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#LucknowSchool">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/upkg/ontology#LiterarySchool"/>
+    <rdfs:label xml:lang="ur">دبستانِ لکھنؤ</rdfs:label>
+    <rdfs:label xml:lang="en">Lucknow school</rdfs:label>
+    <rdfs:comment xml:lang="en">Ornate diction, wordplay and outward description.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N23410f8c0a2c41cca3f6bc1698ce85cd">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc7cf5d1c003d4ddd8777f9310b691b04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nc76ba1fa18e04d048a0ee607e8ecdabe"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N00e84ecfeaa446ac9516e6bf1809699c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
+    <owl:someValuesFrom rdf:nodeID="N15191e9c8b564d6fa982cfa32f46b839"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndc1811c3b90e4735a76d697a0d829e6e">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
+    <rdf:rest rdf:nodeID="Ncb8954be67354992b30700e4ef0a88b0"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/name">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:domain rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Ndc5f43046aa74484934821d12fb3419a">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LucknowSchool"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N95d5f3565e2540da8817d9db43f25bfb">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N83eaa2aac408496195a4fb4728d12509"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb87e41a026fe47359a18479a1bfef06b">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Myanmar"/>
-    <rdf:rest rdf:nodeID="N6dcfdbe5b5954e318a0f552d249c9e30"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nbea89900eaae430b814fad8f55c56dec">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="Nc31768d8e7c64576a1c6a9e7755dd064"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N8163f6e5d160463197de05ecec3ba510">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N44a7466694214e889a624e9eab0703cc"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3c819827ad4a4bed99434216984bd45d">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="Nf40badf543384140b7b5749d42282881"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4f3ab869b3ba489b80cdd4aa6a2a9354">
+  <rdf:Description rdf:nodeID="N663dc2e7e8aa4e78b33f69fec0957a88">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N4ca52af51b35435cb173ce6005640742"/>
+    <owl:intersectionOf rdf:nodeID="Na179d2036d5f48a18c13e88e4280002c"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd477293cbe9442f8bec37631cd2edbae">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryMovement"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N96cb3881c29c49a797a9d4d6b50bcc3b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N06d000854905427f8c9601e88e9c2544"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N0437cfbb12604c47a3cbb1a187fb794b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="N24f93a64b16b46c8823299f962aa02de"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne877662d839a4a1aa0f6c1c70f29217c">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N7f06a6b7012f450089455fa92f31d23f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N88c69523c6334572bed466b8bc292ea6">
-    <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1857</xsd:maxExclusive>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1798b506c37d4c59b75d0de630dccec2">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#hasUstad"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept">
+  <rdf:Description rdf:about="https://schema.org/Place">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N92cf806bd02242dfbd36655e79d46023">
-    <rdf:first rdf:nodeID="Nabd5b6651dc446b69cdd48e4563b95ac"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="N7849b7e3a97c44c69b1e31a9cead9a79">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryWork"/>
+    <rdf:rest rdf:nodeID="N12406831f8884ca086568e97dad6539e"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N9de4db74aac2475db79662329d2ddd33">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#memberOfMovement"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#ProgressiveWritersMovement"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N52444e7b7a2d4b8f9bd61c0db27985b0">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N65f22eeafe724fee8e6a13fedcc4c61b">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N59d9ebaf8f144c00b154a422cdba2f7e"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#MultiFormPoet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <owl:equivalentClass rdf:nodeID="N4f3ab869b3ba489b80cdd4aa6a2a9354"/>
-    <rdfs:label xml:lang="en">Multi-form poet</rdfs:label>
-    <rdfs:comment xml:lang="en">Wrote both ghazals and nazms (CQ5).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne429fb1daece49a6bf4b546c949d6594">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#City"/>
-    <rdf:rest rdf:nodeID="N4dcdb7565ddf4b629de12704c0c6da15"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfd94d4884a124a24bec1ae66d9aba499">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
-    <owl:someValuesFrom rdf:nodeID="Nd5edf869fec149f88faeb04d995509d5"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N595082d137e447b49530525f4486c56c">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N7be70df3628340fb84934b093b71a52c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc31768d8e7c64576a1c6a9e7755dd064">
-    <rdf:first rdf:nodeID="Nfd94d4884a124a24bec1ae66d9aba499"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb27dc66a6b384374ad66c5d373968de0">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N595082d137e447b49530525f4486c56c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2deb4731520a4041bf9ee9312f05bb71">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Pakistan"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N59d9ebaf8f144c00b154a422cdba2f7e">
-    <rdf:first rdf:nodeID="N3616e20c107049adb2e09fea5d7b8596"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N0cf45e786d694e35a49de81e6cba7d2c">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="Nf3d4c0e45b284798b15451197ba3443a"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/title">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N0c28dd00c11f4b0f91ab542e1eef383d">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N4b35a6af44b64e4790483b473f5feec0"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncf77b003690643349cd57594dd417b77">
-    <rdf:first rdf:nodeID="Ne1ae736d8bfe4fda8a29f3830e6de86a"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N9632010d5f0a48d3b6814ddd6fb03073">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Shagird"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc2966c0549df4bda9c2bb014322dc16f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="Nf85da04824aa48f891b44f8c83a82c6a"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc960396efebb4610b3159fe4cdd04225">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Bangladesh"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd7bfd14879164ea2a00699ebdcc5212f">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N902b895443984f9da1a7f8f63bf5c148"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N6811f71bcc03416a9541e0804553b6ba">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Nazm"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N10e7c49fb6254121a8c1ebc687ff560d">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#ColonialEra"/>
-    <rdf:rest rdf:nodeID="Nfc2d64ae05bf443892e5964b84dcbc0f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na77f6f12d72d4f0cbdaaeaf9f7cd92ac">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N225f026e4e9c446ebed166648e7c8fa7"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd5335a0cad4a406381837e5ca96cd258">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nbea89900eaae430b814fad8f55c56dec"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N84f4180d9c8847b3be394f675c402958">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
-    <rdf:rest rdf:nodeID="N51969868cda44ed1acadc1823e28a580"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd8e6547b893d4b34851070b91cd11e48">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="Ne975dab0c2434d288e6392db39ed0734"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P20">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nabd5b6651dc446b69cdd48e4563b95ac">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
-    <owl:someValuesFrom rdf:nodeID="N1e366d759573440db95fd1c53f615bca"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Na5843f222f81421785781a27cf096eda">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DeccaniEra"/>
-    <rdf:rest rdf:nodeID="N5c3d3a881aba428787e6c0af003a22c3"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N2d7239f0f7e0486fb7fab4ca51ae8e80">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Country"/>
-    <rdf:rest rdf:nodeID="Nea5e70681a454494bacd71297a0250b3"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1a77d74e7edb4ba7827c1a97b473a8e1">
+  <rdf:Description rdf:nodeID="Nf3c62942243a4d0f9ec2dbc43e1ee90a">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
     <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#NazmForm"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N902b895443984f9da1a7f8f63bf5c148">
-    <rdf:first rdf:nodeID="N889a552352a6493abc2e289ea192cbdf"/>
+  <rdf:Description rdf:nodeID="N7295c5dca49c43d1b2178ec95f65aadc">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="Nca935489032e4e3cbcf44b05a8ede50f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3027aa404cfd49d6a1526e5c6c766c7a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
+    <owl:someValuesFrom rdf:nodeID="N857abb6b98704ec3ba6820f680441ee2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5573de2289fa420fa3f2135ae28a554e">
+    <rdf:first rdf:nodeID="Nb2688f97a858425daff3d8af0f9944a2"/>
+    <rdf:rest rdf:nodeID="N16419eac0fcc4d00bfdf87949485d4c7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N695962d410304072ac4338ae1d9e28ea">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#AligarhMovement"/>
+    <rdf:rest rdf:nodeID="N06b074e7f44f414182322178ee6e8ec5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7030ee6bd2334f29b3d806638fcd9378">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Na1cf4403b92d4cabb3882734f6b3c517"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfd22160ee9b6400cb2f4cb2c30cb12a1">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N4efd0a21d1a94684afdb64a18a94f172">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#UnitedStates"/>
-    <rdf:rest rdf:nodeID="Nc960396efebb4610b3159fe4cdd04225"/>
+  <rdf:Description rdf:nodeID="N180649e69bda4b149f867e5e1a8fc28f">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DelhiSchool"/>
+    <rdf:rest rdf:nodeID="N23410f8c0a2c41cca3f6bc1698ce85cd"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb5c5e5b6cd6449ecbe910e890c0be34a">
+  <rdf:Description rdf:nodeID="N9adedd7bbb68409d9037ca575dbd9aea">
+    <rdf:first rdf:nodeID="N368d187b235d4ff789e00b2bb5505ba9"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N185ca16b623147b5bb22bc8e011a2e9b">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N9adedd7bbb68409d9037ca575dbd9aea"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na21e51ee10c84cfb8b52f33c0bea933c">
+    <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1857</xsd:maxExclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N92859ce6dea848f7b1c6703393390b8b">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#hasGenre"/>
-    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#SherForm"/>
+    <owl:hasValue rdf:resource="https://w3id.org/upkg/ontology#GhazalForm"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+  <rdf:Description rdf:nodeID="N4897dc0253284be2ad3d371277ca2865">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N868854e33561407a8e2331ff8ca705cc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#diedIn"/>
+    <owl:someValuesFrom rdf:nodeID="Nee1d6aa9342c4e2093f7a817bb80407e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6ef159b0d91b4477a1eb32766e54d2f5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/upkg/ontology#Ghazal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8523d4384a28483d89a9eedff8cec0bd">
+    <rdf:first rdf:nodeID="N608dc8c991a24d6882fa2a5c00263059"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/title">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N4caabc50e5924cfc80c4d7ac20c4011e">
-    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#DeccaniEra"/>
-    <rdf:rest rdf:nodeID="N026399ac0c6c4191b50b6842afd18d8c"/>
+  <rdf:Description rdf:nodeID="N271db8e4113d419fb00ce0a33ef8fbdf">
+    <rdf:first rdf:nodeID="Nc9a2cfe181504357879e17edc0e36405"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P802">
+  <rdf:Description rdf:nodeID="Nd443109bacd7441f89a59a3bc9350a5d">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N8523d4384a28483d89a9eedff8cec0bd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N83b9b6e9084c4b7fb1f09cab86401934">
+    <rdf:first rdf:nodeID="N92859ce6dea848f7b1c6703393390b8b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncff5ee054a8b488988bc8bec410266fb">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#MughalEra"/>
+    <rdf:rest rdf:nodeID="N9940f162909d48308487bd1e3cbd1b88"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndcf2ae9dd8064fb2acbc368e686b5ece">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Neb2ca1d40fb141629f7f4e96b6fe2d64"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc76ba1fa18e04d048a0ee607e8ecdabe">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N526a097922d5494fac47dae8a800d38c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncc853357ad6f49e3b75249ece4351ca8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N185ca16b623147b5bb22bc8e011a2e9b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P135">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/upkg/ontology#DeceasedPoet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <owl:equivalentClass rdf:nodeID="N651fa31f791d4628b87adb1848acdcec"/>
+    <rdfs:label xml:lang="ur">مرحوم شاعر</rdfs:label>
+    <rdfs:label xml:lang="en">Deceased poet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N14dd6ec9de51417aa12e1199c6dbe625">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/upkg/ontology#bornIn"/>
+    <owl:someValuesFrom rdf:nodeID="Nf28b0047f1814f43935da82cb83d027f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ec98c817860400fb9e9c5df67739e7e">
+    <rdf:first rdf:nodeID="N6ef159b0d91b4477a1eb32766e54d2f5"/>
+    <rdf:rest rdf:nodeID="Na63766a3643a41f0b4cf44a9ca5b16a9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.wikidata.org/prop/direct/P19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5d6cd105edf6469497675e873edf2600">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N271db8e4113d419fb00ce0a33ef8fbdf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0af794c7b7bc4ab18c866a0dc48bd7ed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N12fa0a3e5fa2498299bc50a214258aec"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nceac2ed215974961bccc51704a825c98">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="N20b56a0d52d646709549cc26dac1b4cf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9b5bb767b6f34560ba613b49b3b54807">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#LiteraryCollective"/>
+    <rdf:rest rdf:nodeID="N076e0e3bdd194b99a8b3b748abe87913"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N798fcf13c5ce47bc8282cbdf770d7d7b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N37c42c6ebef94b468f0359d9f9537c80"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7089f2991be945488700e91f6111ec61">
+    <rdf:first rdf:nodeID="N4897dc0253284be2ad3d371277ca2865"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9fa22fae1a5c42feb79eed43f0a68cd0">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Sher"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5f657674339546f8bc150ce430fee571">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#UnitedKingdom"/>
+    <rdf:rest rdf:nodeID="N76fa8003545643fd9e86f6798487f352"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/page">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndac22e8691044fd78a9668c0b37a42e9">
+    <rdf:first rdf:nodeID="N00e84ecfeaa446ac9516e6bf1809699c"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncc57f20fef384f828bf9e43d0cc59158">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#Poet"/>
+    <rdf:rest rdf:nodeID="N45a11f76ecbc4b4d9e26c8a7bd393579"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2640d0cc9f304e88b6e219051d87a751">
+    <rdf:first rdf:resource="https://w3id.org/upkg/ontology#wrote"/>
+    <rdf:rest rdf:nodeID="N71c2b28180a348708c4e0b03e46b9e36"/>
   </rdf:Description>
 </rdf:RDF>

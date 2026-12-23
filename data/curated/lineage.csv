@@ -1,34 +1,34 @@
-shagird,ustad,note
-meer-taqi-meer,khan-e-arzu,Mir studied under his step-uncle Khan-e-Arzu
-mohammad-rafi-sauda,shaikh-zahooruddin-hatim,Sauda was Hatim's shagird
-sheikh-ibrahim-zauq,shah-naseer,Zauq began under Shah Naseer
-bahadur-shah-zafar,shah-naseer,Zafar's first ustad
-bahadur-shah-zafar,sheikh-ibrahim-zauq,Zauq was ustad to the Mughal court
-bahadur-shah-zafar,mirza-ghalib,Ghalib corrected Zafar's verse after Zauq's death (1854)
-dagh-dehlvi,sheikh-ibrahim-zauq,Dagh trained under Zauq in the Red Fort
-zaheer-dehlvi,sheikh-ibrahim-zauq,
-mohammad-husain-azad,sheikh-ibrahim-zauq,Azad compiled Zauq's diwan
-altaf-hussain-hali,mirza-ghalib,
-hargopal-tafta,mirza-ghalib,
-mir-mehdi-majrooh,mirza-ghalib,
-shefta-mustafa-khan,momin-khan-momin,
-naseem-dehlvi,momin-khan-momin,
-tasleem-lakhnavi,naseem-dehlvi,
-hasrat-mohani,tasleem-lakhnavi,
-allama-iqbal,dagh-dehlvi,Islah by correspondence
-jigar-moradabadi,dagh-dehlvi,
-seemab-akbarabadi,dagh-dehlvi,
-bekhud-dehlvi,dagh-dehlvi,
-nooh-narvi,dagh-dehlvi,
-majrooh-sultanpuri,jigar-moradabadi,Jigar mentored Majrooh in mushairas
-khwaja-haidar-ali-aatish,mushafi-ghulam-hamdani,
-muzaffar-ali-aseer,mushafi-ghulam-hamdani,
-meer-khaleeq,mushafi-ghulam-hamdani,
-meer-anees,meer-khaleeq,Anees trained under his father
-pandit-daya-shankar-naseem-lakhnawi,khwaja-haidar-ali-aatish,
-ameer-minai,muzaffar-ali-aseer,
-jaleel-manikpuri,ameer-minai,
-riyaz-khairabadi,ameer-minai,
-iftikhar-husain-muztar-khairabadi,ameer-minai,
-arzoo-lakhnavi,jalal-lakhnavi,
-parveen-shakir,ahmad-nadeem-qasmi,Qasmi was her literary mentor
+shagird,ustad,note,source
+meer-taqi-meer,khan-e-arzu,Mir studied under his step-uncle Khan-e-Arzu,
+mohammad-rafi-sauda,shaikh-zahooruddin-hatim,Sauda was Hatim's shagird,
+sheikh-ibrahim-zauq,shah-naseer,Zauq began under Shah Naseer,
+bahadur-shah-zafar,shah-naseer,Zafar's first ustad,
+bahadur-shah-zafar,sheikh-ibrahim-zauq,Zauq was ustad to the Mughal court,
+bahadur-shah-zafar,mirza-ghalib,Ghalib corrected Zafar's verse after Zauq's death (1854),
+dagh-dehlvi,sheikh-ibrahim-zauq,Dagh trained under Zauq in the Red Fort,
+zaheer-dehlvi,sheikh-ibrahim-zauq,,Wikidata Q13646734 P1066 Q107035
+mohammad-husain-azad,sheikh-ibrahim-zauq,Azad compiled Zauq's diwan,
+altaf-hussain-hali,mirza-ghalib,,Wikidata Q1066898 P1066 Q107000
+hargopal-tafta,mirza-ghalib,,
+mir-mehdi-majrooh,mirza-ghalib,,
+shefta-mustafa-khan,momin-khan-momin,,
+naseem-dehlvi,momin-khan-momin,,
+tasleem-lakhnavi,naseem-dehlvi,,
+hasrat-mohani,tasleem-lakhnavi,,
+allama-iqbal,dagh-dehlvi,Islah by correspondence,
+jigar-moradabadi,dagh-dehlvi,,
+seemab-akbarabadi,dagh-dehlvi,,
+bekhud-dehlvi,dagh-dehlvi,,
+nooh-narvi,dagh-dehlvi,,
+majrooh-sultanpuri,jigar-moradabadi,Jigar mentored Majrooh in mushairas,
+khwaja-haidar-ali-aatish,mushafi-ghulam-hamdani,,
+muzaffar-ali-aseer,mushafi-ghulam-hamdani,,
+meer-khaleeq,mushafi-ghulam-hamdani,,
+meer-anees,meer-khaleeq,Anees trained under his father,
+pandit-daya-shankar-naseem-lakhnawi,khwaja-haidar-ali-aatish,,
+ameer-minai,muzaffar-ali-aseer,,
+jaleel-manikpuri,ameer-minai,,
+riyaz-khairabadi,ameer-minai,,
+iftikhar-husain-muztar-khairabadi,ameer-minai,,Wikidata Q6944472 P1066 Q4746598
+arzoo-lakhnavi,jalal-lakhnavi,,
+parveen-shakir,ahmad-nadeem-qasmi,Qasmi was her literary mentor,

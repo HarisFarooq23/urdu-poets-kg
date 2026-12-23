@@ -25,7 +25,7 @@ from pathlib import Path
 from flask import Flask, Response, abort, jsonify, render_template, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from backend import Backend, C  # noqa: E402
+from backend import Backend, C, QueryTimeout, ServerBusy, ServiceNotAllowed  # noqa: E402
 
 app = Flask(__name__)
 t0 = time.time()
@@ -45,10 +45,18 @@ def wants_rdf():
     return best if best in RDF_TYPES and request.accept_mimetypes[best] > request.accept_mimetypes["text/html"] else None
 
 
+def check_slug(slug):
+    """Slugs are pasted into SPARQL, so anything but a plain slug is a 404."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+        abort(404)
+
+
 def rdf_response(uri, mime):
     ttl = DB.describe_turtle(uri)
+    if ttl is None:
+        abort(404)
     if mime == "text/turtle":
-        return Response(ttl, mimetype="text/turtle; charset=utf-8")
+        return Response(ttl, content_type="text/turtle; charset=utf-8")
     from rdflib import Graph
     g = Graph().parse(data=ttl, format="turtle")
     return Response(g.serialize(format=RDF_TYPES[mime]), mimetype=mime)
@@ -106,13 +114,14 @@ def index():
 
 @app.route("/poet/<slug>")
 def poet(slug):
+    check_slug(slug)
     uri = C.POET[slug]
     mime = wants_rdf()
     if mime:
         return rdf_response(uri, mime)
     p = f"<{uri}>"
     info = one(DB.select(f"""
-      SELECT ?name ?tk ?ur ?b ?d ?bornL ?bornC ?diedL ?diedC ?school ?era ?profile ?loc ?comment ?thumb ?qid ?wiki ?note WHERE {{
+      SELECT ?name ?tk ?ur ?b ?d ?bc ?bornL ?bornC ?dc ?diedL ?diedC ?school ?era ?profile ?loc ?comment ?thumb ?qid ?wiki ?note WHERE {{
         {p} foaf:name ?name .
         OPTIONAL {{ {p} upkg:takhallus ?tk }} OPTIONAL {{ {p} upkg:nameUrdu ?ur }}
         OPTIONAL {{ {p} upkg:birthYear ?b }} OPTIONAL {{ {p} upkg:deathYear ?d }}
@@ -157,7 +166,7 @@ def poet(slug):
     return render_template("poet.html", slug=slug, uri=str(uri), i=info, movements=movements, classes=classes,
                            same=same, ustads=ustads, shagirds=shagirds, silsila=silsila, descendants=descendants,
                            counts=counts, works=works, contemporaries=contemporaries, tradition=tradition,
-                           graph=json.dumps(graph))
+                           graph=graph)
 
 
 def lineage_graph(focus=None):
@@ -185,7 +194,7 @@ def lineage_graph(focus=None):
 
 @app.route("/silsila")
 def silsila():
-    return render_template("silsila.html", graph=json.dumps(lineage_graph()))
+    return render_template("silsila.html", graph=lineage_graph())
 
 
 @app.route("/explore")
@@ -208,6 +217,7 @@ def explore():
 @app.route("/api/poet/<slug>/live")
 def live(slug):
     """Federated query: our graph + Wikidata, evaluated at request time with SERVICE."""
+    check_slug(slug)
     q = f"""SELECT ?birth ?death ?birthPlace ?deathPlace ?occupation ?image ?description WHERE {{
       <{C.POET[slug]}> upkg:wikidataID ?qid .
       BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
@@ -245,12 +255,20 @@ def sparql():
         return render_template("sparql.html", examples=examples, prefixes=C.SPARQL_PREFIXES)
     t = time.time()
     try:
-        res = DB.raw(q)
+        kind, res, truncated = DB.raw(q)
+    except ServiceNotAllowed as e:
+        return Response(f"Query refused: {e}", status=403, mimetype="text/plain")
+    except QueryTimeout as e:
+        return Response(f"Query timeout: {e}", status=504, mimetype="text/plain")
+    except ServerBusy as e:
+        return Response(f"Server busy: {e}", status=503, mimetype="text/plain", headers={"Retry-After": "5"})
     except Exception as e:
         return Response(f"Query error: {e}", status=400, mimetype="text/plain")
-    if "turtle" in res:
-        return Response(res["turtle"], mimetype="text/turtle")
+    if kind == "turtle":
+        return Response(res, content_type="text/turtle; charset=utf-8")
     resp = jsonify(res)
+    if truncated:
+        resp.headers["X-Result-Truncated"] = "true"
     resp.headers["Content-Type"] = "application/sparql-results+json"
     resp.headers["X-Query-Seconds"] = f"{time.time() - t:.3f}"
     resp.headers["Access-Control-Allow-Origin"] = "*"
@@ -261,6 +279,7 @@ def sparql():
 def resource(kind, slug):
     if kind not in ("work", "sher", "city"):
         abort(404)
+    check_slug(slug)
     uri = f"{C.BASE}{kind}/{slug}"
     mime = wants_rdf()
     if mime:

@@ -1,6 +1,6 @@
 {
  "A": {
-  "hermit_seconds": 70.8,
+  "hermit_seconds": 39.4,
   "module_triples": 3527,
   "classes": {
    "Ustad": {
@@ -600,9 +600,9 @@
   }
  },
  "B": {
-  "owlrl_seconds": 105.8,
+  "owlrl_seconds": 113.3,
   "triples_before": 33564,
-  "triples_after": 135842,
+  "triples_after": 135785,
   "classes": {
    "Ghazal": 1858,
    "Nazm": 900,
@@ -792,8 +792,8 @@
    "works": 59,
    "forms": {
     "NazmForm": 51,
-    "SherForm": 3,
-    "GhazalForm": 5
+    "GhazalForm": 5,
+    "SherForm": 3
    },
    "GhazalGo": true,
    "nonghazal_before": false,
@@ -811,7 +811,7 @@
  },
  "materialised": {
   "asserted": 33564,
-  "total": 68792,
-  "inferred": 35228
+  "total": 68787,
+  "inferred": 35223
  }
 }

@@ -17,11 +17,9 @@ PREFIX dbr: <http://dbpedia.org/resource/>
 PREFIX dbo: <http://dbpedia.org/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX void: <http://rdfs.org/ns/void#>
-# CQ10  How many poets were born in places now in Pakistan vs India?   [federated: P19 -> P17]
+# CQ10  How many poets were born in places now in Pakistan vs India?   [local, property chain bornInCountry]
 SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
-  ?p a upkg:Poet ; owl:sameAs ?wd .
-  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
-  SERVICE <https://query.wikidata.org/sparql> {
-    ?wd wdt:P19/wdt:P17 ?c . ?c rdfs:label ?country FILTER(lang(?country) = "en")
-  }
+  ?p a upkg:Poet .
+  OPTIONAL { ?p upkg:bornInCountry ?c . ?c rdfs:label ?label FILTER(lang(?label) = "en") }
+  BIND(COALESCE(STR(?label), "(birthplace unknown)") AS ?country)
 } GROUP BY ?country ORDER BY DESC(?poets)

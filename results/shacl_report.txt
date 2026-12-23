@@ -6,7 +6,7 @@ Conforms: True
 === KG with injected errors ===
 Validation Report
 Conforms: False
-Results (8):
+Results (9):
 Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:datatype xsd:integer ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:maxInclusive Literal("2026", datatype=xsd:integer) ; sh:minInclusive Literal("1600", datatype=xsd:integer) ; sh:path upkg:deathYear ]
@@ -28,10 +28,19 @@ Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: shp:PoetShape
+	Focus Node: <https://w3id.org/upkg/poet/allama-iqbal>
+	Value Node: <https://w3id.org/upkg/poet/faiz-ahmad-faiz>
+	Source Constraint: [ sh:message Literal("An ustad should not be more than 25 years younger than the shagird.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+              $this upkg:birthYear ?bs . ?value upkg:birthYear ?bu . FILTER(?bu > ?bs + 25) }") ]
+	Message: An ustad should not be more than 25 years younger than the shagird.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shp:PoetShape
 	Focus Node: <https://w3id.org/upkg/poet/altaf-hussain-hali>
 	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
-	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
-            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
               $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
 	Message: Ustad must have been alive when the shagird was at least 10 years old.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -39,8 +48,8 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: shp:PoetShape
 	Focus Node: <https://w3id.org/upkg/poet/bahadur-shah-zafar>
 	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
-	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
-            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
               $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
 	Message: Ustad must have been alive when the shagird was at least 10 years old.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -48,8 +57,8 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: shp:PoetShape
 	Focus Node: <https://w3id.org/upkg/poet/hargopal-tafta>
 	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
-	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
-            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
               $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
 	Message: Ustad must have been alive when the shagird was at least 10 years old.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -57,8 +66,8 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: shp:PoetShape
 	Focus Node: <https://w3id.org/upkg/poet/mir-mehdi-majrooh>
 	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
-	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
-            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
+	Source Constraint: [ sh:message Literal("Ustad must have been alive when the shagird was at least 10 years old.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+            SELECT $this ?value WHERE { $this upkg:hasUstad ?value .
               $this upkg:birthYear ?bs . ?value upkg:deathYear ?du . FILTER(?du < ?bs + 10) }") ]
 	Message: Ustad must have been alive when the shagird was at least 10 years old.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -66,6 +75,6 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: shp:PoetShape
 	Focus Node: <https://w3id.org/upkg/poet/mirza-ghalib>
 	Value Node: <https://w3id.org/upkg/poet/mirza-ghalib>
-	Source Constraint: [ sh:message Literal("Death year must not precede birth year.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
+	Source Constraint: [ sh:message Literal("Death year must not precede birth year.") ; sh:select Literal("PREFIX upkg: <https://w3id.org/upkg/ontology#>
             SELECT $this WHERE { $this upkg:birthYear ?b ; upkg:deathYear ?d . FILTER(?d < ?b) }") ]
 	Message: Death year must not precede birth year.

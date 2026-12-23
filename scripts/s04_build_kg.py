@@ -213,7 +213,7 @@ def main():
     void.add((ds, VOID.vocabulary, URIRef(C.ONTOLOGY_IRI)))
     for v in (FOAF, DCTERMS, SCHEMA, URIRef("http://www.w3.org/2004/02/skos/core#")):
         void.add((ds, VOID.vocabulary, URIRef(str(v))))
-    void.add((ds, VOID.sparqlEndpoint, URIRef("http://localhost:7200/repositories/upkg")))
+    void.add((ds, VOID.sparqlEndpoint, URIRef(C.APP_URL + "/sparql")))
     void.add((ds, VOID.uriSpace, Literal(C.BASE)))
     void.add((ds, VOID.exampleResource, POET["mirza-ghalib"]))
     for target, pref in (("wikidata", "http://www.wikidata.org/entity/"), ("dbpedia", "http://dbpedia.org/resource/")):

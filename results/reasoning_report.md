@@ -6,7 +6,7 @@ Owlready2 0.51 (HermiT 1.4.x, Pellet 2.x bundled), owlrl 7.6.2.
 
 Module: T-Box + poets, places, lineage, links and enrichment = 3527 triples (works excluded; they are handled in B).
 
-HermiT: **consistent**, classified and realised in 70.8s.
+HermiT: **consistent**, classified and realised in 39.4s.
 
 Unsatisfiable classes: none
 
@@ -44,7 +44,7 @@ Harvested 1008 DL-entailed triples about UPKG resources.
 
 ## B. OWL 2 RL materialisation with owlrl (full KG, all works)
 
-owlrl closure: 33564 -> 135842 triples in 105.8s (includes owl:sameAs copies onto Wikidata/DBpedia IRIs).
+owlrl closure: 33564 -> 135785 triples in 113.3s (includes owl:sameAs copies onto Wikidata/DBpedia IRIs).
 
 | Class | Members after OWL 2 RL closure (UPKG IRIs only) |
 |---|---:|
@@ -65,6 +65,8 @@ owlrl closure: 33564 -> 135842 triples in 105.8s (includes owl:sameAs copies ont
 Note: OWL 2 RL cannot populate Ustad (min-cardinality), ClassicalPoet (datatype facet) or the complement classes; those come from HermiT in A. This is exactly why a DL reasoner is still needed next to a rule-based triple store.
 
 ## C. SWRL rules with Pellet
+
+_Pellet was not re-run for this report: the results below are reused from the previous full run._
 
 - R1 school inheritance: a shagird stands in the tradition of the ustad's school: `hasUstad(?x, ?y), belongsToSchool(?y, ?s) -> inTraditionOf(?x, ?s)`
 - R2 contemporaries: lifespans overlap: `Poet(?a), Poet(?b), birthYear(?a, ?ba), deathYear(?a, ?da), birthYear(?b, ?bb), deathYear(?b, ?db), lessThan(?ba, ?db), lessThan(?bb, ?da), DifferentFrom(?a, ?b) -> contemporaryOf(?a, ?b)`
@@ -98,13 +100,13 @@ Pellet finished in 599.6s.
 
 ## E. Open-world assumption and closure axioms
 
-- **noon-meem-rashid**: 59 catalogued works {'NazmForm': 51, 'SherForm': 3, 'GhazalForm': 5}; GhazalGo = True; NonGhazalPoet before closure = **False**; after adding `wrote only {these 59 works}` = **False**.
+- **noon-meem-rashid**: 59 catalogued works {'NazmForm': 51, 'GhazalForm': 5, 'SherForm': 3}; GhazalGo = True; NonGhazalPoet before closure = **False**; after adding `wrote only {these 59 works}` = **False**.
 - **mirza-ghalib**: 50 catalogued works {'SherForm': 50}; GhazalGo = False; NonGhazalPoet before closure = **False**; after adding `wrote only {these 50 works}` = **True**.
 
 Without closure the reasoner never concludes NonGhazalPoet (open world: an unrecorded ghazal may exist). The closure axiom is only as good as the completeness of the data: the scraped Rekhta sample contains no ghazals for Ghalib (only shers), so closing his catalogue makes the reasoner conclude that the greatest ghazal poet is a NonGhazalPoet - a correct entailment from a false completeness assumption. This is why the KG keeps the open-world default.
 
 ## Materialised graph
 
-kg/upkg-inferred.ttl: 68792 triples (33564 asserted + 35228 inferred).
+kg/upkg-inferred.ttl: 68787 triples (33564 asserted + 35223 inferred).
 
-Total reasoning time: 850s
+Total reasoning time: 221s

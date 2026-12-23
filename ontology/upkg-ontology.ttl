@@ -166,7 +166,7 @@ upkg:MovementPoet a owl:Class ;
 
 upkg:MultiFormPoet a owl:Class ;
     rdfs:label "Multi-form poet"@en ;
-    rdfs:comment "Wrote both ghazals and nazms (CQ5)."@en ;
+    rdfs:comment "Wrote both ghazals and nazms. Narrower than CQ5, which also counts standalone shers as a form."@en ;
     rdfs:subClassOf upkg:Poet ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( upkg:GhazalGo upkg:NazmNigar ) ] .
@@ -353,7 +353,7 @@ upkg:Bangladesh a owl:NamedIndividual,
 upkg:ClassicalPoet a owl:Class ;
     rdfs:label "Classical poet"@en,
         "کلاسیکی شاعر"@ur ;
-    rdfs:comment "Born before 1857 (datatype facet restriction)."@en ;
+    rdfs:comment "Born before 1857 (datatype facet restriction). A birth-year cut-off, not a judgement of style or career."@en ;
     rdfs:subClassOf upkg:Poet ;
     owl:disjointWith upkg:ModernPoet ;
     owl:equivalentClass [ a owl:Class ;
@@ -543,7 +543,7 @@ upkg:memberOfMovement a owl:ObjectProperty ;
         "تحریک"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:LiteraryMovement ;
-    owl:equivalentProperty wdt:P135 .
+    rdfs:subPropertyOf wdt:P135 .
 
 upkg:DelhiSchool a owl:NamedIndividual,
         upkg:LiterarySchool ;
@@ -604,7 +604,7 @@ upkg:diedIn a owl:FunctionalProperty,
         "جائے وفات"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:City ;
-    owl:equivalentProperty wdt:P20 .
+    rdfs:subPropertyOf wdt:P20 .
 
 upkg:hasGenre a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -618,8 +618,8 @@ upkg:hasShagird a owl:ObjectProperty ;
         "شاگرد"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:Poet ;
-    rdfs:subPropertyOf upkg:hasLineageDescendant ;
-    owl:equivalentProperty wdt:P802 ;
+    rdfs:subPropertyOf wdt:P802,
+        upkg:hasLineageDescendant ;
     owl:inverseOf upkg:hasUstad .
 
 upkg:hasUstad a owl:AsymmetricProperty,
@@ -630,8 +630,8 @@ upkg:hasUstad a owl:AsymmetricProperty,
     rdfs:comment "The master who corrected (gave islah to) the poet's verse."@en ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:Poet ;
-    rdfs:subPropertyOf upkg:hasLineageAncestor ;
-    owl:equivalentProperty wdt:P1066 ;
+    rdfs:subPropertyOf wdt:P1066,
+        upkg:hasLineageAncestor ;
     owl:inverseOf upkg:hasShagird .
 
 upkg:City a owl:Class ;
@@ -664,7 +664,7 @@ upkg:bornIn a owl:FunctionalProperty,
         "جائے پیدائش"@ur ;
     rdfs:domain upkg:Poet ;
     rdfs:range upkg:City ;
-    owl:equivalentProperty wdt:P19 .
+    rdfs:subPropertyOf wdt:P19 .
 
 upkg:Era a owl:Class ;
     rdfs:label "Era"@en,
@@ -724,24 +724,24 @@ upkg:Poet a owl:Class ;
         foaf:Person,
         schema:Person .
 
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:DelhiSchool upkg:LucknowSchool ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( upkg:India upkg:Pakistan upkg:Myanmar upkg:UnitedKingdom upkg:UnitedStates upkg:Bangladesh ) .
-
 [] a owl:AllDisjointClasses ;
     owl:members ( upkg:Ghazal upkg:Nazm upkg:Sher ) .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( upkg:Poet upkg:LiteraryWork upkg:Genre upkg:LiteraryCollective upkg:Era upkg:Place upkg:RekhtaProfilePage ) .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:DelhiSchool upkg:LucknowSchool ) .
 
 [] a owl:AllDifferent ;
     owl:distinctMembers ( upkg:DeccaniEra upkg:MughalEra upkg:ColonialEra upkg:PostIndependenceEra ) .
 
 [] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:India upkg:Pakistan upkg:Myanmar upkg:UnitedKingdom upkg:UnitedStates upkg:Bangladesh ) .
+
+[] a owl:AllDifferent ;
     owl:distinctMembers ( upkg:ProgressiveWritersMovement upkg:HalqaEArbabEZauq upkg:AligarhMovement upkg:Jadeediyat ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( upkg:Poet upkg:LiteraryWork upkg:Genre upkg:LiteraryCollective upkg:Era upkg:Place upkg:RekhtaProfilePage ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( upkg:GhazalForm upkg:NazmForm upkg:SherForm ) .
 

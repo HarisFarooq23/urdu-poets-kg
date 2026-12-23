@@ -18,12 +18,13 @@ PREFIX dbo: <http://dbpedia.org/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX void: <http://rdfs.org/ns/void#>
 # CQ9  Which poets were born in one city and died in another?   [federated: places from Wikidata]
-SELECT ?name ?bornIn ?diedIn WHERE {
+SELECT ?name (GROUP_CONCAT(DISTINCT STR(?born); separator=" | ") AS ?bornIn)
+             (GROUP_CONCAT(DISTINCT STR(?died); separator=" | ") AS ?diedIn) WHERE {
   ?p a upkg:Poet ; foaf:name ?name ; owl:sameAs ?wd .
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
   SERVICE <https://query.wikidata.org/sparql> {
     ?wd wdt:P19 ?b ; wdt:P20 ?d . FILTER(?b != ?d)
-    ?b rdfs:label ?bornIn FILTER(lang(?bornIn) = "en")
-    ?d rdfs:label ?diedIn FILTER(lang(?diedIn) = "en")
+    ?b rdfs:label ?born FILTER(lang(?born) = "en")
+    ?d rdfs:label ?died FILTER(lang(?died) = "en")
   }
-} ORDER BY ?name
+} GROUP BY ?p ?name ORDER BY ?name

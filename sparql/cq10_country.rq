@@ -1,0 +1,6 @@
+# CQ10  How many poets were born in places now in Pakistan vs India?   [local, property chain bornInCountry]
+SELECT ?country (COUNT(DISTINCT ?p) AS ?poets) WHERE {
+  ?p a upkg:Poet .
+  OPTIONAL { ?p upkg:bornInCountry ?c . ?c rdfs:label ?label FILTER(lang(?label) = "en") }
+  BIND(COALESCE(STR(?label), "(birthplace unknown)") AS ?country)
+} GROUP BY ?country ORDER BY DESC(?poets)

@@ -10,7 +10,7 @@ Scroll to zoom, drag to pan, click a poet to open the profile.</p>
 {% endblock %}
 {% block scripts %}
 <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
-<script>const GRAPH = {{ graph|safe }};</script>
+<script>const GRAPH = {{ graph|tojson }};</script>
 <script src="{{ url_for('static', filename='graph.js') }}"></script>
 <script>drawLineage('net', GRAPH, true);</script>
 {% endblock %}

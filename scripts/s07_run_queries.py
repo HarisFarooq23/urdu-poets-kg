@@ -106,35 +106,39 @@ def short(v):
     return v if len(v) < 90 else v[:87] + "..."
 
 
+def report_section(path, title, df, status, dt):
+    md = [f"## {title}\n", f"`sparql/{path.name}` - {len(df)} rows in {dt:.1f}s ({status})\n",
+          "```sparql\n" + path.read_text(encoding="utf8").strip() + "\n```\n"]
+    if len(df):
+        md.append(df.head(25).map(short).to_markdown(index=False))
+        if len(df) > 25:
+            md.append(f"\n... {len(df) - 25} more rows in results/queries/{path.stem}.csv")
+    return md + ["\n"]
+
+
 def main(only=None):
     g = load_graph()
     print(f"Loaded {len(g)} triples from kg/upkg-inferred.ttl")
     md = ["# Competency questions answered with SPARQL (RDFLib)\n",
           f"Graph: kg/upkg-inferred.ttl ({len(g)} triples). Federated queries call "
           f"query.wikidata.org and dbpedia.org at run time.\n"]
+    p = C.RESULTS / "queries_summary.json"
+    old = json.loads(p.read_text(encoding="utf8")) if only and p.exists() else {}
     summary = {}
     for path in sorted(C.SPARQL_DIR.glob("*.rq")):
         if only and not any(o in path.stem for o in only):
+            # not selected: keep the previous result, so a partial run still writes a complete report
+            if path.stem in old and (OUT / f"{path.stem}.csv").exists():
+                summary[path.stem] = o = old[path.stem]
+                md += report_section(path, o["title"], pd.read_csv(OUT / f"{path.stem}.csv", dtype=str,
+                                                                   keep_default_na=False), o["status"], o["seconds"])
             continue
         title, df, status, dt = run_one(g, path)
         summary[path.stem] = {"title": title, "rows": len(df), "status": status, "seconds": round(dt, 2)}
         print(f"{path.stem:42s} rows={len(df):4d}  {dt:6.1f}s  {status}")
-        md.append(f"## {title}\n")
-        md.append(f"`sparql/{path.name}` - {len(df)} rows in {dt:.1f}s ({status})\n")
-        md.append("```sparql\n" + path.read_text(encoding='utf8').strip() + "\n```\n")
-        if len(df):
-            shown = df.head(25).map(short)
-            md.append(shown.to_markdown(index=False))
-            if len(df) > 25:
-                md.append(f"\n... {len(df) - 25} more rows in results/queries/{path.stem}.csv")
-        md.append("\n")
+        md += report_section(path, title, df, status, dt)
     (C.RESULTS / "queries_report.md").write_text("\n".join(md), encoding="utf8")
-    old = {}
-    p = C.RESULTS / "queries_summary.json"
-    if only and p.exists():
-        old = json.loads(p.read_text(encoding="utf8"))
-    old.update(summary)
-    p.write_text(json.dumps(old, indent=1), encoding="utf8")
+    p.write_text(json.dumps(summary, indent=1), encoding="utf8")
 
 
 if __name__ == "__main__":
